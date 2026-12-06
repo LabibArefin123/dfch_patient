@@ -48,6 +48,7 @@
         href="{{ asset('css/backend/patient_page/patient_cancer/index_page/patient_filter_button.css') }}">
 
     @include('backend.patient_management.modals.patient_cancer.index_page.patient_sync_modal')
+    @include('backend.patient_management.modals.patient_cancer.index_page.full_description_modal')
     <div class="container-fluid">
         <div class="card card-outline card-danger">
             <div class="card-header">
@@ -108,128 +109,8 @@
                                 <td class="text-center align-middle">
                                     {{ $loop->iteration }}
                                 </td>
-
-                                <td class="patient-info-td">
-
-                                    @if (isset($report->patient))
-                                        <div class="patient-info-card">
-
-                                            {{-- Patient Avatar --}}
-                                            <div class="patient-info-avatar">
-                                                <i class="fas fa-user-injured"></i>
-                                            </div>
-
-                                            {{-- Patient Details --}}
-                                            <div class="patient-info-content">
-
-                                                {{-- Patient Name --}}
-                                                <div class="patient-info-name">
-                                                    {{ $report->patient->patient_name }}
-                                                </div>
-
-                                                {{-- Patient Code --}}
-                                                @if (!empty($report->patient->patient_code))
-                                                    <div class="patient-info-code">
-                                                        <i class="fas fa-id-card"></i>
-                                                        <span>
-                                                            {{ $report->patient->patient_code }}
-                                                        </span>
-                                                    </div>
-                                                @endif
-
-                                                {{-- Patient Age --}}
-                                                @if (isset($report->patient->age))
-                                                    <div class="patient-info-age">
-                                                        <i class="fas fa-birthday-cake"></i>
-
-                                                        <span>
-                                                            {{ $report->patient->age }}
-
-                                                            @if ($report->patient->age == 1)
-                                                                year old
-                                                            @else
-                                                                years old
-                                                            @endif
-                                                        </span>
-                                                    </div>
-                                                @endif
-
-                                                @if (
-                                                    !empty($report->patient->phone_1) ||
-                                                        !empty($report->patient->phone_2) ||
-                                                        !empty($report->patient->phone_f_1) ||
-                                                        !empty($report->patient->phone_m_1))
-                                                    <div class="patient-info-phones">
-
-                                                        {{-- Primary Phone --}}
-                                                        @if (!empty($report->patient->phone_1))
-                                                            <div class="patient-phone-item primary">
-                                                                <i class="fas fa-phone"></i>
-
-                                                                <span>
-                                                                    {{ $report->patient->phone_1 }}
-                                                                </span>
-
-                                                                <small>Primary</small>
-                                                            </div>
-                                                        @endif
-
-
-                                                        {{-- Secondary Phone --}}
-                                                        @if (!empty($report->patient->phone_2))
-                                                            <div class="patient-phone-item">
-                                                                <i class="fas fa-phone-alt"></i>
-
-                                                                <span>
-                                                                    {{ $report->patient->phone_2 }}
-                                                                </span>
-
-                                                                <small>Secondary</small>
-                                                            </div>
-                                                        @endif
-
-
-                                                        {{-- Father's Phone --}}
-                                                        @if (!empty($report->patient->phone_f_1))
-                                                            <div class="patient-phone-item">
-                                                                <i class="fas fa-male"></i>
-
-                                                                <span>
-                                                                    {{ $report->patient->phone_f_1 }}
-                                                                </span>
-
-                                                                <small>Father</small>
-                                                            </div>
-                                                        @endif
-
-
-                                                        {{-- Mother's Phone --}}
-                                                        @if (!empty($report->patient->phone_m_1))
-                                                            <div class="patient-phone-item">
-                                                                <i class="fas fa-female"></i>
-
-                                                                <span>
-                                                                    {{ $report->patient->phone_m_1 }}
-                                                                </span>
-
-                                                                <small>Mother</small>
-                                                            </div>
-                                                        @endif
-
-                                                    </div>
-                                                @endif
-
-                                            </div>
-
-                                        </div>
-                                    @else
-                                        <div class="patient-info-empty">
-                                            <i class="fas fa-user-slash"></i>
-                                            <span>Patient information unavailable</span>
-                                        </div>
-                                    @endif
-
-                                </td>
+                                {{-- Patient Card TD --}}
+                                @include('backend.patient_management.patient_cancer.partial_page.index_page.part_1')
 
                                 <td class="text-center align-middle">
                                     <span class="badge badge-danger p-2">
@@ -269,33 +150,64 @@
                                 <td class="description-column">
                                     @if (!empty($report->description_preview))
                                         <div class="content-preview">
-
                                             @foreach ($report->description_preview as $description)
+                                                @php
+                                                    $words = preg_split('/\s+/', trim($description));
+                                                @endphp
+
                                                 <div class="preview-item">
-                                                    {!! nl2br(e(\Illuminate\Support\Str::limit($description, 180))) !!}
+
+                                                    @if (count($words) > 10)
+                                                        <span>
+                                                            {{ implode(' ', array_slice($words, 0, 10)) }}
+                                                        </span>
+
+                                                        <button type="button"
+                                                            class="btn btn-link btn-sm p-0 patient-cancer-desc-info-btn"
+                                                            data-type="description" data-text="{{ $description }}">
+                                                            [....]
+                                                        </button>
+                                                    @else
+                                                        {!! nl2br(e($description)) !!}
+                                                    @endif
+
                                                 </div>
                                             @endforeach
-
                                         </div>
                                     @else
                                         <span class="text-muted">-</span>
                                     @endif
-
                                 </td>
                                 <td class="remarks-column">
-
                                     @if (!empty($report->remarks_preview))
+                                        @php
+                                            $remarksWords = preg_split('/\s+/', trim($report->remarks_preview));
+                                        @endphp
+
                                         <div class="content-preview">
 
                                             <div class="preview-item">
-                                                {!! nl2br(e(\Illuminate\Support\Str::limit($report->remarks_preview, 220))) !!}
+
+                                                @if (count($remarksWords) > 10)
+                                                    <span>
+                                                        {{ implode(' ', array_slice($remarksWords, 0, 10)) }}
+                                                    </span>
+
+                                                    <button type="button"
+                                                        class="btn btn-link btn-sm p-0 patient-cancer-desc-info-btn"
+                                                        data-type="remarks" data-text="{{ $report->remarks_preview }}">
+                                                        [....]
+                                                    </button>
+                                                @else
+                                                    {!! nl2br(e($report->remarks_preview)) !!}
+                                                @endif
+
                                             </div>
 
                                         </div>
                                     @else
                                         <span class="text-muted">-</span>
                                     @endif
-
                                 </td>
                                 <td class="text-center">
                                     <a href="{{ route('patient-cancer-photos.show', $report->id) }}"
@@ -307,8 +219,8 @@
                                         class="btn btn-warning btn-sm">
                                         <i class="fas fa-edit"></i>
                                     </a>
-                                    <form action="{{ route('patient-cancer-photos.destroy', $report->id) }}"
-                                        method="POST" class="d-inline deleteConfirmModal">
+                                    <form action="{{ route('patient-cancer-photos.destroy', $report->id) }}" method="POST"
+                                        class="d-inline deleteConfirmModal">
                                         @csrf
                                         @method('DELETE')
                                         <button type="button" class="btn btn-sm btn-danger"
@@ -349,6 +261,9 @@
         };
     </script>
     <script src="{{ asset('js/backend/patient_management/patient_cancer/index_page/patient_age.js') }}"></script>
+    <script
+        src="{{ asset('js/backend/patient_management/patient_cancer/index_page/patient_cancer_description_info.js') }}">
+    </script>
     <script src="{{ asset('js/backend/patient_management/patient_cancer/index_page/patient_cancer_filter.js') }}"></script>
     <script src="{{ asset('js/backend/patient_management/patient_cancer/index_page/patient_cancer_sync_init.js') }}">
     </script>
