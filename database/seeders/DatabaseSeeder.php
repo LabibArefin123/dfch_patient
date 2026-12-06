@@ -21,12 +21,16 @@ class DatabaseSeeder extends Seeder
         $this->call([
             // PermissionSeeder::class,
             // PatientSeeder::class,
+            PatientCancerSeeder::class,
+            PatientReferenceSeeder::class,
+            PatientEmergencySeeder::class,
+         
             // PatientPhotoHashSeeder::class,
             // PatientDocumentHashSeeder::class,
-            // PatientMeetingScheduleSeeder::class,
+            PatientMeetingScheduleSeeder::class,
             // PatientHashSeeder::class,
             // SpecialistSeeder::class,
-            SpecialistCardSeeder::class,
+            // SpecialistCardSeeder::class,
             // AboutDoctorsSeeder::class,
             // UserSeeder::class,
         ]);
