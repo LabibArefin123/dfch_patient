@@ -2,204 +2,207 @@
 
 @section('title', 'Edit Role')
 
-@section('content_header')
-    <div class="d-flex justify-content-between align-items-center">
-        <h1 class="mb-0">Edit Role: {{ $role->name }}</h1>
-
-        <a href="{{ route('roles.index') }}" class="btn btn-sm btn-secondary">
-            <i class="fas fa-arrow-left"></i> Back
-        </a>
-    </div>
+@section('adminlte_css')
+<link rel="stylesheet" href="{{ asset('css/backend/setting_management/roles/role_form/role_form_base.css') }}">
+<link rel="stylesheet" href="{{ asset('css/backend/setting_management/roles/role_form/role_form_header.css') }}">
+<link rel="stylesheet" href="{{ asset('css/backend/setting_management/roles/role_form/role_form_fields.css') }}">
+<link rel="stylesheet" href="{{ asset('css/backend/setting_management/roles/role_form/role_form_permissions.css') }}">
+<link rel="stylesheet" href="{{ asset('css/backend/setting_management/roles/role_form/role_form_resp.css') }}">
 @stop
 
+@section('content_header')
+<div class="role-page-heading">
+    <div class="role-heading-content">
+        <div class="role-heading-icon role-edit-heading-icon">
+            <i class="fas fa-user-edit"></i>
+        </div>
+        <div>
+            <h1>Edit Role</h1>
+            <p>Update role information and manage its access permissions.</p>
+        </div>
+    </div>
+
+    <a href="{{ route('roles.index') }}" class="role-back-btn">
+        <i class="fas fa-arrow-left"></i>
+        Back to Roles
+    </a>
+</div>
+@stop
 
 @section('content')
+<div class="role-form-page">
 
-    {{-- ERROR --}}
     @if ($errors->any())
-        <div class="alert alert-danger">
-            <ul class="mb-0">
-                @foreach ($errors->all() as $error)
-                    <li>{{ $error }}</li>
-                @endforeach
-            </ul>
+        <div class="role-error-alert">
+            <div class="role-error-icon">
+                <i class="fas fa-exclamation-circle"></i>
+            </div>
+            <div>
+                <strong>Please check the following errors</strong>
+                <ul class="mb-0">
+                    @foreach ($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
+            </div>
         </div>
     @endif
-
 
     <form method="POST" action="{{ route('roles.update', $role->id) }}">
         @csrf
         @method('PUT')
 
-
         {{-- ROLE INFORMATION --}}
-        <div class="card">
-
-            <div class="card-header">
-                <h3 class="card-title">Role Information</h3>
-            </div>
-
-            <div class="card-body">
-
-                <div class="form-group">
-                    <label>Role Name</label>
-
-                    <input type="text" name="name" class="form-control" value="{{ old('name', $role->name) }}"
-                        required>
+        <section class="role-form-card role-name-card">
+            <div class="role-card-heading">
+                <div class="role-card-heading-icon">
+                    <i class="fas fa-id-badge"></i>
+                </div>
+                <div>
+                    <h5>Role Information</h5>
+                    <p>Update the name of this access role.</p>
                 </div>
             </div>
-        </div>
+
+            <div class="role-card-body">
+                <div class="role-form-group">
+                    <label for="name">Role Name <span>*</span></label>
+                    <input type="text"
+                        id="name"
+                        name="name"
+                        class="form-control @error('name') is-invalid @enderror"
+                        value="{{ old('name', $role->name) }}"
+                        placeholder="Example: Content Manager"
+                        autocomplete="off"
+                        required>
+
+                    @error('name')
+                        <small class="role-field-error">{{ $message }}</small>
+                    @enderror
+                </div>
+            </div>
+        </section>
 
         {{-- PERMISSIONS --}}
-        <div class="card">
-
-            <div class="card-header d-flex justify-content-between align-items-center">
-
-                <h3 class="card-title">Permission Management</h3>
-
-                <div>
-
-                    <button type="button" class="btn btn-sm btn-success" id="selectAllPermissions">
-                        Select All
-                    </button>
-
-                    <button type="button" class="btn btn-sm btn-danger" id="unselectAllPermissions">
-                        Unselect All
-                    </button>
-
-                </div>
-
+        <div class="role-permissions-heading">
+            <div>
+                <span class="role-section-kicker">ACCESS CONTROL</span>
+                <h3><i class="fas fa-key"></i> Manage Permissions</h3>
+                <p>Review and update the permissions assigned to this role.</p>
             </div>
-
-
-            <div class="card-body p-0">
-
-                <div style="max-height:400px; overflow-y:auto;">
-
-                    <table class="table table-hover table-bordered mb-0">
-                        <thead class="">
-                            <tr>
-                                <th width="60">#</th>
-                                <th width="200">Group</th>
-                                <th>Permission</th>
-                                <th width="80">Allow</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-
-                            @php $index = 1; @endphp
-
-                            @foreach ($groupedPermissions as $group => $groupPermissions)
-                                {{-- GROUP HEADER --}}
-                                <tr class="">
-                                    <td colspan="4">
-                                        <div class="d-flex justify-content-between align-items-center">
-                                            <strong>{{ ucfirst($group) }}</strong>
-                                            <div>
-                                                <button type="button" class="btn btn-xs btn-light select-all-btn"
-                                                    data-group="{{ $group }}">
-                                                    Select
-                                                </button>
-
-                                                <button type="button" class="btn btn-xs btn-light unselect-all-btn"
-                                                    data-group="{{ $group }}">
-                                                    Unselect
-                                                </button>
-
-                                            </div>
-
-                                        </div>
-
-                                    </td>
-                                </tr>
-                                {{-- PERMISSIONS --}}
-                                @foreach ($groupPermissions as $permission)
-                                    <tr>
-                                        <td>{{ $index++ }}</td>
-                                        <td> {{ $group }}
-                                        </td>
-                                        <td class="text-muted">
-                                            {{ $permission->name }}
-                                        </td>
-
-                                        <td class="text-center">
-
-                                            <input type="checkbox" name="permissions[]" value="{{ $permission->name }}"
-                                                class="perm-all perm-{{ $group }}"
-                                                {{ in_array($permission->name, $rolePermissions) ? 'checked' : '' }}>
-
-                                        </td>
-                                    </tr>
-                                @endforeach
-                            @endforeach
-                        </tbody>
-
-                    </table>
-
-                </div>
+            <div class="role-permission-total">
+                <i class="fas fa-layer-group"></i>
+                {{ $permissions->total() }} Permissions
             </div>
         </div>
+
+        @forelse ($groupedPermissions as $group => $groupPermissions)
+            <section class="role-permission-group">
+
+                <div class="role-group-header">
+                    <div class="role-group-title">
+                        <span class="role-group-icon">
+                            <i class="fas fa-folder"></i>
+                        </span>
+                        <div>
+                            <h5>{{ \Illuminate\Support\Str::headline($group) }}</h5>
+                            <span>{{ $groupPermissions->count() }} available permissions</span>
+                        </div>
+                    </div>
+
+                    <div class="role-group-actions">
+                        <button type="button"
+                            class="role-select-btn select-all-btn"
+                            data-group="{{ $group }}">
+                            <i class="fas fa-check-double"></i>
+                            Select All
+                        </button>
+
+                        <button type="button"
+                            class="role-unselect-btn unselect-all-btn"
+                            data-group="{{ $group }}">
+                            <i class="fas fa-times"></i>
+                            Clear
+                        </button>
+                    </div>
+                </div>
+
+                <div class="role-permission-grid">
+                    @foreach ($groupPermissions as $permission)
+                        <label class="role-permission-item">
+                            <input type="checkbox"
+                                name="permissions[]"
+                                value="{{ $permission->name }}"
+                                class="role-permission-checkbox"
+                                data-permission-group="{{ $group }}"
+                                @checked(in_array($permission->name, old('permissions', $rolePermissions)))>
+
+                            <span class="role-custom-check">
+                                <i class="fas fa-check"></i>
+                            </span>
+
+                            <span class="role-permission-name">
+                                {{ $permission->name }}
+                            </span>
+                        </label>
+                    @endforeach
+                </div>
+            </section>
+        @empty
+            <div class="role-empty-state">
+                <i class="fas fa-folder-open"></i>
+                <h5>No Permissions Found</h5>
+                <p>No permissions are currently available for this role.</p>
+            </div>
+        @endforelse
+
+        {{-- PAGINATION --}}
+        @if ($permissions->hasPages())
+            <div class="role-pagination">
+                {{ $permissions->links() }}
+            </div>
+        @endif
 
         {{-- SUBMIT --}}
-        <div class="mt-3 text-right">
-
-            <button type="submit" class="btn btn-success">
-                <i class="fas fa-save"></i> Update Role
+        <div class="role-submit-area">
+            <a href="{{ route('roles.index') }}" class="role-cancel-btn">
+                Cancel
+            </a>
+            <button type="submit" class="role-submit-btn role-update-btn">
+                <i class="fas fa-save"></i>
+                Update Role
             </button>
-
         </div>
-
     </form>
-    <div style="height: 50px;"></div>
-
+</div>
 @stop
 
-
-
 @section('js')
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('.select-all-btn').forEach(function (button) {
+        button.addEventListener('click', function () {
+            const group = this.dataset.group;
 
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-
-            // GLOBAL SELECT
-            document.getElementById('selectAllPermissions').addEventListener('click', function() {
-                document.querySelectorAll('.perm-all').forEach(cb => cb.checked = true);
+            document.querySelectorAll('.role-permission-checkbox').forEach(function (checkbox) {
+                if (checkbox.dataset.permissionGroup === group) {
+                    checkbox.checked = true;
+                }
             });
-
-            // GLOBAL UNSELECT
-            document.getElementById('unselectAllPermissions').addEventListener('click', function() {
-                document.querySelectorAll('.perm-all').forEach(cb => cb.checked = false);
-            });
-
-            // GROUP SELECT
-            document.querySelectorAll('.select-all-btn').forEach(btn => {
-
-                btn.addEventListener('click', function() {
-
-                    const group = this.dataset.group;
-
-                    document.querySelectorAll('.perm-' + group)
-                        .forEach(cb => cb.checked = true);
-
-                });
-
-            });
-
-            // GROUP UNSELECT
-            document.querySelectorAll('.unselect-all-btn').forEach(btn => {
-
-                btn.addEventListener('click', function() {
-
-                    const group = this.dataset.group;
-
-                    document.querySelectorAll('.perm-' + group)
-                        .forEach(cb => cb.checked = false);
-
-                });
-
-            });
-
         });
-    </script>
+    });
 
+    document.querySelectorAll('.unselect-all-btn').forEach(function (button) {
+        button.addEventListener('click', function () {
+            const group = this.dataset.group;
+
+            document.querySelectorAll('.role-permission-checkbox').forEach(function (checkbox) {
+                if (checkbox.dataset.permissionGroup === group) {
+                    checkbox.checked = false;
+                }
+            });
+        });
+    });
+});
+</script>
 @stop
