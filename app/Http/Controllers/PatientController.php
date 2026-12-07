@@ -17,22 +17,17 @@ use Illuminate\Support\Str;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Storage;
 
 class PatientController extends Controller
 {
     public function index(Request $request)
     {
-
         // Base Query with Filters
         $baseQuery = Patient::withCount('cancerPhotos')
             ->with('cancerPhotos')
-
             // Global Search (DataTables)
             ->when($request->filled('search.value'), function ($q) use ($request) {
-
                 $search = trim($request->input('search.value'));
-
                 $q->where(function ($query) use ($search) {
 
                     $query->where('patient_code', 'like', "%{$search}%")

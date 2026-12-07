@@ -129,7 +129,6 @@ class PatientCancerPhotoController extends Controller
         );
     }
 
-
     public function patientsSync()
     {
         /*Find Patients Who Have Cancer Photos*/

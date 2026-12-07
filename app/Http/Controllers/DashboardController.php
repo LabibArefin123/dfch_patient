@@ -25,11 +25,7 @@ class DashboardController extends Controller
 
         $today = Carbon::today();
 
-        /*
-    |--------------------------------------------------------------------------
-    | Patient Count
-    |--------------------------------------------------------------------------
-    */
+        /* Patient Count */
 
         $totalPatients = Patient::count();
 
@@ -57,11 +53,7 @@ class DashboardController extends Controller
             ->count();
 
 
-        /*
-    |--------------------------------------------------------------------------
-    | Recommended Patients Count
-    |--------------------------------------------------------------------------
-    */
+        /* Recommended Patients Count */
 
         $totalRecommendedPatients = Patient::where(
             'is_referred',
@@ -106,24 +98,19 @@ class DashboardController extends Controller
             ->count();
 
 
-        /*
-    |--------------------------------------------------------------------------
-    | Emergency Patient History Count
-    |--------------------------------------------------------------------------
-    */
+        /* Emergency Patient History Count*/
 
-        $totalEmergencyPatientHistory =
-            PatientEmergency::count();
+        $totalEmergencyPatientHistory = PatientEmergency::count();
 
         $todayEmergencyPatientHistory =
             PatientEmergency::whereDate(
-                'created_at',
+                'emergency_date',
                 $today
             )->count();
 
         $weeklyEmergencyPatientHistory =
             PatientEmergency::whereBetween(
-                'created_at',
+                'emergency_date',
                 [
                     $today->copy()->startOfWeek(),
                     $today->copy()->endOfWeek()
@@ -132,11 +119,11 @@ class DashboardController extends Controller
 
         $monthlyEmergencyPatientHistory =
             PatientEmergency::whereMonth(
-                'created_at',
+                'emergency_date',
                 $today->month
             )
             ->whereYear(
-                'created_at',
+                'emergency_date',
                 $today->year
             )
             ->count();
@@ -153,13 +140,13 @@ class DashboardController extends Controller
 
         $todayCancerPatientHistory =
             PatientCancerPhoto::whereDate(
-                'created_at',
+                'cancer_date',
                 $today
             )->count();
 
         $weeklyCancerPatientHistory =
             PatientCancerPhoto::whereBetween(
-                'created_at',
+                'cancer_date',
                 [
                     $today->copy()->startOfWeek(),
                     $today->copy()->endOfWeek()
@@ -168,11 +155,11 @@ class DashboardController extends Controller
 
         $monthlyCancerPatientHistory =
             PatientCancerPhoto::whereMonth(
-                'created_at',
+                'cancer_date',
                 $today->month
             )
             ->whereYear(
-                'created_at',
+                'cancer_date',
                 $today->year
             )
             ->count();

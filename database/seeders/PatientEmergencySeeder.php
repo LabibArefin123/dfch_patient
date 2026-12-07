@@ -38,7 +38,7 @@ class PatientEmergencySeeder extends Seeder
                 'reason' => fake()->randomElement($reasons),
                 'emergency_date' => fake()->dateTimeBetween(
                     '2026-12-01 00:00:00',
-                    '2027-06-30 23:59:59'
+                    '2027-06-1 23:59:59'
                 ),
                 'created_at' => now(),
                 'updated_at' => now(),

@@ -31,7 +31,7 @@ class PatientReferenceSeeder extends Seeder
                 DB::table('patient_documents')->insert([
                     'patient_id' => $patientId,
                     'document_name' => ucfirst($type) . ' - ' . fake()->words(2, true),
-                    'file_path' => 'uploads/patient-documents/sample-' . fake()->uuid() . '.pdf',
+                    'file_path' => '',
                     'document_type' => $type,
                     'created_at' => now(),
                     'updated_at' => now(),

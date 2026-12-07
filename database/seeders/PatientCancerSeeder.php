@@ -30,7 +30,7 @@ class PatientCancerSeeder extends Seeder
             $hashes = [];
 
             for ($i = 0; $i < $totalCancer; $i++) {
-                $photos[] = 'uploads/patient-cancer/sample-xray-' . fake()->unique()->numberBetween(1000, 999999) . '.jpg';
+                
                 $descriptions[] = fake()->randomElement([
                     'Chest X-ray showing an abnormal opacity.',
                     'Radiology image requiring specialist review.',
@@ -48,11 +48,15 @@ class PatientCancerSeeder extends Seeder
 
             DB::table('patient_cancer_photos')->insert([
                 'patient_id' => $patientId,
-                'xray_photo' => json_encode($photos),
+                'xray_photo' => null,
                 'total_cancer' => $totalCancer,
                 'xray_description' => json_encode($descriptions),
                 'cancer_remarks' => json_encode($remarks),
                 'cancer_hashes' => json_encode($hashes),
+                'cancer_date' => fake()->dateTimeBetween(
+                    '2026-12-01 00:00:00',
+                    '2027-06-1 23:59:59'
+                ),
                 'created_at' => now(),
                 'updated_at' => now(),
             ]);

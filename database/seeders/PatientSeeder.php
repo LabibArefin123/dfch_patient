@@ -11,7 +11,7 @@ class PatientSeeder extends Seeder
     public function run(): void
     {
         $startDate = Carbon::create(2026, 12, 1);
-        $endDate   = Carbon::create(2026, 6, 30);
+        $endDate   = Carbon::create(2027, 6, 1);
 
         $baseId = Patient::max('id') ?? 0;
 

@@ -11,6 +11,7 @@ class PatientCancerPhoto extends Model
         'xray_photo',
         'total_cancer',
         'xray_description',
+        'cancer_date',
         'cancer_remarks',
         'cancer_hashes',
     ];
@@ -18,6 +19,7 @@ class PatientCancerPhoto extends Model
     protected $casts = [
         'xray_photo' => 'array',
         'cancer_hashes' => 'array',
+        'cancer_date' => 'datetime',
     ];
 
     public function patient()

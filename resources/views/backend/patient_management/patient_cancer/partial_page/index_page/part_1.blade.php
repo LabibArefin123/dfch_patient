@@ -1,7 +1,6 @@
  <td class="patient-info-td">
      @if (isset($report->patient))
          <div class="patient-info-card">
-
              {{-- Patient Avatar --}}
              <div class="patient-info-avatar">
                  <i class="fas fa-user-injured"></i>
@@ -9,13 +8,7 @@
 
              {{-- Patient Details --}}
              <div class="patient-info-content">
-
-                 {{-- Patient Name --}}
-                 <div class="patient-info-name">
-                     {{ $report->patient->patient_name }}
-                 </div>
-
-                 {{-- Patient Code --}}
+                 <div class="patient-info-name"> {{ $report->patient->patient_name }}</div>
                  @if (!empty($report->patient->patient_code))
                      <div class="patient-info-code">
                          <i class="fas fa-id-card"></i>
@@ -48,31 +41,19 @@
                          !empty($report->patient->phone_f_1) ||
                          !empty($report->patient->phone_m_1))
                      <div class="patient-info-phones">
-
                          {{-- Primary Phone --}}
                          @if (!empty($report->patient->phone_1))
                              <div class="patient-phone-item primary">
                                  <i class="fas fa-phone"></i>
-
-                                 <span>
-                                     {{ $report->patient->phone_1 }}
-                                 </span>
-
-                                 <small>Primary</small>
+                                 <span>  {{ $report->patient->phone_1 }}</span>
                              </div>
                          @endif
-
 
                          {{-- Secondary Phone --}}
                          @if (!empty($report->patient->phone_2))
                              <div class="patient-phone-item">
                                  <i class="fas fa-phone-alt"></i>
-
-                                 <span>
-                                     {{ $report->patient->phone_2 }}
-                                 </span>
-
-                                 <small>Secondary</small>
+                                 <span> {{ $report->patient->phone_2 }}  </span>
                              </div>
                          @endif
 
@@ -81,12 +62,7 @@
                          @if (!empty($report->patient->phone_f_1))
                              <div class="patient-phone-item">
                                  <i class="fas fa-male"></i>
-
-                                 <span>
-                                     {{ $report->patient->phone_f_1 }}
-                                 </span>
-
-                                 <small>Father</small>
+                                 <span> {{ $report->patient->phone_f_1 }}</span>
                              </div>
                          @endif
 
@@ -95,20 +71,12 @@
                          @if (!empty($report->patient->phone_m_1))
                              <div class="patient-phone-item">
                                  <i class="fas fa-female"></i>
-
-                                 <span>
-                                     {{ $report->patient->phone_m_1 }}
-                                 </span>
-
-                                 <small>Mother</small>
+                                 <span> {{ $report->patient->phone_m_1 }}  </span>
                              </div>
                          @endif
-
                      </div>
                  @endif
-
              </div>
-
          </div>
      @else
          <div class="patient-info-empty">

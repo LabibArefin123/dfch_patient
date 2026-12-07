@@ -31,12 +31,7 @@ function initializePatientAge() {
    ============================================================ */
 
 function formatPatientAge(age) {
-    /*
-    |--------------------------------------------------------------------------
-    | Invalid / negative age
-    |--------------------------------------------------------------------------
-    */
-
+    /*Invalid / negative age */
     if (age < 0) {
         return "Age unavailable";
     }
