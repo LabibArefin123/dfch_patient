@@ -29,6 +29,13 @@
 
 {{-- Animations --}}
 <link rel="stylesheet" href="{{ asset('css/backend/global_css/06-animations.css') }}">
+
+<link rel="stylesheet" href="{{ asset('css/backend/global_css/premium_user_menu.css') }}">
+<link rel="stylesheet" href="{{ asset('css/backend/global_css/image_modal/image_modal_base.css') }}">
+<link rel="stylesheet" href="{{ asset('css/backend/global_css/image_modal/image_modal_content.css') }}">
+<link rel="stylesheet" href="{{ asset('css/backend/global_css/image_modal/image_modal_resp.css') }}">
+<link rel="stylesheet" href="{{ asset('css/backend/global_css/image_modal/image_modal_info.css') }}">
+<link rel="stylesheet" href="{{ asset('css/backend/global_css/image_modal/image_modal_animation.css') }}">
 <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 {{-- <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet"> --}}
@@ -121,6 +128,10 @@
     <script src="{{ asset('js/backend/global_js/ui_part/global_search/global-search-ui.js') }}"></script>
     <script src="{{ asset('js/backend/global_js/ui_part/date-formatter.js') }}"></script>
     <script src="{{ asset('js/backend/global_js/ui_part/data-table-loader.js') }}"></script>
+
+    <script src="{{ asset('js/backend/global_js/image_modal/image_modal.js') }}"></script>
+    <script src="{{ asset('js/backend/global_js/image_modal/image_modal_info.js') }}"></script>
+    <script src="{{ asset('js/backend/global_js/image_modal/image_modal_load.js') }}"></script>
 
     <script>
         window.Laravel = {
