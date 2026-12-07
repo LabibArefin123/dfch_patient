@@ -22,17 +22,12 @@ class DashboardController extends Controller
     public function index()
     {
         $user = Auth::user();
-
         $today = Carbon::today();
 
         /* Patient Count */
 
         $totalPatients = Patient::count();
-
-        $todayPatients = Patient::whereDate(
-            'date_of_patient_added',
-            $today
-        )->count();
+        $todayPatients = Patient::whereDate('date_of_patient_added', $today)->count();
 
         $weeklyPatients = Patient::whereBetween(
             'date_of_patient_added',
@@ -55,10 +50,7 @@ class DashboardController extends Controller
 
         /* Recommended Patients Count */
 
-        $totalRecommendedPatients = Patient::where(
-            'is_referred',
-            1
-        )->count();
+        $totalRecommendedPatients = Patient::where('is_referred', 1)->count();
 
         $todayRecommendedPatients = Patient::where(
             'is_referred',
@@ -99,14 +91,10 @@ class DashboardController extends Controller
 
 
         /* Emergency Patient History Count*/
-
         $totalEmergencyPatientHistory = PatientEmergency::count();
 
         $todayEmergencyPatientHistory =
-            PatientEmergency::whereDate(
-                'emergency_date',
-                $today
-            )->count();
+            PatientEmergency::whereDate('emergency_date', $today)->count();
 
         $weeklyEmergencyPatientHistory =
             PatientEmergency::whereBetween(
@@ -129,20 +117,9 @@ class DashboardController extends Controller
             ->count();
 
 
-        /*
-    |--------------------------------------------------------------------------
-    | Cancer Patient History Count
-    |--------------------------------------------------------------------------
-    */
-
-        $totalCancerPatientHistory =
-            PatientCancerPhoto::count();
-
-        $todayCancerPatientHistory =
-            PatientCancerPhoto::whereDate(
-                'cancer_date',
-                $today
-            )->count();
+        /* Cancer Patient History Count  */
+        $totalCancerPatientHistory = PatientCancerPhoto::count();
+        $todayCancerPatientHistory = PatientCancerPhoto::whereDate('cancer_date', $today)->count();
 
         $weeklyCancerPatientHistory =
             PatientCancerPhoto::whereBetween(
@@ -164,13 +141,7 @@ class DashboardController extends Controller
             )
             ->count();
 
-
-        /*
-    |--------------------------------------------------------------------------
-    | Dashboard View
-    |--------------------------------------------------------------------------
-    */
-
+        /*Dashboard View*/
         return view(
             'backend.dashboard_page.dashboard',
             compact(
