@@ -1,0 +1,56 @@
+/* =========================================
+   CANCER IMAGE AND DESCRIPTION MODALS
+========================================= */
+
+.cancer-image-modal-content {
+    overflow: hidden;
+    border: 0;
+    border-radius: 13px;
+}
+
+.cancer-image-modal-content .modal-header {
+    padding: 15px 20px;
+    border-bottom: 1px solid #edf0f4;
+}
+
+.cancer-image-modal-content .modal-title {
+    color: #344256;
+    font-size: 14px;
+    font-weight: 750;
+}
+
+.cancer-image-modal-content .modal-body {
+    padding: 20px;
+    background: #f7f9fc;
+}
+
+.cancer-large-image {
+    max-width: 100%;
+    max-height: 72vh;
+    border-radius: 8px;
+    object-fit: contain;
+}
+
+#patientCancerDescriptionModal .modal-content {
+    overflow: hidden;
+    border: 0;
+    border-radius: 13px;
+}
+
+#patientCancerDescriptionModal .modal-header {
+    border-bottom: 1px solid #edf0f4;
+}
+
+#patientCancerDescriptionModalTitle {
+    color: #344256;
+    font-size: 14px;
+    font-weight: 750;
+}
+
+#patientCancerDescriptionModalContent {
+    color: #59677a;
+    font-size: 12px;
+    line-height: 1.9;
+    overflow-wrap: anywhere;
+    white-space: normal;
+}

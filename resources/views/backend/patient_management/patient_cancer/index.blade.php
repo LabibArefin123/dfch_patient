@@ -1,257 +1,204 @@
+
 @extends('adminlte::page')
 
-@section('title', 'Patient Cancer Photos')
+@section('title', 'Patient Cancer Reports')
 
 @section('adminlte_css')
-    <link rel="stylesheet" href="{{ asset('css/backend/patient_page/patient_cancer/index_page/patient_info.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/backend/patient_page/patient_cancer/index_page/patient_info_card.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/backend/patient_page/patient_cancer/index_page/patient_info_details.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/backend/patient_page/patient_cancer/index_page/patient_info_phone.css') }}">
-    <link rel="stylesheet"
-        href="{{ asset('css/backend/patient_page/patient_cancer/index_page/patient_info_responsive.css') }}">
-    <link rel="stylesheet"
-        href="{{ asset('css/backend/patient_page/patient_cancer/index_page/patient_filter_button.css') }}">
-
+    <link rel="stylesheet" href="{{ asset('css/backend/patient_page/patient_cancer/index_page/cancer_header.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/backend/patient_page/patient_cancer/index_page/cancer_layout.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/backend/patient_page/patient_cancer/index_page/cancer_table.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/backend/patient_page/patient_cancer/index_page/cancer_modal.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/backend/patient_page/patient_cancer/index_page/cancer_responsive.css') }}">
 @stop
 
 @section('content_header')
     @include('backend.patient_management.patient_cancer.partial_page.index_page.header_part')
 @stop
 
-
 @section('content')
+
     @include('backend.patient_management.modals.patient_cancer.index_page.patient_sync_modal')
     @include('backend.patient_management.modals.patient_cancer.index_page.full_description_modal')
-    <div class="container-fluid">
-        <div class="card card-outline card-danger">
-            <div class="card-header">
-                <div class="row">
-                    <div class="col-md-8">
-                        <div class="cancer-header">
-                            <h5 class="cancer-header-title">
-                                <i class="fas fa-ambulance text-danger mr-2"></i>
-                                Cancer List
-                            </h5>
 
-                            <button type="button" class="btn btn-danger btn-sm cancer-filter-btn"
-                                id="patientCancerFilterButton">
-                                <i class="fas fa-filter mr-1"></i>
-                                Filter
-                            </button>
-                        </div>
+    <div class="cancer-page">
+
+        {{-- Summary --}}
+        <div class="row cancer-summary-row">
+
+            <div class="col-md-6 col-xl-3">
+                <div class="cancer-summary-card">
+                    <div class="cancer-summary-icon reports">
+                        <i class="fas fa-file-medical-alt"></i>
                     </div>
-                </div>
-                <div class="card-body border-bottom d-none" id="patientCancerFilterPanel">
-                    <div class="row align-items-end">
-                        <div class="col-lg-12 col-md-12 mb-2">
-                            <label class="font-weight-semibold">
-                                <i class="fas fa-search text-primary mr-1"></i>
-                                Patient Search
-                            </label>
-
-                            <input type="text" id="patientCancerSearch" class="form-control"
-                                placeholder="Search patient name, patient code or cancer remarks...">
-                        </div>
+                    <div>
+                        <span>Total Reports</span>
+                        <h3>{{ number_format($totalReports) }}</h3>
                     </div>
                 </div>
             </div>
 
-            <div class="card-body table-responsive">
-                <div id="patientCancerFilterLoading" class="text-center py-3 d-none">
-                    <i class="fas fa-spinner fa-spin fa-lg text-danger"></i>
-                    <div class="mt-2 text-muted">
-                        Loading cancer history...
+            <div class="col-md-6 col-xl-3">
+                <div class="cancer-summary-card">
+                    <div class="cancer-summary-icon patients">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div>
+                        <span>Patients With Reports</span>
+                        <h3>{{ number_format($patientsWithReports) }}</h3>
                     </div>
                 </div>
-                <table class="table table-hover table-bordered" id="dataTables">
-                    <thead class="bg-danger text-white">
+            </div>
+
+            <div class="col-md-6 col-xl-3">
+                <div class="cancer-summary-card">
+                    <div class="cancer-summary-icon images">
+                        <i class="fas fa-x-ray"></i>
+                    </div>
+                    <div>
+                        <span>Report Management</span>
+                        <h3>Active</h3>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-xl-3">
+                <div class="cancer-summary-card">
+                    <div class="cancer-summary-icon sync">
+                        <i class="fas fa-sync-alt"></i>
+                    </div>
+                    <div>
+                        <span>Patient Sync</span>
+                        <h3>Available</h3>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        {{-- Main Table --}}
+        <div class="cancer-main-card">
+
+            <div class="cancer-table-header">
+
+                <div>
+                    <h5>
+                        <i class="fas fa-folder-open"></i>
+                        Cancer Report Records
+                    </h5>
+                    <p>Browse and manage patient cancer history and X-ray records.</p>
+                </div>
+
+                <div class="cancer-table-status">
+                    <span class="cancer-status-dot"></span>
+                    Live Records
+                </div>
+
+            </div>
+
+            {{-- Search Toolbar --}}
+            <div class="cancer-toolbar">
+
+                <div class="cancer-search-wrapper">
+                    <i class="fas fa-search"></i>
+
+                    <input type="text"
+                        id="patientCancerSearch"
+                        class="form-control"
+                        placeholder="Search patient name, code or remarks...">
+
+                    <button type="button" id="clearCancerSearch" title="Clear search">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+
+                <div class="cancer-toolbar-info">
+                    <i class="fas fa-info-circle"></i>
+                    Search updates automatically
+                </div>
+
+            </div>
+
+            {{-- DataTable --}}
+            <div class="cancer-table-wrapper">
+
+                <table class="table cancer-data-table"
+                    id="cancerReportsTable"
+                    width="100%">
+
+                    <thead>
                         <tr>
-                            <th width="60">#</th>
+                            <th width="55">#</th>
                             <th>Patient</th>
-                            <th>Total Cancer</th>
-                            <th>X-Ray Images</th>
+                            <th width="110">Total Cancer</th>
+                            <th width="145">X-Ray Images</th>
                             <th>Description</th>
                             <th>Remarks</th>
-                            <th width="180">Action</th>
+                            <th width="125">Date</th>
+                            <th width="120">Actions</th>
                         </tr>
                     </thead>
-                    {{-- PATIENT AGE INFO --}}
-                    <tbody id="patientCancerTableBody">
-                        @forelse($patientCancerPhotos as $report)
-                            <tr>
-                                <td class="text-center align-middle">
-                                    {{ $loop->iteration }}
-                                </td>
-                                {{-- Patient Card TD --}}
-                                @if (isset($report->patient))
-                                    <td> {{ $report->patient->patient_name }}</td>
-                                @else
-                                    <div class="patient-info-empty">
-                                        <i class="fas fa-user-slash"></i>
-                                        <span>Patient information unavailable</span>
-                                    </div>
-                                @endif
-                                <td class="text-center align-middle">
-                                    <span class="badge badge-danger p-2">
-                                        {{ $report->total_cancer }}
-                                    </span>
-                                </td>
 
-                                <td>
-                                    @if (!empty($report->xray_photo) && is_array($report->xray_photo))
-                                        <div class="d-flex flex-wrap align-items-center">
-                                            @foreach ($report->xray_photo as $photo)
-                                                <style>
-                                                    /* Premium Hover Animation for Thumbnails */
-                                                    .magnify-img:hover {
-                                                        transform: scale(1.08) translateY(-2px);
-                                                        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
-                                                    }
-                                                </style>
-                                                <a href="#" data-bs-toggle="modal" data-bs-target="#imageZoomModal"
-                                                    data-bs-img-src="{{ asset($photo) }}" style="text-decoration: none;">
-                                                    <img src="{{ asset($photo) }}" class="img-thumbnail m-1 magnify-img"
-                                                        alt="X-Ray Photo"
-                                                        style="
-                                                        width: 40px;
-                                                        height: 40px;
-                                                        object-fit: contain;
-                                                        cursor: zoom-in;
-                                                            transition: transform 0.2s ease, box-shadow 0.2s ease;
-                                                    ">
-                                                </a>
-                                            @endforeach
-                                        </div>
-                                    @else
-                                        <span class="text-muted">No Image</span>
-                                    @endif
-                                </td>
-                                <td class="description-column">
-                                    @if (!empty($report->description_preview))
-                                        <div class="content-preview">
-                                            @foreach ($report->description_preview as $description)
-                                                @php
-                                                    $words = preg_split('/\s+/', trim($description));
-                                                @endphp
+                    <tbody></tbody>
 
-                                                <div class="preview-item">
-
-                                                    @if (count($words) > 10)
-                                                        <span>
-                                                            {{ implode(' ', array_slice($words, 0, 10)) }}
-                                                        </span>
-
-                                                        <button type="button"
-                                                            class="btn btn-link btn-sm p-0 patient-cancer-desc-info-btn"
-                                                            data-type="description" data-text="{{ $description }}">
-                                                            [....]
-                                                        </button>
-                                                    @else
-                                                        {!! nl2br(e($description)) !!}
-                                                    @endif
-
-                                                </div>
-                                            @endforeach
-                                        </div>
-                                    @else
-                                        <span class="text-muted">-</span>
-                                    @endif
-                                </td>
-                                <td class="remarks-column">
-                                    @if (!empty($report->remarks_preview))
-                                        @php
-                                            $remarksWords = preg_split('/\s+/', trim($report->remarks_preview));
-                                        @endphp
-
-                                        <div class="content-preview">
-
-                                            <div class="preview-item">
-
-                                                @if (count($remarksWords) > 10)
-                                                    <span>
-                                                        {{ implode(' ', array_slice($remarksWords, 0, 10)) }}
-                                                    </span>
-
-                                                    <button type="button"
-                                                        class="btn btn-link btn-sm p-0 patient-cancer-desc-info-btn"
-                                                        data-type="remarks" data-text="{{ $report->remarks_preview }}">
-                                                        [....]
-                                                    </button>
-                                                @else
-                                                    {!! nl2br(e($report->remarks_preview)) !!}
-                                                @endif
-
-                                            </div>
-
-                                        </div>
-                                    @else
-                                        <span class="text-muted">-</span>
-                                    @endif
-                                </td>
-                                <td class="text-center">
-                                    <a href="{{ route('patient-cancer-photos.show', $report->id) }}"
-                                        class="btn btn-info btn-sm">
-                                        <i class="fas fa-eye"></i>
-                                    </a>
-
-                                    <a href="{{ route('patient-cancer-photos.edit', $report->id) }}"
-                                        class="btn btn-warning btn-sm">
-                                        <i class="fas fa-edit"></i>
-                                    </a>
-                                    <form action="{{ route('patient-cancer-photos.destroy', $report->id) }}" method="POST"
-                                        class="d-inline deleteConfirmModal">
-                                        @csrf
-                                        @method('DELETE')
-                                        <button type="button" class="btn btn-sm btn-danger"
-                                            onclick="triggerDeleteModal('{{ route('patient-cancer-photos.destroy', $report->id) }}')">
-                                            <i class="fas fa-trash"></i>
-                                        </button>
-                                    </form>
-                                </td>
-                            </tr>
-                        @empty
-                            <tr>
-                                <td colspan="7" class="text-center text-muted">
-                                    <i class="fas fa-folder-open fa-2x"></i>
-                                    <br><br>
-                                    No Cancer Report Found.
-                                </td>
-                            </tr>
-                        @endforelse
-                    </tbody>
                 </table>
+
+            </div>
+
+            <div class="cancer-table-footer">
+                <span>
+                    <i class="fas fa-shield-alt"></i>
+                    Patient medical records are managed securely.
+                </span>
+            </div>
+
+        </div>
+
+    </div>
+
+    {{-- Image Preview Modal --}}
+    <div class="modal fade" id="cancerImageModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content cancer-image-modal-content">
+
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        <i class="fas fa-x-ray text-danger mr-2"></i>
+                        X-Ray Image Preview
+                    </h5>
+                    <button type="button" class="close" data-dismiss="modal">
+                        <span>&times;</span>
+                    </button>
+                </div>
+
+                <div class="modal-body text-center">
+                    <img src=""
+                        id="cancerImagePreview"
+                        class="cancer-large-image"
+                        alt="X-Ray Preview">
+                </div>
+
             </div>
         </div>
     </div>
+
 @stop
 
 @section('js')
+
     <script>
-        window.PatientCancerSync = {
-            syncUrl: @json(route('patient-cancer-photos.sync'))
+        window.PatientCancerConfig = {
+            dataUrl: @json(route('patient-cancer-photos.index')),
+            syncUrl: @json(route('patient-cancer-photos.sync')),
+            showUrl: @json(route('patient-cancer-photos.show', '__ID__')),
+            editUrl: @json(route('patient-cancer-photos.edit', '__ID__')),
+            destroyUrl: @json(route('patient-cancer-photos.destroy', '__ID__')),
+            csrf: @json(csrf_token())
         };
     </script>
-    <script>
-        window.patientCancerRoutes = {
-            show: "{{ route('patient-cancer-photos.show', '__ID__') }}",
-            edit: "{{ route('patient-cancer-photos.edit', '__ID__') }}",
-            destroy: "{{ route('patient-cancer-photos.destroy', '__ID__') }}",
-            csrf: "{{ csrf_token() }}"
-        };
-    </script>
-    <script src="{{ asset('js/backend/patient_management/patient_cancer/index_page/patient_age.js') }}"></script>
-    <script
-        src="{{ asset('js/backend/patient_management/patient_cancer/index_page/patient_cancer_description_info.js') }}">
-    </script>
-    <script src="{{ asset('js/backend/patient_management/patient_cancer/index_page/patient_cancer_filter.js') }}"></script>
-    <script src="{{ asset('js/backend/patient_management/patient_cancer/index_page/patient_cancer_sync_init.js') }}">
-    </script>
-    <script src="{{ asset('js/backend/patient_management/patient_cancer/index_page/patient_cancer_sync_ui.js') }}">
-    </script>
-    <script src="{{ asset('js/backend/patient_management/patient_cancer/index_page/patient_cancer_sync_request.js') }}">
-    </script>
-    <script src="{{ asset('js/backend/patient_management/patient_cancer/index_page/patient_cancer_sync_animation.js') }}">
-    </script>
-    <script src="{{ asset('js/backend/patient_management/patient_cancer/index_page/patient_cancer_sync_status.js') }}">
-    </script>
+
+    <script src="{{ asset('js/backend/patient_management/patient_cancer/index_page/cancer_datatable.js') }}"></script>
+    <script src="{{ asset('js/backend/patient_management/patient_cancer/index_page/cancer_description.js') }}"></script>
+    <script src="{{ asset('js/backend/patient_management/patient_cancer/index_page/cancer_actions.js') }}"></script>
+    <script src="{{ asset('js/backend/patient_management/patient_cancer/index_page/cancer_sync.js') }}"></script>
+
 @stop

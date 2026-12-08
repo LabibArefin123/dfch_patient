@@ -1,0 +1,303 @@
+/* =========================================
+   CANCER DATATABLE
+========================================= */
+
+.cancer-table-wrapper {
+    width: 100%;
+    padding: 0 15px;
+    overflow-x: auto;
+}
+
+.cancer-data-table {
+    width: 100% !important;
+    margin: 0 !important;
+    border-collapse: separate !important;
+    border-spacing: 0;
+}
+
+.cancer-data-table thead th {
+    padding: 13px 11px !important;
+    border: 0 !important;
+    border-bottom: 1px solid #e9edf2 !important;
+    background: #f7f9fc;
+    color: #738094;
+    font-size: 10px;
+    font-weight: 750;
+    letter-spacing: 0.35px;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.cancer-data-table tbody td {
+    padding: 13px 11px !important;
+    border-top: 0 !important;
+    border-bottom: 1px solid #f0f2f5 !important;
+    color: #526074;
+    font-size: 11px;
+    vertical-align: middle !important;
+}
+
+.cancer-data-table tbody tr:hover {
+    background: #fcfdff;
+}
+
+.cancer-data-table tbody tr:last-child td {
+    border-bottom: 0 !important;
+}
+
+.cancer-data-table .sorting:before,
+.cancer-data-table .sorting:after,
+.cancer-data-table .sorting_asc:before,
+.cancer-data-table .sorting_asc:after,
+.cancer-data-table .sorting_desc:before,
+.cancer-data-table .sorting_desc:after {
+    display: none !important;
+}
+
+/* Patient */
+
+.cancer-patient {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 170px;
+}
+
+.cancer-patient-avatar {
+    width: 39px;
+    height: 39px;
+    flex-shrink: 0;
+    border: 2px solid #f0f2f6;
+    border-radius: 11px;
+    object-fit: cover;
+}
+
+.cancer-patient-details {
+    min-width: 0;
+}
+
+.cancer-patient-name {
+    overflow: hidden;
+    margin-bottom: 4px;
+    color: #344256;
+    font-size: 11px;
+    font-weight: 750;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.cancer-patient-code {
+    color: #929dab;
+    font-size: 9px;
+    font-weight: 600;
+}
+
+.cancer-patient-code i {
+    margin-right: 3px;
+    color: #6c91cb;
+}
+
+.cancer-patient-empty {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #a2aab5;
+    font-size: 10px;
+}
+
+/* Cancer count */
+
+.cancer-count-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 10px;
+    border-radius: 8px;
+    background: #fff0f1;
+    color: #cf4356;
+    font-size: 11px;
+    font-weight: 750;
+    white-space: nowrap;
+}
+
+.cancer-count-badge i {
+    font-size: 10px;
+}
+
+/* X-ray thumbnails */
+
+.cancer-photo-list {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    min-width: 100px;
+}
+
+.cancer-photo-preview {
+    width: 38px;
+    height: 38px;
+    padding: 2px;
+    overflow: hidden;
+    border: 1px solid #e7ebf0;
+    border-radius: 7px;
+    background: #fff;
+    cursor: zoom-in;
+    transition: 0.2s ease;
+}
+
+.cancer-photo-preview:hover {
+    border-color: #d9485b;
+    transform: translateY(-2px);
+}
+
+.cancer-photo-preview img {
+    width: 100%;
+    height: 100%;
+    border-radius: 4px;
+    object-fit: cover;
+}
+
+.cancer-photo-more {
+    color: #7f8da1;
+    font-size: 10px;
+    font-weight: 750;
+}
+
+/* Description and remarks */
+
+.cancer-text-preview {
+    min-width: 110px;
+    max-width: 190px;
+    color: #697689;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.cancer-text-preview span {
+    display: inline;
+}
+
+.cancer-more-btn {
+    display: inline-block;
+    margin-left: 4px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #d4485a;
+    font-size: 10px;
+    font-weight: 750;
+    cursor: pointer;
+}
+
+.cancer-more-btn:hover {
+    text-decoration: underline;
+}
+
+.cancer-muted {
+    color: #a6afba;
+    font-size: 10px;
+}
+
+/* Date */
+
+.cancer-date {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #748196;
+    font-size: 10px;
+    white-space: nowrap;
+}
+
+.cancer-date i {
+    color: #d17b89;
+}
+
+/* Action buttons */
+
+.cancer-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+}
+
+.cancer-action-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border: 0;
+    border-radius: 7px;
+    text-decoration: none !important;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.cancer-action-btn.view {
+    background: #edf4ff;
+    color: #4777c5;
+}
+
+.cancer-action-btn.edit {
+    background: #fff6e8;
+    color: #d79536;
+}
+
+.cancer-action-btn.delete {
+    background: #fff0f1;
+    color: #d9485b;
+}
+
+.cancer-action-btn:hover {
+    transform: translateY(-2px);
+    filter: brightness(0.95);
+}
+
+/* DataTables controls */
+
+.cancer-main-card .dataTables_wrapper {
+    padding-bottom: 0;
+}
+
+.cancer-main-card .dataTables_length,
+.cancer-main-card .dataTables_info {
+    padding: 13px 18px;
+    color: #8c97a5;
+    font-size: 10px;
+}
+
+.cancer-main-card .dataTables_length select {
+    margin: 0 5px;
+    border: 1px solid #e7ebf0;
+    border-radius: 6px;
+    font-size: 11px;
+}
+
+.cancer-main-card .dataTables_paginate {
+    padding: 10px 18px 14px;
+    font-size: 10px;
+}
+
+.cancer-main-card .page-link {
+    border-color: #edf0f4;
+    color: #65748b;
+    font-size: 10px;
+}
+
+.cancer-main-card .page-item.active .page-link {
+    border-color: #d9485b;
+    background: #d9485b;
+    color: #fff;
+}
+
+.cancer-main-card .dataTables_processing {
+    padding: 12px !important;
+    border: 1px solid #f0e0e3 !important;
+    border-radius: 8px;
+    background: #fff !important;
+    color: #d9485b !important;
+    font-size: 11px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+}

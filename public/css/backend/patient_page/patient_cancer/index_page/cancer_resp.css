@@ -1,0 +1,109 @@
+
+/* =========================================
+   CANCER RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 991.98px) {
+    .cancer-summary-card {
+        min-height: 80px;
+    }
+
+    .cancer-table-wrapper {
+        padding: 0 10px;
+    }
+
+    .cancer-table-header,
+    .cancer-toolbar {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .cancer-page-header {
+        align-items: flex-start;
+    }
+
+    .cancer-heading-left h1 {
+        font-size: 18px;
+    }
+
+    .cancer-heading-left p {
+        max-width: 260px;
+        line-height: 1.6;
+    }
+
+    .cancer-heading-icon {
+        width: 45px;
+        height: 45px;
+        font-size: 19px;
+    }
+
+    .cancer-heading-actions {
+        width: 100%;
+    }
+
+    .cancer-sync-btn,
+    .cancer-add-btn {
+        flex: 1;
+    }
+
+    .cancer-table-header {
+        align-items: flex-start;
+    }
+
+    .cancer-toolbar-info {
+        display: none;
+    }
+
+    .cancer-search-wrapper {
+        max-width: none;
+    }
+
+    .cancer-table-status {
+        font-size: 9px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .cancer-heading-left {
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .cancer-heading-left h1 {
+        font-size: 16px;
+    }
+
+    .cancer-heading-left p {
+        font-size: 10px;
+    }
+
+    .cancer-table-header {
+        padding: 15px 12px;
+    }
+
+    .cancer-table-header p {
+        max-width: 220px;
+        line-height: 1.6;
+    }
+
+    .cancer-summary-card {
+        min-height: 75px;
+        padding: 12px;
+    }
+
+    .cancer-summary-card h3 {
+        font-size: 17px;
+    }
+
+    .cancer-summary-icon {
+        width: 39px;
+        height: 39px;
+        font-size: 15px;
+    }
+
+    .cancer-table-wrapper {
+        padding: 0 5px;
+    }
+}

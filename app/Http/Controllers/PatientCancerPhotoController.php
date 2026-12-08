@@ -12,122 +12,283 @@ use Spatie\Image\Image;
 use Spatie\Image\Enums\Fit;
 use Illuminate\Support\Facades\File;
 use Carbon\Carbon;
+use Yajra\DataTables\Facades\DataTables;
 
 class PatientCancerPhotoController extends Controller
 {
     /** Display a listing. */
+
     public function index(Request $request)
     {
-        $search = $request->search;
-        $query = PatientCancerPhoto::with('patient')->latest();
+        if ($request->ajax()) {
+            $query = PatientCancerPhoto::with('patient')
+                ->select('patient_cancer_photos.*')
+                ->latest();
 
-        if ($search) {
-            $query->where(function ($q) use ($search) {
-                $q->whereHas('patient', function ($patientQuery) use ($search) {
-                    $patientQuery->where('patient_name', 'like', "%{$search}%")
-                        ->orWhere('patient_code', 'like', "%{$search}%");
-                })->orWhere('cancer_remarks', 'like', "%{$search}%");
-            });
-        }
+            return DataTables::eloquent($query)
+                ->filter(function ($query) use ($request) {
+                    $search = trim($request->input('search.value', ''));
 
-        $patientCancerPhotos = $query->get();
-
-        $patientCancerPhotos->transform(function ($report) {
-
-            $report->description_preview = collect($report->xray_description ?? [])
-                ->map(function ($description) {
-                    if (empty($description)) {
-                        return null;
+                    if ($search === '') {
+                        return;
                     }
 
-                    $text = html_entity_decode(
-                        $description,
-                        ENT_QUOTES | ENT_HTML5,
-                        'UTF-8'
+                    $query->where(function ($q) use ($search) {
+                        $q->whereHas('patient', function ($patientQuery) use ($search) {
+                            $patientQuery->where('patient_name', 'like', "%{$search}%")
+                                ->orWhere('patient_code', 'like', "%{$search}%");
+                        })->orWhere('cancer_remarks', 'like', "%{$search}%");
+                    });
+                }, true)
+
+                ->addIndexColumn()
+
+                ->addColumn('patient', function ($report) {
+                    $patient = $report->patient;
+
+                    if (!$patient) {
+                        return '
+                        <div class="cancer-patient-empty">
+                            <i class="fas fa-user-slash"></i>
+                            <span>Patient unavailable</span>
+                        </div>
+                    ';
+                    }
+
+                    $name = e($patient->patient_name ?? 'Unknown Patient');
+                    $code = e($patient->patient_code ?? 'N/A');
+
+                    $photo = $patient->patient_image
+                        ? asset('uploads/images/patients/' . $patient->patient_image)
+                        : asset('uploads/images/default.jpg');
+
+                    return '
+                    <div class="cancer-patient">
+                        <img src="' . e($photo) . '"
+                             class="cancer-patient-avatar"
+                             alt="Patient">
+
+                        <div class="cancer-patient-details">
+                            <div class="cancer-patient-name">' . $name . '</div>
+                            <div class="cancer-patient-code">
+                                <i class="fas fa-id-card"></i>
+                                ' . $code . '
+                            </div>
+                        </div>
+                    </div>
+                ';
+                })
+
+                ->addColumn('total_cancer', function ($report) {
+                    return '
+                    <span class="cancer-count-badge">
+                        <i class="fas fa-ribbon"></i>
+                        ' . (int) $report->total_cancer . '
+                    </span>
+                ';
+                })
+
+                ->addColumn('photos', function ($report) {
+                    $photos = $this->normalizeCancerArray($report->xray_photo);
+
+                    if (empty($photos)) {
+                        return '<span class="cancer-muted">No images</span>';
+                    }
+
+                    $html = '<div class="cancer-photo-list">';
+
+                    foreach (array_slice($photos, 0, 4) as $photo) {
+                        $url = asset($photo);
+
+                        $html .= '
+                        <button type="button"
+                            class="cancer-photo-preview"
+                            data-image="' . e($url) . '"
+                            title="View X-ray image">
+                            <img src="' . e($url) . '" alt="X-ray">
+                        </button>
+                    ';
+                    }
+
+                    if (count($photos) > 4) {
+                        $html .= '
+                        <span class="cancer-photo-more">
+                            +' . (count($photos) - 4) . '
+                        </span>
+                    ';
+                    }
+
+                    $html .= '</div>';
+
+                    return $html;
+                })
+
+                ->addColumn('description', function ($report) {
+                    $descriptions = $this->normalizeCancerArray(
+                        $report->xray_description
                     );
 
-                    $text = preg_replace('/<li>\s*(?:<br\s*\/?>)?\s*<\/li>/i', '', $text);
-                    $text = preg_replace('/<li[^>]*>\s*/i', '• ', $text);
-                    $text = preg_replace('/<\/li>/i', "\n", $text);
-                    $text = preg_replace('/<br\s*\/?>/i', "\n", $text);
-                    $text = preg_replace('/<\/p>/i', "\n", $text);
-                    $text = strip_tags($text);
-                    $text = str_replace(["\r\n", "\r"], "\n", $text);
-                    $text = preg_replace("/[ \t]+/", " ", $text);
-                    $text = preg_replace("/\n{2,}/", "\n", $text);
-                    $text = preg_replace('/^[ \t]*•[ \t]*(?=\n|$)/m', '', $text);
+                    $descriptions = collect($descriptions)
+                        ->filter(fn($value) => is_string($value) && trim($value) !== '')
+                        ->map(fn($value) => $this->cleanCancerText($value))
+                        ->values()
+                        ->all();
 
-                    return trim($text);
+                    return $this->cancerPreviewHtml(
+                        implode("\n\n", $descriptions),
+                        'description'
+                    );
                 })
-                ->filter(function ($description) {
-                    return !empty(trim($description));
+
+                ->addColumn('remarks', function ($report) {
+                    $remarks = $report->cancer_remarks;
+
+                    if (is_array($remarks)) {
+                        $remarks = implode("\n", $remarks);
+                    }
+
+                    return $this->cancerPreviewHtml(
+                        $this->cleanCancerText($remarks ?? ''),
+                        'remarks'
+                    );
                 })
-                ->values()
-                ->toArray();
 
-            $remarks = $report->cancer_remarks;
+                ->addColumn('report_date', function ($report) {
+                    return $report->created_at
+                        ? '<div class="cancer-date">
+                            <i class="far fa-calendar-alt"></i>
+                            <span>' . e($report->created_at->format('d M Y')) . '</span>
+                       </div>'
+                        : '<span class="cancer-muted">-</span>';
+                })
 
-            if (is_array($remarks)) {
-                $remarks = implode("\n", $remarks);
-            }
+                ->addColumn('action', function ($report) {
+                    $showUrl = route('patient-cancer-photos.show', $report->id);
+                    $editUrl = route('patient-cancer-photos.edit', $report->id);
+                    $deleteUrl = route('patient-cancer-photos.destroy', $report->id);
 
-            $remarks = html_entity_decode(
-                $remarks ?? '',
-                ENT_QUOTES | ENT_HTML5,
-                'UTF-8'
-            );
+                    return '
+                    <div class="cancer-actions">
+                        <a href="' . $showUrl . '"
+                           class="cancer-action-btn view"
+                           title="View report">
+                            <i class="fas fa-eye"></i>
+                        </a>
 
-            $remarks = preg_replace('/<li>\s*(?:<br\s*\/?>)?\s*<\/li>/i', '', $remarks);
-            $remarks = preg_replace('/<li[^>]*>\s*/i', '• ', $remarks);
-            $remarks = preg_replace('/<\/li>/i', "\n", $remarks);
-            $remarks = preg_replace('/<br\s*\/?>/i', "\n", $remarks);
-            $remarks = preg_replace('/<\/p>/i', "\n", $remarks);
-            $remarks = strip_tags($remarks);
-            $remarks = str_replace(["\r\n", "\r"], "\n", $remarks);
-            $remarks = preg_replace("/[ \t]+/", " ", $remarks);
-            $remarks = preg_replace("/\n{2,}/", "\n", $remarks);
-            $remarks = preg_replace('/^[ \t]*•[ \t]*(?=\n|$)/m', '', $remarks);
+                        <a href="' . $editUrl . '"
+                           class="cancer-action-btn edit"
+                           title="Edit report">
+                            <i class="fas fa-edit"></i>
+                        </a>
 
-            $report->remarks_preview = trim($remarks);
+                        <button type="button"
+                           class="cancer-action-btn delete cancer-delete-btn"
+                           data-url="' . e($deleteUrl) . '"
+                           title="Delete report">
+                            <i class="fas fa-trash-alt"></i>
+                        </button>
+                    </div>
+                ';
+                })
 
-            return $report;
-        });
-
-        if ($request->ajax()) {
-            return response()->json([
-                'status' => true,
-                'data' => $patientCancerPhotos->map(function ($report) {
-
-                    return [
-                        'id' => $report->id,
-                        'patient_id' => $report->patient_id,
-                        'patient_code' => $report->patient?->patient_code ?? '-',
-                        'patient_name' => $report->patient?->patient_name ?? '-',
-                        'patient_photo' => $report->patient?->patient_image
-                            ? asset('uploads/images/patients/' . $report->patient->patient_image)
-                            : asset('uploads/images/default.jpg'),
-                        'description_preview' => $report->description_preview,
-                        'remarks_preview' => $report->remarks_preview,
-                        'created_at' => $report->created_at
-                            ? $report->created_at->format('d M Y h:i A')
-                            : '-',
-                        'updated_at' => $report->updated_at
-                            ? $report->updated_at->format('d M Y h:i A')
-                            : '-',
-                    ];
-                })->values(),
-                'count' => $patientCancerPhotos->count(),
-            ]);
+                ->rawColumns([
+                    'patient',
+                    'total_cancer',
+                    'photos',
+                    'description',
+                    'remarks',
+                    'report_date',
+                    'action',
+                ])
+                ->toJson();
         }
+
+        $totalReports = PatientCancerPhoto::count();
+
+        $patientsWithReports = PatientCancerPhoto::distinct('patient_id')
+            ->count('patient_id');
 
         return view(
             'backend.patient_management.patient_cancer.index',
-            compact(
-                'patientCancerPhotos',
-                'search'
-            )
+            compact('totalReports', 'patientsWithReports')
         );
     }
+
+    /**
+     * Normalize JSON / array attributes.
+     */
+    private function normalizeCancerArray($value): array
+    {
+        if (is_array($value)) {
+            return $value;
+        }
+
+        if (is_string($value)) {
+            $decoded = json_decode($value, true);
+
+            return is_array($decoded) ? $decoded : [];
+        }
+
+        return [];
+    }
+
+    /**
+     * Convert rich text into readable plain text.
+     */
+    private function cleanCancerText($value): string
+    {
+        $value = html_entity_decode(
+            (string) $value,
+            ENT_QUOTES | ENT_HTML5,
+            'UTF-8'
+        );
+
+        $value = preg_replace('/<li[^>]*>/i', '• ', $value);
+        $value = preg_replace('/<\/li>/i', "\n", $value);
+        $value = preg_replace('/<br\s*\/?>/i', "\n", $value);
+        $value = preg_replace('/<\/p>/i', "\n", $value);
+
+        $value = strip_tags($value);
+        $value = str_replace(["\r\n", "\r"], "\n", $value);
+        $value = preg_replace('/[ \t]+/', ' ', $value);
+        $value = preg_replace('/\n{2,}/', "\n", $value);
+
+        return trim($value);
+    }
+
+    /**
+     * Generate a safe text preview.
+     */
+    private function cancerPreviewHtml($text, $type): string
+    {
+        $text = trim((string) $text);
+
+        if ($text === '') {
+            return '<span class="cancer-muted">No information</span>';
+        }
+
+        $words = preg_split('/\s+/', $text);
+        $preview = implode(' ', array_slice($words, 0, 9));
+
+        $html = '<div class="cancer-text-preview">'
+            . '<span>' . e($preview) . '</span>';
+
+        if (count($words) > 9 || str_contains($text, "\n")) {
+            $html .= '
+            <button type="button"
+                class="cancer-more-btn patient-cancer-desc-info-btn"
+                data-type="' . e($type) . '"
+                data-text="' . e($text) . '">
+                Read more
+            </button>
+        ';
+        }
+
+        $html .= '</div>';
+
+        return $html;
+    }
+
 
     public function patientsSync()
     {
