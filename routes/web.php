@@ -10,6 +10,12 @@ use App\Http\Controllers\ActivityLogController;
 use App\Http\Controllers\DashboardController;
 
 use App\Http\Controllers\GlobalAjaxController;
+use App\Http\Controllers\PatientSummaryAjaxController;
+use App\Http\Controllers\PatientDocumentAjaxController;
+use App\Http\Controllers\PatientPhotoAjaxController;
+use App\Http\Controllers\PatientEmergencyAjaxController;
+use App\Http\Controllers\PatientDraftAjaxController;
+
 use App\Http\Controllers\PatientController;
 use App\Http\Controllers\PatientDraftController;
 use App\Http\Controllers\PatientMeetingController;
@@ -78,19 +84,26 @@ Route::group(['middleware' => ['auth', 'check_banned_device', 'detect.attack', '
     Route::get('/user_profile', [ProfileController::class, 'user_profile_show'])->name('user_profile_show');
     Route::get('/user_profile_edit', [ProfileController::class, 'user_profile_edit'])->name('user_profile_edit');
     Route::put('/user_profile_edit', [ProfileController::class, 'user_profile_update'])->name('user_profile_update');
-    Route::put('/user_password_update', [ProfileController::class, 'updatePassword'])->name('user_password_update');
-    Route::get('/user_password_edit', [ProfileController::class, 'editPassword'])->name('user_password_edit');
-    Route::get('/user_password_reset', [ProfileController::class, 'resetPassword'])->name('user_password_reset');
 
+    // Global Patient AJAX
     Route::get('/ajax/patients/search', [GlobalAjaxController::class, 'patientAjax'])->name('ajax.patients.search');
     Route::get('/ajax/patients/{patient}', [GlobalAjaxController::class, 'patientDetails'])->name('ajax.patient.details');
+    Route::get('patients/{id}/modal-details', [GlobalAjaxController::class, 'getModalDetails'])->name('patients.modal_details');
+    Route::post('patients/summary/search', [PatientSummaryAjaxController::class, 'patientSummarySearch'])->name('patients.summary.search');
+    Route::get('patients/summary/animation/{patient}', [PatientSummaryAjaxController::class, 'patientSummaryAnimation'])->name('patients.summary.animation');
 
-    Route::post('patients/summary/search', [PatientController::class, 'patientSummarySearch'])->name('patients.summary.search');
-    Route::get('patients/summary/animation/{patient}', [PatientController::class, 'patientSummaryAnimation'])->name('patients.summary.animation');
-    Route::post('patients/document-search', [PatientController::class, 'patientDocumentSearch'])->name('patients.document.search');
-    Route::post('patients/photo-search', [PatientController::class, 'patientPhotoSearch'])->name('patients.photo.search');
-    Route::get('patients/{id}/modal-details', [PatientController::class, 'getModalDetails'])->name('patients.modal_details');
-    Route::post('/patients/emergency', [PatientController::class, 'updateEmergency'])->name('patients.emergency');
+    Route::post('patients/document-search', [PatientDocumentAjaxController::class, 'patientDocumentSearch'])->name('patients.document.search');
+    Route::get('patients/{patient}/document-contents', [PatientDocumentAjaxController::class, 'patientDocumentContents'])->name('patients.document.contents');
+    Route::post('patients/photo-search', [PatientPhotoAjaxController::class, 'patientPhotoSearch'])->name('patients.photo.search');
+    Route::get('patients/{patient}/cancer-photo-contents', [PatientPhotoAjaxController::class, 'patientCancerPhotoContents'])->name('patients.cancer.photo.contents');
+
+    Route::post('/patients/emergency', [PatientEmergencyAjaxController::class, 'updateEmergency'])->name('patients.emergency');
+
+    Route::post('patients/drafts/save', [PatientDraftAjaxController::class, 'saveDraft'])->name('patients.drafts.save');
+    Route::get('patients/drafts/pending', [PatientDraftAjaxController::class, 'pendingDrafts'])->name('patients.drafts.pending');
+    Route::get('patients/drafts/{draft}', [PatientDraftAjaxController::class, 'showDraft'])->name('patients.drafts.show');
+    Route::delete('patients/drafts/{draft}', [PatientDraftAjaxController::class, 'destroyDraft'])->name('patients.drafts.destroy');
+
     Route::get('patients/referred', [PatientController::class, 'patient_referred'])->name('patients.recommend');
     Route::post('patients/export-excel', [PatientController::class, 'exportExcel'])->name('patients.export.excel');
     Route::post('patients/export-pdf', [PatientController::class, 'exportPdf'])->name('patients.export.pdf');
@@ -100,12 +113,6 @@ Route::group(['middleware' => ['auth', 'check_banned_device', 'detect.attack', '
     Route::get('patients/card-list', [PatientController::class, 'patientCardList',])->name('patients.card.list.index');
     Route::get('patients/card-list/search', [PatientController::class, 'patientCardListSearch',])->name('patients.card.list.search');
     Route::post('patients/delete-selected', [PatientController::class, 'deleteSelected'])->name('patients.delete_selected');
-    Route::get('patients/{patient}/document-contents', [PatientController::class, 'patientDocumentContents'])->name('patients.document.contents');
-    Route::get('patients/{patient}/cancer-photo-contents', [PatientController::class, 'patientCancerPhotoContents'])->name('patients.cancer.photo.contents');
-    Route::post('patients/drafts/save', [PatientController::class, 'saveDraft'])->name('patients.drafts.save');
-    Route::get('patients/drafts/pending', [PatientController::class, 'pendingDrafts'])->name('patients.drafts.pending');
-    Route::get('patients/drafts/{draft}', [PatientController::class, 'showDraft'])->name('patients.drafts.show');
-    Route::delete('patients/drafts/{draft}', [PatientController::class, 'destroyDraft'])->name('patients.drafts.destroy');
     Route::resource('patients', PatientController::class);
 
     Route::resource('patient_emergencies', PatientEmergencyController::class);

@@ -5,8 +5,6 @@ namespace App\Http\Controllers;
 use App\Services\Patient\PatientService;
 use App\Models\Organization;
 use App\Models\Patient;
-use App\Models\PatientDraft;
-use Carbon\Carbon;
 use Spatie\Image\Image;
 use App\Models\PatientCancerPhoto;
 use App\Models\PatientDocument;
@@ -15,8 +13,6 @@ use Illuminate\Http\Request;
 use Yajra\DataTables\Facades\DataTables;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\File;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Auth;
 
 class PatientController extends Controller
 {
@@ -29,7 +25,6 @@ class PatientController extends Controller
             ->when($request->filled('search.value'), function ($q) use ($request) {
                 $search = trim($request->input('search.value'));
                 $q->where(function ($query) use ($search) {
-
                     $query->where('patient_code', 'like', "%{$search}%")
                         ->orWhere('patient_name', 'like', "%{$search}%")
                         ->orWhere('patient_f_name', 'like', "%{$search}%")
@@ -752,655 +747,16 @@ class PatientController extends Controller
         return view('backend.patient_management.recommend_index', compact('childPatients', 'adultPatients', 'seniorPatients'));
     }
 
-
-    public function patientSummarySearch(Request $request)
-    {
-        $validated = $request->validate([
-            'search' => ['required', 'string', 'max:255'],
-        ]);
-
-        $search = trim($validated['search']);
-        $lower = strtolower($search);
-
-        $query = Patient::query()
-            ->with('latestEmergency')
-            ->withCount([
-                'documents',
-                'cancerPhotos',
-                'emergencies',
-            ]);
-
-        $query->where(function ($q) use ($search, $lower) {
-
-            /*
-        |--------------------------------------------------------------------------
-        | Name / Code / Phone Search
-        |--------------------------------------------------------------------------
-        */
-
-            $q->where('patient_name', 'like', "%{$search}%")
-                ->orWhere('patient_code', 'like', "%{$search}%")
-                ->orWhere('phone_1', 'like', "%{$search}%")
-                ->orWhere('phone_2', 'like', "%{$search}%")
-                ->orWhere('phone_f_1', 'like', "%{$search}%")
-                ->orWhere('phone_m_1', 'like', "%{$search}%");
-
-            /*
-        |--------------------------------------------------------------------------
-        | Date Keywords
-        |--------------------------------------------------------------------------
-        */
-
-            if ($lower === 'today') {
-                $q->orWhereDate(
-                    'date_of_patient_added',
-                    today()
-                );
-            }
-
-            if ($lower === 'yesterday') {
-                $q->orWhereDate(
-                    'date_of_patient_added',
-                    today()->subDay()
-                );
-            }
-
-            if (in_array($lower, ['last 7 days', 'last7days'], true)) {
-                $q->orWhereDate(
-                    'date_of_patient_added',
-                    '>=',
-                    today()->subDays(7)
-                );
-            }
-
-            if (in_array($lower, ['last 30 days', 'last30days'], true)) {
-                $q->orWhereDate(
-                    'date_of_patient_added',
-                    '>=',
-                    today()->subDays(30)
-                );
-            }
-
-            if ($lower === 'this month') {
-                $q->orWhereBetween('date_of_patient_added', [
-                    now()->startOfMonth(),
-                    now()->endOfMonth(),
-                ]);
-            }
-
-            /*
-        |--------------------------------------------------------------------------
-        | Exact Date Search
-        |--------------------------------------------------------------------------
-        */
-
-            $date = null;
-
-            foreach (['d/m/Y', 'd-m-Y', 'd F Y', 'F d Y'] as $format) {
-                try {
-                    $parsed = Carbon::createFromFormat('!' . $format, $search);
-
-                    if ($parsed && $parsed->format($format) === $search) {
-                        $date = $parsed;
-                        break;
-                    }
-                } catch (\Throwable $e) {
-                    // Try the next format.
-                }
-            }
-
-            if ($date) {
-                $q->orWhereDate(
-                    'date_of_patient_added',
-                    $date->toDateString()
-                );
-            }
-
-            /*
-        |--------------------------------------------------------------------------
-        | Day + Month Search (15 August)
-        |--------------------------------------------------------------------------
-        */
-
-            if (preg_match('/^(\d{1,2})\s+([a-zA-Z]+)$/', $search)) {
-                try {
-                    $date = Carbon::parse($search . ' ' . now()->year);
-
-                    $q->orWhere(function ($dateQuery) use ($date) {
-                        $dateQuery
-                            ->whereDay('date_of_patient_added', $date->day)
-                            ->whereMonth('date_of_patient_added', $date->month);
-                    });
-                } catch (\Throwable $e) {
-                    // Invalid date.
-                }
-            }
-        });
-
-        /*
-    |--------------------------------------------------------------------------
-    | Fetch Patients
-    |--------------------------------------------------------------------------
-    */
-
-        $patients = $query
-            ->orderBy('patient_name')
-            ->limit(50)
-            ->get();
-
-        if ($patients->isEmpty()) {
-            return response()->json([
-                'status' => false,
-                'message' => 'Patient not found.',
-                'patients' => [],
-                'count' => 0,
-            ]);
-        }
-
-        /*
-    |--------------------------------------------------------------------------
-    | Response
-    |--------------------------------------------------------------------------
-    */
-
-        $results = $patients->map(function ($patient) {
-
-            $patientFolder = Str::slug($patient->patient_name);
-
-            return [
-                'id' => $patient->id,
-
-                'patient_code' => $patient->patient_code,
-                'patient_name' => $patient->patient_name,
-
-                'patient_photo' => $patient->patient_photo
-                    ? asset($patient->patient_photo)
-                    : asset('uploads/images/default.jpg'),
-
-                'age' => $patient->age,
-                'gender' => $patient->gender,
-                'phone' => $patient->phone_1,
-
-                'father' => $patient->patient_f_name,
-                'mother' => $patient->patient_m_name,
-
-                'problem' => $patient->patient_problem_description,
-                'drug' => $patient->patient_drug_description,
-                'remarks' => $patient->remarks,
-
-                /*
-            |------------------------------------------------------------------
-            | Referred Documents
-            |------------------------------------------------------------------
-            */
-
-                'is_referred' => (bool) $patient->is_referred,
-                'recommend' => (bool) $patient->is_referred,
-
-                'doctor' => $patient->referred_doctor_name,
-                'referred_note' => $patient->referred_note,
-
-                'document_folder' => asset(
-                    "uploads/documents/{$patientFolder}/recommend_doc"
-                ),
-
-                /*
-            |------------------------------------------------------------------
-            | Counts
-            |------------------------------------------------------------------
-            */
-
-                'documents_count' => $patient->documents_count,
-                'documents' => $patient->documents_count,
-
-                'cancer_photos_count' => $patient->cancer_photos_count,
-                'cancer_reports' => $patient->cancer_photos_count,
-
-                'emergencies_count' => $patient->emergencies_count,
-                'emergency_records' => $patient->emergencies_count,
-
-                /*
-            |------------------------------------------------------------------
-            | Cancer Photos
-            |------------------------------------------------------------------
-            */
-
-                'cancer_photos' => [],
-
-                /*
-            |------------------------------------------------------------------
-            | Emergency
-            |------------------------------------------------------------------
-            */
-
-                'is_emergency' => $patient->is_emergency,
-
-                'latest_emergency' => $patient->latestEmergency ? [
-                    'id' => $patient->latestEmergency->id,
-                    'is_emergency' => $patient->latestEmergency->is_emergency,
-                    'reason' => $patient->latestEmergency->reason,
-                    'emergency_date' => optional(
-                        $patient->latestEmergency->emergency_date
-                    )->format('d F Y h:i A'),
-                ] : null,
-
-                /*
-            |------------------------------------------------------------------
-            | Treatment
-            |------------------------------------------------------------------
-            */
-
-                'is_treatment' => $patient->is_treatment,
-                'treatment_information' => $patient->treatment_information ?? [],
-                'treatment_type' => $patient->treatment_type ?? [],
-                'treatment_images' => $patient->treatment_images ?? [],
-
-                /*
-            |------------------------------------------------------------------
-            | Investigation
-            |------------------------------------------------------------------
-            */
-
-                'is_investigated' => $patient->is_investigated,
-                'investigation_information' => $patient->investigation_information ?? [],
-                'investigation_images' => $patient->investigation_images ?? [],
-
-                /*
-            |------------------------------------------------------------------
-            | Date
-            |------------------------------------------------------------------
-            */
-
-                'date' => optional(
-                    $patient->date_of_patient_added
-                )->format('d F Y'),
-            ];
-        })->values();
-
-        return response()->json([
-            'status' => true,
-            'count' => $results->count(),
-            'patients' => $results,
-        ]);
-    }
-
-
-    public function patientSummaryAnimation(Patient $patient)
-    {
-        $patient->load([
-            'documents' => function ($query) {
-                $query->where('document_type', 'recommendation');
-            },
-            'cancerPhotos'
-        ]);
-
-        return response()->json([
-            'success' => true,
-            'patient' => [
-                'id' => $patient->id,
-                'patient_name' => $patient->patient_name,
-                'is_referred' => (bool) $patient->is_referred,
-                'referred_doctor_name' => $patient->referred_doctor_name,
-                'referred_note' => $patient->referred_note,
-                'documents' => $patient->documents
-                    ->where('document_type', 'recommendation')
-                    ->values()
-                    ->map(function ($doc) {
-                        return [
-                            'id' => $doc->id,
-                            'document_name' => $doc->document_name,
-                            'file_path' => asset($doc->file_path),
-                            'document_type' => $doc->document_type,
-                        ];
-                    })->values(),
-            ]
-        ]);
-    }
-
-    public function patientDocumentSearch(Request $request)
-    {
-        $request->validate(['document' => 'required|file|max:20480']);
-        $hash = hash_file(
-            'sha256',
-            $request->file('document')->getRealPath()
-        );
-
-        $documents = PatientDocument::with([
-            'patient'
-        ])
-            ->where('file_hash', $hash)
-            ->get();
-
-        if ($documents->isEmpty()) {
-
-            return response()->json([
-                'status' => false,
-                'message' => 'No matching recommendation document found.'
-            ]);
-        }
-
-        $patients = $documents
-            ->pluck('patient')
-            ->unique('id')
-            ->values();
-
-        return response()->json([
-            'status' => true,
-            'count' => $patients->count(),
-            'patients' => $patients->map(function ($patient) {
-                return [
-                    'id' => $patient->id,
-                    'patient_code' => $patient->patient_code,
-                    'patient_name' => $patient->patient_name,
-                    'patient_photo' => $patient->patient_photo
-                        ? asset($patient->patient_photo)
-                        : asset('uploads/images/default.jpg'),
-
-                    'age' => $patient->age,
-                    'gender' => $patient->gender,
-                    'phone' => $patient->phone_1,
-                    'father' => $patient->patient_f_name,
-                    'mother' => $patient->patient_m_name,
-                    'problem' => $patient->patient_problem_description,
-                    'drug' => $patient->patient_drug_description,
-                    'remarks' => $patient->remarks,
-                    'recommend' => $patient->is_referred,
-                    'doctor' => $patient->referred_doctor_name,
-                    'referred_note' => $patient->referred_note,
-                    'documents' => $patient->documents()->count(),
-                    'cancer_reports' => $patient->cancerPhotos()->count(),
-                    'date' => optional($patient->date_of_patient_added)->format('d F Y')
-                ];
-            })
-        ]);
-    }
-
-    public function patientDocumentContents(Patient $patient)
-    {
-        $patient->load('documents');
-
-        $documents = $patient->documents->map(function ($document) {
-
-            $extension = strtolower(pathinfo($document->file_path, PATHINFO_EXTENSION));
-
-            return [
-                'id'        => $document->id,
-                'name'      => $document->document_name,
-                'path'      => asset($document->file_path),
-                'extension' => $extension,
-                'is_image'  => in_array($extension, [
-                    'jpg',
-                    'jpeg',
-                    'png',
-                    'webp',
-                ]),
-                'is_pdf'    => $extension === 'pdf',
-            ];
-        });
-
-        return response()->json([
-            'status'   => true,
-            'patient'  => [
-                'id'   => $patient->id,
-                'name' => $patient->patient_name,
-                'code' => $patient->patient_code,
-            ],
-            'documents' => $documents,
-        ]);
-    }
-
-    public function patientPhotoSearch(Request $request)
-    {
-        $request->validate([
-            'photo' => 'required|image|max:10240',
-        ]);
-
-        $hash = hash_file(
-            'sha256',
-            $request->file('photo')->getRealPath()
-        );
-
-        $results = collect();
-
-        /*
-    |--------------------------------------------------------------------------
-    | 1. Profile Photo
-    |--------------------------------------------------------------------------
-    */
-
-        $profilePatients = Patient::withCount([
-            'documents',
-            'cancerPhotos',
-        ])
-            ->where('photo_hash', $hash)
-            ->get();
-
-        foreach ($profilePatients as $patient) {
-
-            $patient->matched_image = 'Profile Photo';
-
-            $results->push($patient);
-        }
-
-        /*
-    |--------------------------------------------------------------------------
-    | 2. Treatment Images
-    |--------------------------------------------------------------------------
-    */
-
-        $treatmentPatients = Patient::withCount([
-            'documents',
-            'cancerPhotos',
-        ])
-            ->whereJsonContains('treatment_hashes', $hash)
-            ->get();
-
-        foreach ($treatmentPatients as $patient) {
-
-            if (!$results->contains('id', $patient->id)) {
-
-                $patient->matched_image = 'Treatment Image';
-
-                $results->push($patient);
-            }
-        }
-
-        /*
-    |--------------------------------------------------------------------------
-    | 3. Investigation Images
-    |--------------------------------------------------------------------------
-    */
-
-        $investigationPatients = Patient::withCount([
-            'documents',
-            'cancerPhotos',
-        ])
-            ->whereJsonContains('investigation_hashes', $hash)
-            ->get();
-
-        foreach ($investigationPatients as $patient) {
-
-            if (!$results->contains('id', $patient->id)) {
-
-                $patient->matched_image = 'Investigation Image';
-
-                $results->push($patient);
-            }
-        }
-
-        /*
-    |--------------------------------------------------------------------------
-    | 4. Cancer Images
-    |--------------------------------------------------------------------------
-    */
-
-        $cancerReports = PatientCancerPhoto::whereJsonContains(
-            'cancer_hashes',
-            $hash
-        )
-            ->with('patient')
-            ->get();
-
-        foreach ($cancerReports as $report) {
-
-            if (!$report->patient) {
-                continue;
-            }
-
-            $patient = Patient::withCount([
-                'documents',
-                'cancerPhotos',
-            ])
-                ->find($report->patient_id);
-
-            if (
-                $patient &&
-                !$results->contains('id', $patient->id)
-            ) {
-
-                $patient->matched_image = 'Cancer Image';
-
-                $results->push($patient);
-            }
-        }
-
-        if ($results->isEmpty()) {
-
-            return response()->json([
-                'status' => false,
-                'message' => 'No matching patient photo found.',
-            ]);
-        }
-
-        return response()->json([
-
-            'status' => true,
-
-            'count' => $results->count(),
-
-            'patients' => $results->map(function ($patient) {
-
-                return [
-
-                    'id' => $patient->id,
-
-                    'matched_image' => $patient->matched_image,
-
-                    'patient_code' => $patient->patient_code,
-
-                    'patient_name' => $patient->patient_name,
-
-                    'patient_photo' => $patient->patient_photo
-                        ? asset($patient->patient_photo)
-                        : asset('uploads/images/default.jpg'),
-
-                    'age' => $patient->age,
-
-                    'gender' => $patient->gender,
-
-                    'phone' => $patient->phone_1,
-
-                    'father' => $patient->patient_f_name,
-
-                    'mother' => $patient->patient_m_name,
-
-                    'problem' => $patient->patient_problem_description,
-
-                    'drug' => $patient->patient_drug_description,
-
-                    'remarks' => $patient->remarks,
-
-                    'recommend' => $patient->is_referred,
-
-                    'doctor' => $patient->referred_doctor_name,
-
-                    'referred_note' => $patient->referred_note,
-
-                    'documents' => $patient->documents_count,
-
-                    'cancer_reports' => $patient->cancer_photos_count,
-
-                    'date' => optional(
-                        $patient->date_of_patient_added
-                    )->format('d F Y'),
-                ];
-            })->values(),
-        ]);
-    }
-
-    public function patientCancerPhotoContents(Patient $patient)
-    {
-        $patient->load('cancerPhotos');
-
-        $photos = [];
-
-        foreach ($patient->cancerPhotos as $report) {
-
-            if (empty($report->xray_photo)) {
-                continue;
-            }
-
-            foreach ($report->xray_photo as $index => $photo) {
-
-                $photos[] = [
-                    'report_id' => $report->id,
-                    'photo' => asset($photo),
-                    'description' => $report->xray_description[$index] ?? '',
-                    'cancer_remarks' => $report->cancer_remarks,
-                    'total_cancer' => $report->total_cancer,
-                ];
-            }
-        }
-
-        return response()->json([
-            'status' => true,
-
-            'patient' => [
-                'id' => $patient->id,
-                'name' => $patient->patient_name,
-                'code' => $patient->patient_code,
-            ],
-
-            'photos' => $photos,
-        ]);
-    }
-
-    public function getModalDetails($id)
-    {
-        $patient = Patient::with([
-            'documents',
-            'cancerPhotos',
-            'latestEmergency',
-        ])->findOrFail($id);
-
-        return response()->json([
-            'success' => true,
-            'patient' => $patient,
-        ]);
-    }
-
     private function filteredPatients(Request $request)
     {
         return Patient::query()
-
-            ->when(
-                $request->gender,
-                fn($q) =>
-                $q->where('gender', $request->gender)
-            )
-
-            ->when(
-                $request->filled('is_referred'),
-                fn($q) =>
-                $q->where('is_referred', (int)$request->is_referred)
-            )
+            ->when($request->gender,  fn($q) =>  $q->where('gender', $request->gender))
+            ->when($request->filled('is_referred'),  fn($q) =>   $q->where('is_referred', (int)$request->is_referred))
 
             ->when($request->location_type, function ($q) use ($request) {
-
                 $q->where('location_type', $request->location_type);
 
                 if ($request->filled('location_value')) {
-
                     if ($request->location_type == 1) {
                         $q->where('location_simple', 'like', "%{$request->location_value}%");
                     }
@@ -1418,11 +774,7 @@ class PatientController extends Controller
                 }
             })
 
-            ->when(
-                $request->date_filter === 'today',
-                fn($q) =>
-                $q->whereDate('date_of_patient_added', now())
-            )
+            ->when($request->date_filter === 'today', fn($q) =>  $q->whereDate('date_of_patient_added', now()))
 
             ->when(
                 $request->date_filter === 'custom' &&
@@ -1433,39 +785,6 @@ class PatientController extends Controller
                     $request->to_date
                 ])
             );
-    }
-
-    public function updateEmergency(Request $request)
-    {
-        $validated = $request->validate([
-            'patient_ids'   => ['required', 'array', 'min:1'],
-            'patient_ids.*' => ['integer', 'exists:patients,id'],
-            'is_emergency'  => ['required', 'boolean'],
-            'reason'        => ['nullable', 'string', 'max:1000'],
-        ]);
-
-        DB::transaction(function () use ($validated) {
-
-            Patient::whereIn('id', $validated['patient_ids'])
-                ->update([
-                    'is_emergency' => $validated['is_emergency'],
-                ]);
-
-            foreach ($validated['patient_ids'] as $patientId) {
-
-                PatientEmergency::create([
-                    'patient_id'     => $patientId,
-                    'is_emergency'   => $validated['is_emergency'],
-                    'reason'         => $validated['reason'],
-                    'emergency_date' => now(),
-                ]);
-            }
-        });
-
-        return response()->json([
-            'success' => true,
-            'message' => count($validated['patient_ids']) . ' patient(s) updated successfully.',
-        ]);
     }
 
     public function create()
@@ -1627,9 +946,7 @@ class PatientController extends Controller
             $xrayHashes = [];
 
             if ($validated['is_old_cancer'] && $request->hasFile('xray_photo')) {
-
                 $nextNumber = 1;
-
                 foreach (File::files($cancerPath) as $file) {
                     if (preg_match('/^cancer_(\d+)\.webp$/', $file->getFilename(), $match)) {
                         $nextNumber = max($nextNumber, ((int)$match[1]) + 1);
@@ -1637,9 +954,7 @@ class PatientController extends Controller
                 }
 
                 foreach ($request->file('xray_photo') as $image) {
-
                     $filename = "cancer_{$nextNumber}.webp";
-
                     Image::load($image->getRealPath())
                         ->width(1800)
                         ->format('webp')
@@ -1702,7 +1017,6 @@ class PatientController extends Controller
             }
         }
 
-
         /*Upload Treatment Images  */
         if (
             $validated['is_treatment'] &&
@@ -1723,19 +1037,14 @@ class PatientController extends Controller
                         $match
                     )
                 ) {
-                    $nextNumber = max(
-                        $nextNumber,
-                        ((int) $match[1]) + 1
-                    );
+                    $nextNumber = max($nextNumber, ((int) $match[1]) + 1);
                 }
             }
 
             foreach ($request->file('treatment_images') as $image) {
 
                 $filename = "treatment_{$nextNumber}.webp";
-
-                $fullPath =
-                    $treatmentPath . DIRECTORY_SEPARATOR . $filename;
+                $fullPath = $treatmentPath . DIRECTORY_SEPARATOR . $filename;
 
                 Image::load($image->getRealPath())
                     ->width(1800)
@@ -1743,21 +1052,12 @@ class PatientController extends Controller
                     ->quality(75)
                     ->save($fullPath);
 
-                $treatmentImages[] =
-                    "uploads/patients/{$patientFolder}/treatment_photos/{$filename}";
-
-                $treatmentHashes[] =
-                    hash_file('sha256', $fullPath);
-
+                $treatmentImages[] = "uploads/patients/{$patientFolder}/treatment_photos/{$filename}";
+                $treatmentHashes[] = hash_file('sha256', $fullPath);
                 $nextNumber++;
             }
 
-            /*
-            |--------------------------------------------------------------------------
-            | IMPORTANT: Save Treatment Images + Hashes
-            |--------------------------------------------------------------------------
-            */
-
+            /*IMPORTANT: Save Treatment Images + Hashes    */
             $patient->update([
                 'treatment_images' => $treatmentImages,
                 'treatment_hashes' => $treatmentHashes,
@@ -1773,7 +1073,6 @@ class PatientController extends Controller
 
             $investigationImages = [];
             $investigationHashes = [];
-
             $nextNumber = 1;
 
             foreach (File::files($investigationPath) as $file) {
@@ -1785,10 +1084,7 @@ class PatientController extends Controller
                         $match
                     )
                 ) {
-                    $nextNumber = max(
-                        $nextNumber,
-                        ((int) $match[1]) + 1
-                    );
+                    $nextNumber = max($nextNumber, ((int) $match[1]) + 1);
                 }
             }
 
@@ -1796,8 +1092,7 @@ class PatientController extends Controller
                 $request->file('investigation_images') as $image
             ) {
 
-                $filename =
-                    "investigation_{$nextNumber}.webp";
+                $filename = "investigation_{$nextNumber}.webp";
 
                 $fullPath =
                     $investigationPath .
@@ -1810,8 +1105,7 @@ class PatientController extends Controller
                     ->quality(75)
                     ->save($fullPath);
 
-                $investigationImages[] =
-                    "uploads/patients/{$patientFolder}/investigation_photos/{$filename}";
+                $investigationImages[] = "uploads/patients/{$patientFolder}/investigation_photos/{$filename}";
 
                 $investigationHashes[] =
                     hash_file('sha256', $fullPath);
@@ -1819,12 +1113,7 @@ class PatientController extends Controller
                 $nextNumber++;
             }
 
-            /*
-            |--------------------------------------------------------------------------
-            | IMPORTANT: Save Investigation Images + Hashes
-            |--------------------------------------------------------------------------
-            */
-
+            /*IMPORTANT: Save Investigation Images + Hashes */
             $patient->update([
                 'investigation_images' => $investigationImages,
                 'investigation_hashes' => $investigationHashes,
@@ -1918,12 +1207,9 @@ class PatientController extends Controller
         }
 
         $units = ['B', 'KB', 'MB', 'GB', 'TB'];
-
         $pow = floor(log($bytes, 1024));
         $pow = min($pow, count($units) - 1);
-
         $bytes /= pow(1024, $pow);
-
         return round($bytes, $precision) . ' ' . $units[$pow];
     }
 
@@ -2668,114 +1954,8 @@ class PatientController extends Controller
         return str_replace('\\', '/', ltrim($relativePath, '/'));
     }
 
-    /* Save / Update Patient Draft*/
-    public function saveDraft(Request $request)
+    public function destroy(Patient $patient, PatientService $service)
     {
-        abort_unless(Auth::check(), 401);
-
-        $user = Auth::user();
-
-        $request->validate([
-            'draft_token'  => ['required', 'uuid'],
-            'form_data'    => ['required', 'array'],
-            'current_step' => ['nullable', 'string'],
-        ]);
-
-        $draft = PatientDraft::updateOrCreate(
-            [
-                'draft_token' => $request->draft_token,
-                'user_id'     => $user->id,
-            ],
-            [
-                'form_data'     => $request->form_data,
-                'current_step'  => $request->current_step,
-                'last_saved_at' => now(),
-            ]
-        );
-
-        return response()->json([
-            'success'     => true,
-            'draft_id'    => $draft->id,
-            'draft_token' => $draft->draft_token,
-            'saved_at'    => $draft->last_saved_at?->toISOString(),
-        ]);
-    }
-
-    /* Get Pending Patient Drafts*/
-    public function pendingDrafts()
-    {
-        abort_unless(Auth::check(), 401);
-
-        $user = Auth::user();
-
-        $drafts = PatientDraft::where('user_id', $user->id)
-            ->orderByDesc('last_saved_at')
-            ->get();
-
-        return response()->json([
-            'success' => true,
-            'count'   => $drafts->count(),
-
-            'drafts' => $drafts->map(function ($draft) {
-                return [
-                    'id'            => $draft->id,
-                    'draft_token'   => $draft->draft_token,
-                    'current_step'  => $draft->current_step,
-                    'last_saved_at' => $draft->last_saved_at?->toISOString(),
-                ];
-            })->values(),
-        ]);
-    }
-
-    /*Get One Patient Draft*/
-    public function showDraft(PatientDraft $draft)
-    {
-        abort_unless(Auth::check(), 401);
-        $user = Auth::user();
-
-        /* Security - A user can only access their own draft.*/
-        abort_unless(
-            (int) $draft->user_id === (int) $user->id,
-            403
-        );
-
-        return response()->json([
-            'success' => true,
-
-            'draft' => [
-                'id'            => $draft->id,
-                'draft_token'   => $draft->draft_token,
-                'form_data'     => $draft->form_data,
-                'current_step'  => $draft->current_step,
-                'last_saved_at' => $draft->last_saved_at?->toISOString(),
-            ],
-        ]);
-    }
-
-    /*Delete Patient Draft*/
-    public function destroyDraft(PatientDraft $draft)
-    {
-        abort_unless(Auth::check(), 401);
-        $user = Auth::user();
-
-        /* Security - A user can only delete their own draft. */
-        abort_unless(
-            (int) $draft->user_id === (int) $user->id,
-            403
-        );
-
-        $draft->delete();
-
-        return response()->json([
-            'success' => true,
-            'message' => 'Patient draft deleted successfully.',
-        ]);
-    }
-    
-    public function destroy(
-        Patient $patient,
-        PatientService $service
-    ) {
         $result = $service->destroy($patient);
 
         return back()->with(
