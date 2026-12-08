@@ -20,7 +20,6 @@
 
 
 @section('content')
-
     @include('backend.patient_management.modals.patient_cancer.index_page.patient_sync_modal')
     @include('backend.patient_management.modals.patient_cancer.index_page.full_description_modal')
     <div class="container-fluid">
