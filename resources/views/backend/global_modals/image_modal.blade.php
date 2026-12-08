@@ -2,9 +2,7 @@
 <div class="modal fade" id="global_image" tabindex="-1" aria-labelledby="globalImageModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered global-image-dialog">
         <div class="modal-content global-image-modal-content">
-            {{-- TOOLBAR --}}
             <div class="global-image-toolbar">
-
                 <div class="global-image-toolbar-left">
                     <span class="global-image-toolbar-label">
                         <i class="fas fa-image"></i>
@@ -13,7 +11,6 @@
                 </div>
 
                 <div class="global-image-toolbar-actions">
-
                     <button type="button" class="global-image-info-btn" id="globalImageInfoToggle"
                         aria-label="Show image information" aria-expanded="false" title="Image information">
                         <i class="fas fa-info"></i>
@@ -22,19 +19,12 @@
                     <button type="button" class="global-image-close-btn" data-bs-dismiss="modal" aria-label="Close">
                         <i class="fas fa-times"></i>
                     </button>
-
                 </div>
-
             </div>
 
-            {{-- MODAL BODY --}}
             <div class="global-image-layout">
-
-                {{-- IMAGE VIEW --}}
                 <div class="global-image-main">
-
                     <div class="global-image-wrapper">
-
                         <div class="global-image-loading" id="globalImageLoading">
                             <span class="global-image-spinner"></span>
                             <span>Loading image...</span>
@@ -50,7 +40,6 @@
                     </div>
 
                     <div class="global-image-caption" id="globalImageCaption"></div>
-
                 </div>
 
                 {{-- INFORMATION PANEL --}}
@@ -132,15 +121,9 @@
                                 </button>
                             </div>
                         </div>
-
                     </div>
-
                 </aside>
-
             </div>
-
         </div>
-
     </div>
-
 </div>

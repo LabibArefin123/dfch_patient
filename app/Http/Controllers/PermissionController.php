@@ -91,6 +91,7 @@ class PermissionController extends Controller
             'Permissions updated for the role.'
         );
     }
+    
     public function edit($id)
     {
         $permission = Permission::findOrFail($id);

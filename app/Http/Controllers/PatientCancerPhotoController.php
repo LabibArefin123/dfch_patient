@@ -43,41 +43,51 @@ class PatientCancerPhotoController extends Controller
 
                 ->addIndexColumn()
 
+
                 ->addColumn('patient', function ($report) {
                     $patient = $report->patient;
 
                     if (!$patient) {
                         return '
-                        <div class="cancer-patient-empty">
-                            <i class="fas fa-user-slash"></i>
-                            <span>Patient unavailable</span>
-                        </div>
-                    ';
-                    }
+                            <div class="cancer-patient-empty">
+                                <i class="fas fa-user-slash"></i>
+                                <span>Patient unavailable</span>
+                            </div>
+                        ';
+                        }
 
                     $name = e($patient->patient_name ?? 'Unknown Patient');
                     $code = e($patient->patient_code ?? 'N/A');
 
-                    $photo = $patient->patient_image
-                        ? asset('uploads/images/patients/' . $patient->patient_image)
+                    $photo = $patient->patient_photo
+                        ? asset(ltrim($patient->patient_photo, '/'))
                         : asset('uploads/images/default.jpg');
 
-                    return '
-                    <div class="cancer-patient">
-                        <img src="' . e($photo) . '"
-                             class="cancer-patient-avatar"
-                             alt="Patient">
+                    $patientUrl = route('patients.info', $patient->id);
 
-                        <div class="cancer-patient-details">
-                            <div class="cancer-patient-name">' . $name . '</div>
-                            <div class="cancer-patient-code">
+                    return '
+                    <button type="button"
+                        class="cancer-patient cancer-patient-info-trigger"
+                        data-patient-info
+                        data-patient-info-url="' . e($patientUrl) . '"
+                        title="View patient information">
+
+                        <img src="' . e($photo) . '"
+                            class="cancer-patient-avatar"
+                            alt="' . $name . '">
+
+                        <span class="cancer-patient-details">
+                            <span class="cancer-patient-name">' . $name . '</span>
+
+                            <span class="cancer-patient-code">
                                 <i class="fas fa-id-card"></i>
                                 ' . $code . '
-                            </div>
-                        </div>
-                    </div>
+                            </span>
+                        </span>
+                    </button>
                 ';
                 })
+
 
                 ->addColumn('total_cancer', function ($report) {
                     return '
@@ -88,6 +98,7 @@ class PatientCancerPhotoController extends Controller
                 ';
                 })
 
+
                 ->addColumn('photos', function ($report) {
                     $photos = $this->normalizeCancerArray($report->xray_photo);
 
@@ -97,15 +108,17 @@ class PatientCancerPhotoController extends Controller
 
                     $html = '<div class="cancer-photo-list">';
 
-                    foreach (array_slice($photos, 0, 4) as $photo) {
+                    foreach (array_slice($photos, 0, 4) as $index => $photo) {
                         $url = asset($photo);
 
                         $html .= '
                         <button type="button"
                             class="cancer-photo-preview"
-                            data-image="' . e($url) . '"
+                            data-global-image="' . e($url) . '"
+                            data-caption="Cancer X-ray Image ' . ($index + 1) . '"
                             title="View X-ray image">
-                            <img src="' . e($url) . '" alt="X-ray">
+
+                            <img src="' . e($url) . '" alt="Cancer X-ray">
                         </button>
                     ';
                     }
@@ -122,6 +135,7 @@ class PatientCancerPhotoController extends Controller
 
                     return $html;
                 })
+
 
                 ->addColumn('description', function ($report) {
                     $descriptions = $this->normalizeCancerArray(
@@ -172,20 +186,19 @@ class PatientCancerPhotoController extends Controller
                         <a href="' . $showUrl . '"
                            class="cancer-action-btn view"
                            title="View report">
-                            <i class="fas fa-eye"></i>
+                          View
                         </a>
 
                         <a href="' . $editUrl . '"
                            class="cancer-action-btn edit"
-                           title="Edit report">
-                            <i class="fas fa-edit"></i>
+                           title="Edit report">Edit
                         </a>
 
                         <button type="button"
                            class="cancer-action-btn delete cancer-delete-btn"
                            data-url="' . e($deleteUrl) . '"
                            title="Delete report">
-                            <i class="fas fa-trash-alt"></i>
+                           Delete
                         </button>
                     </div>
                 ';

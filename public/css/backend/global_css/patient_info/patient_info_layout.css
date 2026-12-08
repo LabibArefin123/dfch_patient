@@ -1,0 +1,110 @@
+
+.patient-info-dialog {
+    max-width: 1050px;
+    padding: 12px;
+}
+
+.patient-info-body {
+    display: none;
+    max-height: min(72vh, 760px);
+    padding: 24px 26px;
+    overflow-y: auto;
+    background: #f7f9fc;
+}
+
+.patient-info-body.active {
+    display: block;
+}
+
+.patient-info-loading,
+.patient-info-error {
+    display: none;
+    min-height: 300px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+    padding: 30px;
+    text-align: center;
+}
+
+.patient-info-loading.active,
+.patient-info-error.active {
+    display: flex;
+}
+
+.patient-info-loading {
+    color: #64748b;
+    font-size: 13px;
+}
+
+.patient-info-loader {
+    width: 38px;
+    height: 38px;
+    border: 3px solid #dbe5ef;
+    border-top-color: #26718d;
+    border-radius: 50%;
+    animation: patientInfoSpin .8s linear infinite;
+}
+
+@keyframes patientInfoSpin {
+    to { transform: rotate(360deg); }
+}
+
+.patient-info-error > i {
+    color: #dc6b6b;
+    font-size: 34px;
+}
+
+.patient-info-error h6 {
+    margin: 0;
+    color: #24364b;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.patient-info-error p {
+    margin: 0;
+    color: #718096;
+    font-size: 13px;
+}
+
+.patient-info-error button {
+    padding: 9px 18px;
+    border: 0;
+    border-radius: 8px;
+    color: #fff;
+    background: #245b79;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.patient-info-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 13px 25px;
+    border-top: 1px solid #edf0f4;
+    background: #fff;
+}
+
+.patient-info-footer span {
+    color: #8290a2;
+    font-size: 11px;
+}
+
+.patient-info-footer span i {
+    margin-right: 5px;
+    color: #269b77;
+}
+
+.patient-info-footer button {
+    padding: 8px 18px;
+    border: 1px solid #dce3eb;
+    border-radius: 8px;
+    color: #43546a;
+    background: #fff;
+    font-size: 12px;
+    font-weight: 700;
+}

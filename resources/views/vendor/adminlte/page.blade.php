@@ -13,31 +13,34 @@
 
 <link rel="icon" type="image/png" href="{{ asset('uploads/images/icon.png') }}">
 {{-- Global Backend Layout --}}
-<link rel="stylesheet" href="{{ asset('css/backend/global_css/01-layout.css') }}">
-
-{{-- Navbar --}}
+{{-- <link rel="stylesheet" href="{{ asset('css/backend/global_css/01-layout.css') }}">
 <link rel="stylesheet" href="{{ asset('css/backend/global_css/02-navbar.css') }}">
-
-{{-- Global Components --}}
 <link rel="stylesheet" href="{{ asset('css/backend/global_css/03-components.css') }}">
-
-{{-- DataTables --}}
 <link rel="stylesheet" href="{{ asset('css/backend/global_css/04-datatables.css') }}">
-
-{{-- Global Search --}}
 <link rel="stylesheet" href="{{ asset('css/backend/global_css/05-global-search.css') }}">
-
-{{-- Animations --}}
-<link rel="stylesheet" href="{{ asset('css/backend/global_css/06-animations.css') }}">
+<link rel="stylesheet" href="{{ asset('css/backend/global_css/06-animations.css') }}"> --}}
+<link rel="stylesheet" href="{{ asset('css/backend/global_css/shared_layout/backend-layout.css') }}"> 
+<link rel="stylesheet" href="{{ asset('css/backend/global_css/shared_layout/backend-brand.css') }}"> 
+<link rel="stylesheet" href="{{ asset('css/backend/global_css/shared_layout/backend-color.css') }}"> 
+<link rel="stylesheet" href="{{ asset('css/backend/global_css/shared_layout/backend-navbar.css') }}"> 
+<link rel="stylesheet" href="{{ asset('css/backend/global_css/shared_layout/backend-sidebar.css') }}"> 
 
 <link rel="stylesheet" href="{{ asset('css/backend/global_css/premium_user_menu.css') }}">
+{{-- IMAGE MODAL CSS --}}
 <link rel="stylesheet" href="{{ asset('css/backend/global_css/image_modal/image_modal_base.css') }}">
 <link rel="stylesheet" href="{{ asset('css/backend/global_css/image_modal/image_modal_content.css') }}">
 <link rel="stylesheet" href="{{ asset('css/backend/global_css/image_modal/image_modal_resp.css') }}">
 <link rel="stylesheet" href="{{ asset('css/backend/global_css/image_modal/image_modal_info.css') }}">
 <link rel="stylesheet" href="{{ asset('css/backend/global_css/image_modal/image_modal_animation.css') }}">
+{{-- GLOBAL PATIENT INFO CSS --}}
+<link rel="stylesheet" href="{{ asset('css/backend/global_css/patient_info/patient_info_header.css') }}">
+<link rel="stylesheet" href="{{ asset('css/backend/global_css/patient_info/patient_info_layout.css') }}">
+<link rel="stylesheet" href="{{ asset('css/backend/global_css/patient_info/patient_info_profile.css') }}">
+<link rel="stylesheet" href="{{ asset('css/backend/global_css/patient_info/patient_info_sections.css') }}">
+<link rel="stylesheet" href="{{ asset('css/backend/global_css/patient_info/patient_info_resp.css') }}">
 <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
 {{-- <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet"> --}}
 
 @section('classes_body', $layoutHelper->makeBodyClasses())
@@ -48,7 +51,7 @@
         <!-- start of validate modal and its animation -->
         @include('backend.global_modals.modal_validation')
         <!-- Bootstrap 5 Premium Image Zoom Modal -->
-        @include('backend.global_modals.modal_image_zoom')
+        @include('backend.global_modals.image_modal')
         <!-- xray image zoom modal animation -->
         @include('backend.global_modals.modal_xray_image')
         <!-- create animation model -->
@@ -57,6 +60,8 @@
         @include('backend.global_modals.modal_edit_confirm')
         <!-- start of delete animation model -->
         @include('backend.global_modals.modal_delete_confirm')
+        <!-- patient info modal -->
+        @include('backend.global_modals.patient_info_modal')
 
         <div id="dtErrorToast" class="dt-error-toast">
             <div class="dt-error-box">
@@ -133,6 +138,12 @@
     <script src="{{ asset('js/backend/global_js/image_modal/image_modal_info.js') }}"></script>
     <script src="{{ asset('js/backend/global_js/image_modal/image_modal_load.js') }}"></script>
 
+    {{-- GLOBAL PATIENT INFO JS --}}
+    <script src="{{ asset('js/backend/global_js/patient_info/patient_info_render.js') }}"></script>
+    <script src="{{ asset('js/backend/global_js/patient_info/patient_info_loader.js') }}"></script>
+    <script src="{{ asset('js/backend/global_js/patient_info/patient_info.js') }}"></script>
+    <script src="{{ asset('js/backend/global_js/patient_info/patient_info_actions.js') }}"></script>
+
     <script>
         window.Laravel = {
             csrfToken: "{{ csrf_token() }}",
@@ -157,7 +168,8 @@
     <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
     <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
     <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    {{-- Bootstrap 5.3.9 Bundle --}}
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
     <!-- end of jquery and bootstrap table -->
 
     {{-- start of image zoom modal js --}}

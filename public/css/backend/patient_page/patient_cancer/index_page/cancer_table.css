@@ -301,3 +301,19 @@
     font-size: 11px;
     box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
 }
+
+.cancer-patient-info-trigger {
+    width: 100%;
+    padding: 0;
+    border: 0;
+    color: inherit;
+    background: transparent;
+    text-align: left;
+    cursor: pointer;
+}
+
+.cancer-patient-info-trigger:focus-visible {
+    outline: 2px solid #32809a;
+    outline-offset: 4px;
+    border-radius: 7px;
+}

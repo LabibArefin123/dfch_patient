@@ -1,0 +1,73 @@
+
+.patient-info-content {
+    border: 0;
+    border-radius: 18px;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 0 20px 70px rgba(15, 23, 42, .18);
+}
+
+.patient-info-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 22px 26px;
+    color: #fff;
+    background: linear-gradient(115deg, #172b4d, #245b79);
+}
+
+.patient-info-header-icon {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    flex: 0 0 48px;
+    border-radius: 14px;
+    color: #fff;
+    background: rgba(255, 255, 255, .14);
+    font-size: 20px;
+}
+
+.patient-info-header-text {
+    min-width: 0;
+}
+
+.patient-info-header-text > span {
+    display: block;
+    margin-bottom: 4px;
+    color: #b9d8e9;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.patient-info-header-text h5 {
+    margin: 0;
+    color: #fff;
+    font-size: 19px;
+    font-weight: 750;
+}
+
+.patient-info-header-text p {
+    margin: 4px 0 0;
+    color: #d1e2ed;
+    font-size: 12px;
+}
+
+.patient-info-close {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    margin-left: auto;
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 10px;
+    color: #fff;
+    background: rgba(255,255,255,.1);
+    transition: .2s ease;
+}
+
+.patient-info-close:hover {
+    color: #172b4d;
+    background: #fff;
+}

@@ -1,0 +1,73 @@
+
+@media (max-width: 767.98px) {
+    .patient-info-dialog {
+        margin: 8px;
+        padding: 0;
+    }
+
+    .patient-info-header {
+        padding: 17px;
+    }
+
+    .patient-info-header-icon {
+        width: 40px;
+        height: 40px;
+        flex-basis: 40px;
+    }
+
+    .patient-info-header-text h5 {
+        font-size: 16px;
+    }
+
+    .patient-info-body {
+        max-height: 75vh;
+        padding: 14px;
+    }
+
+    .patient-info-profile {
+        align-items: flex-start;
+        gap: 12px;
+        padding: 13px;
+    }
+
+    .patient-info-avatar {
+        width: 70px;
+        height: 70px;
+        flex-basis: 70px;
+    }
+
+    .patient-info-profile-top h4 {
+        font-size: 15px;
+    }
+
+    .patient-info-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .patient-info-fields {
+        grid-template-columns: 1fr;
+    }
+
+    .patient-info-section {
+        padding: 13px;
+    }
+
+    .patient-info-footer {
+        padding: 11px 14px;
+    }
+}
+
+@media (max-width: 380px) {
+    .patient-info-profile {
+        flex-direction: column;
+    }
+
+    .patient-info-quick-details {
+        gap: 5px;
+    }
+
+    .patient-info-footer span {
+        font-size: 9px;
+    }
+}

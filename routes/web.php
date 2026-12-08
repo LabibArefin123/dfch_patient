@@ -17,6 +17,7 @@ use App\Http\Controllers\PatientEmergencyAjaxController;
 use App\Http\Controllers\PatientDraftAjaxController;
 
 use App\Http\Controllers\PatientController;
+use App\Http\Controllers\PatientInfoController;
 use App\Http\Controllers\PatientDraftController;
 use App\Http\Controllers\PatientMeetingController;
 use App\Http\Controllers\PatientEmergencyController;
@@ -88,6 +89,7 @@ Route::group(['middleware' => ['auth', 'check_banned_device', 'detect.attack', '
     // Global Patient AJAX
     Route::get('/ajax/patients/search', [GlobalAjaxController::class, 'patientAjax'])->name('ajax.patients.search');
     Route::get('/ajax/patients/{patient}', [GlobalAjaxController::class, 'patientDetails'])->name('ajax.patient.details');
+    Route::get('/patients/{patient}/info', [PatientInfoController::class, 'show'])->name('patients.info');
     Route::get('patients/{id}/modal-details', [GlobalAjaxController::class, 'getModalDetails'])->name('patients.modal_details');
     Route::post('patients/summary/search', [PatientSummaryAjaxController::class, 'patientSummarySearch'])->name('patients.summary.search');
     Route::get('patients/summary/animation/{patient}', [PatientSummaryAjaxController::class, 'patientSummaryAnimation'])->name('patients.summary.animation');
