@@ -1,0 +1,16 @@
+/* Metrics modal and shared polish */
+.df-metrics-modal .modal-content { overflow:hidden;border:0;border-radius:17px;box-shadow:0 20px 60px rgba(21,39,70,.2); }
+.df-metrics-modal .modal-header { align-items:flex-start;padding:23px 25px 18px;border-bottom:1px solid #edf1f6; }
+.df-metrics-modal .modal-title { color:#22314b;font-size:19px;font-weight:800; }
+.df-metrics-modal .modal-header p { color:#8b97a9;font-size:11px;margin:5px 0 0; }
+.df-metrics-modal .modal-body { padding:20px 25px 25px;background:#fbfcfe; }
+.df-metric-group { margin-bottom:20px; }.df-metric-group:last-child { margin-bottom:0; }
+.df-metric-group h6 { display:flex;align-items:center;gap:8px;color:#33425d;font-size:12px;font-weight:800;margin:0 0 10px; }
+.df-metric-group h6 i { width:18px; }
+.df-metric-grid { display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px; }
+.df-metric-grid a { display:flex;flex-direction:column;gap:7px;padding:12px 14px;border:1px solid #e9eef5;border-radius:10px;background:#fff;transition:.2s; }
+.df-metric-grid a:hover { border-color:#c9dbff;transform:translateY(-2px);box-shadow:0 7px 16px rgba(36,83,157,.07); }
+.df-metric-grid span { color:#8e9aae;font-size:10px; }.df-metric-grid strong { color:#293954;font-size:19px;font-weight:800; }
+.text-violet { color:#8260df!important; }
+.df-dashboard .card { border-radius:14px; }
+@media (prefers-reduced-motion:reduce) { .df-dashboard *, .df-dashboard *:before, .df-dashboard *:after { animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important; } }

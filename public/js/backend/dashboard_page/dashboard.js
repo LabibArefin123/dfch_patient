@@ -1,75 +1,27 @@
 /**
- * Main Dashboard JavaScript
+ * DFCH Dashboard bootstrapper.
+ * Keep this file as the single entry point for dashboard modules.
  */
+(function () {
+    "use strict";
 
-document.addEventListener("DOMContentLoaded", function () {
-    /*
-    |--------------------------------------------------------------------------
-    | View Toggle
-    |--------------------------------------------------------------------------
-    */
+    document.addEventListener("DOMContentLoaded", function () {
+        var data = window.dashboardData || {};
 
-    if (window.DashboardViewToggle) {
-        DashboardViewToggle.init();
-    }
+        if (window.DFDashboardCharts) {
+            window.DFDashboardCharts.init(data);
+        }
 
-    /*
-    |--------------------------------------------------------------------------
-    | Main Patient Charts
-    |--------------------------------------------------------------------------
-    */
+        if (window.DFDashboardAnimations) {
+            window.DFDashboardAnimations.init();
+        }
 
-    if (window.DashboardCharts) {
-        DashboardCharts.init({
-            todayPatients: window.dashboardData.todayPatients,
+        if (window.DFDashboardInteractions) {
+            window.DFDashboardInteractions.init();
+        }
 
-            weeklyPatients: window.dashboardData.weeklyPatients,
-
-            monthlyPatients: window.dashboardData.monthlyPatients,
-
-            todayRecommendedPatients:
-                window.dashboardData.todayRecommendedPatients,
-
-            monthlyRecommendedPatients:
-                window.dashboardData.monthlyRecommendedPatients,
-        });
-    }
-
-    /*
-    |--------------------------------------------------------------------------
-    | Emergency Dashboard
-    |--------------------------------------------------------------------------
-    */
-
-    if (window.DashboardEmergency) {
-        DashboardEmergency.init({
-            todayEmergencyPatientHistory:
-                window.dashboardData.todayEmergencyPatientHistory,
-
-            weeklyEmergencyPatientHistory:
-                window.dashboardData.weeklyEmergencyPatientHistory,
-
-            monthlyEmergencyPatientHistory:
-                window.dashboardData.monthlyEmergencyPatientHistory,
-        });
-    }
-
-    /*
-    |--------------------------------------------------------------------------
-    | Cancer Dashboard
-    |--------------------------------------------------------------------------
-    */
-
-    if (window.DashboardCancer) {
-        DashboardCancer.init({
-            todayCancerPatientHistory:
-                window.dashboardData.todayCancerPatientHistory,
-
-            weeklyCancerPatientHistory:
-                window.dashboardData.weeklyCancerPatientHistory,
-
-            monthlyCancerPatientHistory:
-                window.dashboardData.monthlyCancerPatientHistory,
-        });
-    }
-});
+        if (window.DFDashboardFilters) {
+            window.DFDashboardFilters.init();
+        }
+    });
+})();

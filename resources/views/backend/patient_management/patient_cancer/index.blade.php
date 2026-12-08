@@ -5,8 +5,7 @@
 @section('adminlte_css')
     <link rel="stylesheet" href="{{ asset('css/backend/patient_page/patient_cancer/index_page/patient_info.css') }}">
     <link rel="stylesheet" href="{{ asset('css/backend/patient_page/patient_cancer/index_page/patient_info_card.css') }}">
-    <link rel="stylesheet"
-        href="{{ asset('css/backend/patient_page/patient_cancer/index_page/patient_info_details.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/backend/patient_page/patient_cancer/index_page/patient_info_details.css') }}">
     <link rel="stylesheet" href="{{ asset('css/backend/patient_page/patient_cancer/index_page/patient_info_phone.css') }}">
     <link rel="stylesheet"
         href="{{ asset('css/backend/patient_page/patient_cancer/index_page/patient_info_responsive.css') }}">
@@ -21,7 +20,7 @@
 
 
 @section('content')
-   
+
     @include('backend.patient_management.modals.patient_cancer.index_page.patient_sync_modal')
     @include('backend.patient_management.modals.patient_cancer.index_page.full_description_modal')
     <div class="container-fluid">
@@ -85,8 +84,14 @@
                                     {{ $loop->iteration }}
                                 </td>
                                 {{-- Patient Card TD --}}
-                                @include('backend.patient_management.patient_cancer.partial_page.index_page.part_1')
-
+                                @if (isset($report->patient))
+                                    <td> {{ $report->patient->patient_name }}</td>
+                                @else
+                                    <div class="patient-info-empty">
+                                        <i class="fas fa-user-slash"></i>
+                                        <span>Patient information unavailable</span>
+                                    </div>
+                                @endif
                                 <td class="text-center align-middle">
                                     <span class="badge badge-danger p-2">
                                         {{ $report->total_cancer }}

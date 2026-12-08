@@ -1,0 +1,28 @@
+/* Main dashboard hero */
+.df-dashboard-hero { position:relative; overflow:hidden; min-height:238px; display:flex; align-items:center; padding:34px 42px; border-radius:20px; color:#fff; background:linear-gradient(112deg,#172f59 0%,#2455a1 52%,#397cf0 100%); box-shadow:0 16px 38px rgba(36,83,157,.17); isolation:isolate; }
+.df-dashboard-hero:after { content:""; position:absolute; inset:0; z-index:-1; opacity:.18; background-image:radial-gradient(rgba(255,255,255,.7) .7px,transparent .7px); background-size:18px 18px; mask-image:linear-gradient(90deg,black,transparent 75%); }
+.df-hero-copy { position:relative; z-index:2; max-width:620px; }
+.df-hero-kicker { display:inline-flex; align-items:center; gap:9px; color:#c9ddff; font-size:9px; font-weight:800; letter-spacing:1.5px; }
+.df-pulse { width:7px; height:7px; border-radius:50%; background:#5df0c0; box-shadow:0 0 0 5px rgba(93,240,192,.13); animation:dfPulse 2s infinite; }
+.df-dashboard-hero h1 { margin:15px 0 8px; font-size:clamp(24px,3vw,34px); line-height:1.2; letter-spacing:-1.1px; font-weight:800; color:#fff; }
+.df-dashboard-hero p { margin:0; color:rgba(235,243,255,.76); font-size:13px; }
+.df-hero-actions { display:flex; gap:10px; margin-top:23px; }
+.df-btn-primary,.df-btn-glass { border-radius:9px; padding:10px 15px; font-size:11px; font-weight:800; transition:transform .2s,box-shadow .2s; }
+.df-btn-primary { color:#2358aa; background:#fff; box-shadow:0 6px 15px rgba(8,25,57,.12); }
+.df-btn-primary:hover { color:#17458f; transform:translateY(-2px); box-shadow:0 9px 20px rgba(8,25,57,.2); }
+.df-btn-glass { color:#fff; border:1px solid rgba(255,255,255,.28); background:rgba(255,255,255,.09); }
+.df-btn-glass:hover { color:#fff; background:rgba(255,255,255,.18); transform:translateY(-2px); }
+.df-hero-art { position:absolute; right:5%; top:0; width:360px; height:100%; opacity:.95; }
+.df-hero-circle { position:absolute; border:1px solid rgba(255,255,255,.13); border-radius:50%; }
+.circle-one { width:270px;height:270px;right:8px;top:-18px; }
+.circle-two { width:205px;height:205px;right:40px;top:15px; }
+.df-hero-cross { position:absolute; right:132px;top:73px;width:66px;height:66px;display:grid;place-items:center;border-radius:20px;color:#dceaff;font-size:29px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(8px);transform:rotate(-8deg);box-shadow:0 14px 30px rgba(8,25,57,.15); }
+.df-hero-orbit { position:absolute; border:1px dashed rgba(255,255,255,.24); border-radius:50%; animation:dfOrbit 22s linear infinite; }
+.orbit-one { width:310px;height:125px;right:-3px;top:52px;transform:rotate(28deg); }
+.orbit-two { width:285px;height:100px;right:8px;top:64px;transform:rotate(-34deg);animation-direction:reverse; }
+.df-hero-glass-card { position:absolute;right:0;bottom:24px;display:flex;flex-direction:column;gap:3px;padding:11px 15px;border:1px solid rgba(255,255,255,.2);border-radius:12px;background:rgba(255,255,255,.13);backdrop-filter:blur(10px);box-shadow:0 10px 24px rgba(9,31,69,.15); }
+.df-hero-glass-card i { color:#75f0d0;font-size:15px;margin-bottom:3px; }
+.df-hero-glass-card span { color:#d5e5ff;font-size:9px; }
+.df-hero-glass-card strong { color:#fff;font-size:12px; }
+@keyframes dfPulse { 50% { box-shadow:0 0 0 9px rgba(93,240,192,0); } }
+@keyframes dfOrbit { to { transform:rotate(388deg); } }

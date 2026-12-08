@@ -469,7 +469,7 @@ class DashboardController extends Controller
             }
         }
 
-        return view('backend.system_dashboard', compact(
+        return view('backend.admin_part.system_dashboard', compact(
             'totalUsers',
             'totalRecords',
             'tableCounts',

@@ -1,0 +1,27 @@
+/* Responsive dashboard layout */
+@media (max-width:1199.98px) { .df-hero-art { right:1%;transform:scale(.86);transform-origin:right center; } }
+@media (max-width:767.98px) {
+    .df-dashboard { padding-left:10px;padding-right:10px; }
+    .df-content-header { align-items:flex-start;flex-direction:column;padding-bottom:13px; }
+    .df-content-header-right { flex-wrap:wrap; }
+    .df-dashboard-hero { min-height:220px;padding:27px 23px;border-radius:15px; }
+    .df-dashboard-hero h1 { max-width:440px;font-size:25px; }
+    .df-dashboard-hero p { max-width:390px;line-height:1.6; }
+    .df-hero-art { right:-105px;opacity:.35;transform:scale(.75); }
+    .df-hero-actions { flex-wrap:wrap; }
+    .df-section-heading { align-items:flex-start; }
+    .df-section-heading h2 { font-size:18px; }
+    .df-stat-card { min-height:153px;padding:16px; }
+    .df-stat-value { font-size:25px; }
+    .df-panel { padding:16px; }
+    .df-panel-heading { align-items:flex-start; }
+    .df-chart-canvas { height:210px; }
+    .df-metric-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (max-width:420px) {
+    .df-section-heading-chart { flex-direction:column; }
+    .df-chart-period { align-self:flex-start; }
+    .df-dashboard-hero h1 { font-size:22px; }
+    .df-btn-primary,.df-btn-glass { padding:9px 11px;font-size:10px; }
+    .df-metric-grid { gap:7px; }
+}

@@ -1,0 +1,8 @@
+/* Compact workspace context header */
+.df-content-header { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:5px 2px 17px; color:#8a97aa; font-size:10px; }
+.df-breadcrumb,.df-content-header-right { display:flex; align-items:center; gap:10px; }
+.df-breadcrumb i { font-size:8px; color:#b8c2d1; }
+.df-breadcrumb strong { color:#465670; font-weight:800; }
+.df-secure-indicator,.df-header-date { display:inline-flex;align-items:center;gap:6px; }
+.df-secure-indicator i { color:#26b98b; }
+.df-header-date { padding-left:12px;border-left:1px solid #e4eaf2; }
