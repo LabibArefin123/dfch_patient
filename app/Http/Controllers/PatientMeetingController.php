@@ -380,7 +380,6 @@ class PatientMeetingController extends Controller
     {
         $search = $request->input('search');
         $status = $request->input('status');
-
         $today = now()->toDateString();
 
         $patientMeetings = PatientMeeting::with([
@@ -389,69 +388,41 @@ class PatientMeetingController extends Controller
         ])
 
             ->whereDate('meeting_date', $today)
-
             ->when($search, function ($query) use ($search) {
-
                 $query->where(function ($q) use ($search) {
-
                     $q->where('title', 'like', "%{$search}%")
-
                         ->orWhereHas(
                             'patient',
                             fn($qq) =>
-                            $qq->where(
-                                'patient_name',
-                                'like',
-                                "%{$search}%"
-                            )
-                                ->orWhere(
-                                    'patient_code',
-                                    'like',
-                                    "%{$search}%"
-                                )
+                            $qq->where('patient_name', 'like', "%{$search}%")
+                                ->orWhere('patient_code', 'like', "%{$search}%")
                         )
 
                         ->orWhereHas(
                             'specialist',
                             fn($qq) =>
-                            $qq->where(
-                                'name',
-                                'like',
-                                "%{$search}%"
-                            )
+                            $qq->where('name',  'like',  "%{$search}%")
                         );
                 });
             })
 
             ->when($status, function ($query) use ($status) {
-
                 $query->where('status', $status);
             })
 
             ->orderBy('start_time')
-
             ->paginate(15)
-
             ->withQueryString();
 
-        $completedCount = PatientMeeting::whereDate(
-            'meeting_date',
-            $today
-        )
+        $completedCount = PatientMeeting::whereDate('meeting_date', $today)
             ->where('status', 'completed')
             ->count();
 
-        $pendingCount = PatientMeeting::whereDate(
-            'meeting_date',
-            $today
-        )
+        $pendingCount = PatientMeeting::whereDate('meeting_date',  $today)
             ->where('status', 'pending')
             ->count();
 
-        $cancelledCount = PatientMeeting::whereDate(
-            'meeting_date',
-            $today
-        )
+        $cancelledCount = PatientMeeting::whereDate('meeting_date', $today)
             ->where('status', 'cancelled')
             ->count();
 

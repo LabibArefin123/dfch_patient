@@ -1,0 +1,88 @@
+.meeting-today-header {
+    position: relative;
+    overflow: hidden;
+    padding: 23px 26px;
+    margin-bottom: 22px;
+    color: #fff;
+    background: linear-gradient(115deg, #991b2b 0%, #c6283d 55%, #e34858 100%);
+    border-radius: 14px;
+    box-shadow: 0 8px 24px rgba(174, 35, 56, 0.17);
+}
+
+.meeting-today-header::before,
+.meeting-today-header::after {
+    position: absolute;
+    content: "";
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.meeting-today-header::before {
+    width: 230px;
+    height: 230px;
+    right: 7%;
+    top: -155px;
+}
+
+.meeting-today-header::after {
+    width: 180px;
+    height: 180px;
+    right: 1%;
+    bottom: -135px;
+}
+
+.meeting-today-header-content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.meeting-today-heading {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.meeting-today-header-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 54px;
+    height: 54px;
+    flex-shrink: 0;
+    color: #fff;
+    font-size: 23px;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 13px;
+}
+
+.meeting-today-heading h1 {
+    margin: 0 0 5px;
+    font-size: 23px;
+    font-weight: 700;
+    letter-spacing: -0.4px;
+}
+
+.meeting-today-heading p {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 13px;
+}
+
+.meeting-today-date {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 11px 15px;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.19);
+    border-radius: 9px;
+}

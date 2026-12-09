@@ -1,0 +1,106 @@
+
+@media (max-width: 991.98px) {
+    .meeting-today-stats {
+        gap: 12px;
+    }
+
+    .meeting-stat-card {
+        padding: 17px;
+    }
+
+    .meeting-stat-icon {
+        width: 44px;
+        height: 44px;
+        font-size: 18px;
+    }
+
+    .meeting-today-filter {
+        padding: 17px;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .meeting-today-header {
+        padding: 19px;
+    }
+
+    .meeting-today-header-content {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .meeting-today-date {
+        margin-left: 69px;
+    }
+
+    .meeting-today-heading h1 {
+        font-size: 19px;
+    }
+
+    .meeting-today-stats {
+        grid-template-columns: 1fr;
+        gap: 11px;
+    }
+
+    .meeting-stat-card {
+        min-height: 100px;
+    }
+
+    .meeting-today-card-header {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 16px;
+    }
+
+    .meeting-today-filter {
+        padding: 16px;
+    }
+
+    .meeting-today-pagination {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .meeting-today-pagination > div:last-child {
+        max-width: 100%;
+        overflow-x: auto;
+    }
+}
+
+@media (max-width: 480px) {
+    .meeting-today-header {
+        padding: 16px;
+    }
+
+    .meeting-today-heading {
+        gap: 11px;
+    }
+
+    .meeting-today-header-icon {
+        width: 43px;
+        height: 43px;
+        font-size: 19px;
+    }
+
+    .meeting-today-heading h1 {
+        font-size: 17px;
+    }
+
+    .meeting-today-heading p {
+        font-size: 11px;
+    }
+
+    .meeting-today-date {
+        margin-left: 54px;
+        padding: 8px 10px;
+        font-size: 11px;
+    }
+
+    .meeting-stat-info h3 {
+        font-size: 25px;
+    }
+
+    .meeting-today-count {
+        font-size: 10px;
+    }
+}
