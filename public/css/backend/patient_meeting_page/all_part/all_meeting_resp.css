@@ -1,0 +1,73 @@
+/* =========================================
+   RESPONSIVE ALL MEETINGS
+========================================= */
+
+@media (max-width: 991.98px) {
+    .all-meeting-filter {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .all-meeting-filter > * {
+        width: 100%;
+    }
+
+    .all-meeting-table thead th,
+    .all-meeting-table tbody td {
+        padding: 12px 11px;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .all-meeting-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .all-meeting-title {
+        font-size: 21px;
+    }
+
+    .all-meeting-add-btn {
+        width: 100%;
+    }
+
+    .all-meeting-card > .card-header {
+        padding: 14px;
+    }
+
+    .all-meeting-filter {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .all-meeting-filter .form-control,
+    .all-meeting-search-btn,
+    .all-meeting-reset-btn {
+        width: 100%;
+    }
+
+    .all-meeting-table {
+        min-width: 900px;
+    }
+
+    .all-meeting-card > .card-body {
+        overflow-x: auto;
+    }
+}
+
+@media (max-width: 420px) {
+    .all-meeting-title {
+        font-size: 19px;
+    }
+
+    .all-meeting-title-icon {
+        width: 37px;
+        height: 37px;
+    }
+
+    .all-meeting-subtitle {
+        font-size: 11.5px;
+    }
+}

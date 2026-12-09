@@ -1,0 +1,73 @@
+/* =========================================
+   ALL MEETING HEADER
+========================================= */
+
+.all-meeting-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.all-meeting-header-content {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.all-meeting-title {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin: 0;
+    color: #172b4d;
+    font-size: 25px;
+    font-weight: 750;
+    letter-spacing: -0.6px;
+}
+
+.all-meeting-title-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: #eaf2ff;
+    color: #2878e3;
+    font-size: 18px;
+}
+
+.all-meeting-subtitle {
+    margin: 0;
+    color: #8492a6;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.all-meeting-add-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 43px;
+    padding: 0 20px;
+    border: 0;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #2878e3, #1762ca);
+    color: #fff !important;
+    font-size: 13px;
+    font-weight: 650;
+    box-shadow: 0 5px 14px rgba(40, 120, 227, 0.19);
+    transition: all 0.25s ease;
+}
+
+.all-meeting-add-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(40, 120, 227, 0.28);
+    background: linear-gradient(135deg, #176bd4, #1255b5);
+}
+
+.all-meeting-add-btn i {
+    font-size: 12px;
+}

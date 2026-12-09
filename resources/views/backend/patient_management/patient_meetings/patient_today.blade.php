@@ -3,11 +3,11 @@
 @section('title', "Today's Meetings")
 
 @section('adminlte_css')
-    <link rel="stylesheet" href="{{ asset('css/backend/patient_meeting_today/meeting_today_header.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/backend/patient_meeting_today/meeting_today_stats.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/backend/patient_meeting_today/meeting_today_filter.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/backend/patient_meeting_today/meeting_today_table.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/backend/patient_meeting_today/meeting_today_resp.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/backend/patient_meeting_page/patient_meeting_today/meeting_today_header.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/backend/patient_meeting_page/patient_meeting_today/meeting_today_stats.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/backend/patient_meeting_page/patient_meeting_today/meeting_today_filter.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/backend/patient_meeting_page/patient_meeting_today/meeting_today_table.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/backend/patient_meeting_page/patient_meeting_today/meeting_today_resp.css') }}">
 @stop
 
 @section('content_header')
@@ -35,10 +35,8 @@
 @stop
 
 @section('content')
-
     {{-- Statistics --}}
     <div class="meeting-today-stats">
-
         <div class="meeting-stat-card stat-total">
             <div class="meeting-stat-info">
                 <span>Total Meetings</span>
@@ -74,14 +72,11 @@
                 <i class="fas fa-clock"></i>
             </div>
         </div>
-
     </div>
 
     {{-- Main Meetings Card --}}
     <div class="meeting-today-card">
-
         <div class="meeting-today-card-header">
-
             <div class="meeting-today-card-title">
                 <div class="meeting-title-icon">
                     <i class="fas fa-users"></i>
@@ -97,19 +92,14 @@
                 <i class="fas fa-list-ul"></i>
                 {{ $patientMeetings->total() }} Meetings
             </div>
-
         </div>
 
         {{-- Filters --}}
         <div class="meeting-today-filter">
-
             <form method="GET" action="{{ route('patient_meetings.today') }}" id="meetingTodayFilterForm">
-
                 <div class="row align-items-end">
-
                     <div class="col-lg-5 col-md-5 mb-3 mb-lg-0">
                         <label for="meetingSearch">Search Meetings</label>
-
                         <div class="meeting-search-wrapper">
                             <i class="fas fa-search"></i>
 
@@ -125,26 +115,14 @@
 
                     <div class="col-lg-3 col-md-3 mb-3 mb-lg-0">
                         <label for="meetingStatus">Meeting Status</label>
-
                         <div class="meeting-select-wrapper">
                             <i class="fas fa-filter"></i>
 
                             <select name="status" id="meetingStatus" class="form-control">
-
                                 <option value="">All Status</option>
-
-                                <option value="pending" {{ $status == 'pending' ? 'selected' : '' }}>
-                                    Pending
-                                </option>
-
-                                <option value="completed" {{ $status == 'completed' ? 'selected' : '' }}>
-                                    Completed
-                                </option>
-
-                                <option value="cancelled" {{ $status == 'cancelled' ? 'selected' : '' }}>
-                                    Cancelled
-                                </option>
-
+                                <option value="pending" {{ $status == 'pending' ? 'selected' : '' }}>Pending</option>
+                                <option value="completed" {{ $status == 'completed' ? 'selected' : '' }}> Completed</option>
+                                <option value="cancelled" {{ $status == 'cancelled' ? 'selected' : '' }}> Cancelled </option>
                             </select>
                         </div>
                     </div>
@@ -241,13 +219,8 @@
                                         </div>
 
                                         <div>
-                                            <strong>
-                                                {{ $meeting->specialist?->name ?? 'Not Assigned' }}
-                                            </strong>
-
-                                            <span>
-                                                {{ $meeting->specialist?->designation ?? 'Specialist' }}
-                                            </span>
+                                            <strong>{{ $meeting->specialist?->name ?? 'Not Assigned' }} </strong>
+                                            <span>{{ $meeting->specialist?->designation ?? 'Specialist' }} </span>
                                         </div>
                                     </div>
                                 </td>
@@ -307,7 +280,6 @@
         {{-- Pagination --}}
         @if ($patientMeetings->hasPages())
             <div class="meeting-today-pagination">
-
                 <div class="meeting-pagination-info">
                     Showing
                     <strong>{{ $patientMeetings->firstItem() ?? 0 }}</strong>
@@ -321,12 +293,9 @@
                 <div>
                     {{ $patientMeetings->appends(request()->query())->links('pagination::bootstrap-5') }}
                 </div>
-
             </div>
         @endif
-
     </div>
-
 @stop
 
 @section('js')

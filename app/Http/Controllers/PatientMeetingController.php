@@ -302,6 +302,7 @@ class PatientMeetingController extends Controller
         );
     }
 
+
     public function list(Request $request)
     {
         $search = $request->input('search');
@@ -314,55 +315,99 @@ class PatientMeetingController extends Controller
             'specialist:id,name,designation,photo',
         ])
             ->when($search, function ($query) use ($search) {
-
                 $query->where(function ($q) use ($search) {
-
                     $q->where('title', 'like', "%{$search}%")
                         ->orWhere('description', 'like', "%{$search}%")
                         ->orWhere('notes', 'like', "%{$search}%")
-
                         ->orWhereHas('patient', function ($q2) use ($search) {
-
-                            $q2->where(
-                                'patient_name',
-                                'like',
-                                "%{$search}%"
-                            )
-                                ->orWhere(
-                                    'patient_code',
-                                    'like',
-                                    "%{$search}%"
-                                );
+                            $q2->where('patient_name', 'like', "%{$search}%")
+                                ->orWhere('patient_code', 'like', "%{$search}%");
                         })
-
                         ->orWhereHas('specialist', function ($q2) use ($search) {
-
-                            $q2->where(
-                                'name',
-                                'like',
-                                "%{$search}%"
-                            );
+                            $q2->where('name', 'like', "%{$search}%");
                         });
                 });
             })
-
             ->when($status, function ($query) use ($status) {
                 $query->where('status', $status);
             })
-
             ->when($meetingType, function ($query) use ($meetingType) {
                 $query->where('meeting_type', $meetingType);
             })
-
             ->when($date, function ($query) use ($date) {
                 $query->whereDate('meeting_date', $date);
             })
-
             ->latest('meeting_date')
             ->latest('start_time')
-
             ->get();
 
+        // Prepare meeting display data
+        $patientMeetings->transform(function ($meeting, $index) {
+
+            /*
+        |--------------------------------------------------------------------------
+        | Patient Information
+        |--------------------------------------------------------------------------
+        */
+
+            $patientPhoto = $meeting->patient?->patient_photo;
+
+            $meeting->patient_image = $patientPhoto &&
+                file_exists(public_path($patientPhoto))
+                ? asset($patientPhoto)
+                : asset('uploads/images/default.jpg');
+
+            $meeting->patient_info_url = $meeting->patient
+                ? route('patients.info', $meeting->patient->id)
+                : '';
+
+            $meeting->patient_display_name = $meeting->patient?->patient_name ?? 'Unknown Patient';
+            $meeting->patient_display_code =$meeting->patient?->patient_code ?? '--';
+
+            /* Specialist Information */
+            $meeting->specialist_display_name =  $meeting->specialist?->name ?? '--';
+            $specialistPhoto = $meeting->specialist?->photo;
+            $specialistImage = asset('uploads/images/default.jpg');
+
+            if ($specialistPhoto) {
+                foreach (['jpg', 'jpeg', 'png', 'webp'] as $ext) {
+
+                    $photoPath = 'uploads/images/welcome_page/doctors/'
+                        . $specialistPhoto . '.' . $ext;
+
+                    if (file_exists(public_path($photoPath))) {
+                        $specialistImage = asset($photoPath);
+                        break;
+                    }
+                }
+            }
+
+            $meeting->specialist_image = $specialistImage;
+
+
+            /* Meeting Information  */
+            $meeting->meeting_number = $index + 1;
+            $meeting->formatted_date = $meeting->meeting_date?->format('d M Y') ?? '--';
+
+            $meeting->formatted_time = $meeting->start_time
+                ? \Carbon\Carbon::parse($meeting->start_time)->format('h:i A')
+                : '--';
+
+            $meeting->status_class = match ($meeting->status) {
+                'completed' => 'completed',
+                'cancelled' => 'cancelled',
+                default => 'pending',
+            };
+
+            $meeting->formatted_status =
+                ucfirst($meeting->status ?? 'pending');
+
+            $meeting->formatted_type = ucfirst(
+                str_replace('_', ' ', $meeting->meeting_type ?? 'General')
+            );
+
+            return $meeting;
+        });
 
         return view(
             'backend.patient_management.patient_meetings.patient_list',
@@ -375,6 +420,8 @@ class PatientMeetingController extends Controller
             )
         );
     }
+
+
 
     public function today(Request $request)
     {

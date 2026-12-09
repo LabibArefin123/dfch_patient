@@ -1,0 +1,39 @@
+/* =========================================
+   MEETING STATUS BADGES
+========================================= */
+
+.all-meeting-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-width: 82px;
+    padding: 6px 10px;
+    border-radius: 7px;
+    font-size: 10.5px;
+    font-weight: 750;
+    text-transform: capitalize;
+}
+
+.all-meeting-status::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.all-meeting-status-pending {
+    background: #fff7e6;
+    color: #d99518;
+}
+
+.all-meeting-status-completed {
+    background: #e9f9f0;
+    color: #21965a;
+}
+
+.all-meeting-status-cancelled {
+    background: #fff0f0;
+    color: #df5555;
+}
