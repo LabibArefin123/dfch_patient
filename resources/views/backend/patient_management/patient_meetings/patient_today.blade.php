@@ -3,76 +3,25 @@
 @section('title', "Today's Meetings")
 
 @section('adminlte_css')
-    <link rel="stylesheet" href="{{ asset('css/backend/patient_meeting_page/patient_meeting_today/meeting_today_header.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/backend/patient_meeting_page/patient_meeting_today/meeting_today_stats.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/backend/patient_meeting_page/patient_meeting_today/meeting_today_filter.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/backend/patient_meeting_page/patient_meeting_today/meeting_today_table.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/backend/patient_meeting_page/patient_meeting_today/meeting_today_resp.css') }}">
+    <link rel="stylesheet"
+        href="{{ asset('css/backend/patient_meeting_page/patient_meeting_today/meeting_today_header.css') }}">
+    <link rel="stylesheet"
+        href="{{ asset('css/backend/patient_meeting_page/patient_meeting_today/meeting_today_stats.css') }}">
+    <link rel="stylesheet"
+        href="{{ asset('css/backend/patient_meeting_page/patient_meeting_today/meeting_today_filter.css') }}">
+    <link rel="stylesheet"
+        href="{{ asset('css/backend/patient_meeting_page/patient_meeting_today/meeting_today_table.css') }}">
+    <link rel="stylesheet"
+        href="{{ asset('css/backend/patient_meeting_page/patient_meeting_today/meeting_today_resp.css') }}">
 @stop
 
 @section('content_header')
-    <div class="meeting-today-header">
-        <div class="meeting-today-header-content">
-            <div class="meeting-today-heading">
-                <div class="meeting-today-header-icon">
-                    <i class="fas fa-calendar-day"></i>
-                </div>
-
-                <div>
-                    <h1>Today's Meetings</h1>
-                    <p>
-                        Manage and monitor today's patient meetings.
-                    </p>
-                </div>
-            </div>
-
-            <div class="meeting-today-date">
-                <i class="far fa-calendar-alt"></i>
-                <span>{{ now()->format('l, d F Y') }}</span>
-            </div>
-        </div>
-    </div>
+    @include('backend.patient_management.patient_meetings.partial_pages.today_meeting.header_part')
 @stop
 
 @section('content')
     {{-- Statistics --}}
-    <div class="meeting-today-stats">
-        <div class="meeting-stat-card stat-total">
-            <div class="meeting-stat-info">
-                <span>Total Meetings</span>
-                <h3>{{ $patientMeetings->total() }}</h3>
-                <small>Scheduled for today</small>
-            </div>
-
-            <div class="meeting-stat-icon">
-                <i class="fas fa-calendar-check"></i>
-            </div>
-        </div>
-
-        <div class="meeting-stat-card stat-completed">
-            <div class="meeting-stat-info">
-                <span>Completed</span>
-                <h3>{{ $completedCount }}</h3>
-                <small>Successfully completed</small>
-            </div>
-
-            <div class="meeting-stat-icon">
-                <i class="fas fa-check-circle"></i>
-            </div>
-        </div>
-
-        <div class="meeting-stat-card stat-pending">
-            <div class="meeting-stat-info">
-                <span>Pending</span>
-                <h3>{{ $pendingCount }}</h3>
-                <small>Awaiting completion</small>
-            </div>
-
-            <div class="meeting-stat-icon">
-                <i class="fas fa-clock"></i>
-            </div>
-        </div>
-    </div>
+    @include('backend.patient_management.patient_meetings.partial_pages.today_meeting.stat_part')
 
     {{-- Main Meetings Card --}}
     <div class="meeting-today-card">
@@ -122,7 +71,8 @@
                                 <option value="">All Status</option>
                                 <option value="pending" {{ $status == 'pending' ? 'selected' : '' }}>Pending</option>
                                 <option value="completed" {{ $status == 'completed' ? 'selected' : '' }}> Completed</option>
-                                <option value="cancelled" {{ $status == 'cancelled' ? 'selected' : '' }}> Cancelled </option>
+                                <option value="cancelled" {{ $status == 'cancelled' ? 'selected' : '' }}> Cancelled
+                                </option>
                             </select>
                         </div>
                     </div>

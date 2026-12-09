@@ -1,8 +1,257 @@
-/* Compact workspace context header */
-.df-content-header { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:5px 2px 17px; color:#8a97aa; font-size:10px; }
-.df-breadcrumb,.df-content-header-right { display:flex; align-items:center; gap:10px; }
-.df-breadcrumb i { font-size:8px; color:#b8c2d1; }
-.df-breadcrumb strong { color:#465670; font-weight:800; }
-.df-secure-indicator,.df-header-date { display:inline-flex;align-items:center;gap:6px; }
-.df-secure-indicator i { color:#26b98b; }
-.df-header-date { padding-left:12px;border-left:1px solid #e4eaf2; }
+/* =========================================
+   PREMIUM DASHBOARD CONTEXT HEADER
+========================================= */
+
+.df-content-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+    min-height: 76px;
+    padding: 12px 17px;
+    background: linear-gradient(110deg, #ffffff 0%, #fafdff 100%);
+    border: 1px solid #e8eef5;
+    border-radius: 13px;
+    box-shadow: 0 3px 14px rgba(31, 45, 61, 0.035);
+    color: #8a97aa;
+    font-size: 11px;
+}
+
+/* =========================================
+   LEFT HEADER SECTION
+========================================= */
+
+.df-header-main {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.df-header-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+
+    border-radius: 11px;
+    background: #edf4ff;
+    color: #367de0;
+
+    font-size: 16px;
+}
+
+.df-header-navigation {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.df-breadcrumb {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 9px;
+
+    color: #94a1b3;
+    font-size: 11px;
+}
+
+.df-breadcrumb-parent {
+    color: #8b98aa;
+    font-weight: 550;
+}
+
+.df-breadcrumb i {
+    color: #c0cad6;
+    font-size: 8px;
+}
+
+.df-breadcrumb strong {
+    color: #34445d;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.df-header-caption {
+    color: #9aa6b6;
+    font-size: 10px;
+    font-weight: 500;
+}
+
+/* =========================================
+   RIGHT HEADER SECTION
+========================================= */
+
+.df-content-header-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* =========================================
+   SECURE WORKSPACE
+========================================= */
+
+.df-secure-indicator {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    padding: 8px 12px;
+
+    border: 1px solid #e5f2eb;
+    border-radius: 10px;
+    background: #f7fcf9;
+}
+
+.df-secure-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 29px;
+    height: 29px;
+
+    border-radius: 8px;
+    background: #e6f7ee;
+    color: #22a66c;
+
+    font-size: 12px;
+}
+
+.df-secure-info,
+.df-date-info {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.df-secure-info strong {
+    color: #34835e;
+    font-size: 10px;
+    font-weight: 750;
+}
+
+.df-secure-info small {
+    color: #91ad9e;
+    font-size: 9px;
+    font-weight: 500;
+}
+
+/* =========================================
+   DATE CARD
+========================================= */
+
+.df-header-date {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    padding: 8px 12px;
+
+    border: 1px solid #e9eef5;
+    border-radius: 10px;
+    background: #ffffff;
+}
+
+.df-date-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 29px;
+    height: 29px;
+
+    border-radius: 8px;
+    background: #f0f5ff;
+    color: #5689d8;
+
+    font-size: 12px;
+}
+
+.df-date-info small {
+    color: #9aa6b6;
+    font-size: 9px;
+    font-weight: 600;
+}
+
+.df-date-info strong {
+    color: #465670;
+    font-size: 10px;
+    font-weight: 750;
+    white-space: nowrap;
+}
+
+/* =========================================
+   HOVER EFFECTS
+========================================= */
+
+.df-secure-indicator,
+.df-header-date {
+    transition:
+        border-color 0.2s ease,
+        background 0.2s ease;
+}
+
+.df-secure-indicator:hover {
+    border-color: #ccebd9;
+    background: #f2fbf6;
+}
+
+.df-header-date:hover {
+    border-color: #d7e5f8;
+    background: #fafdff;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 767.98px) {
+    .df-content-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 14px;
+        padding: 14px;
+    }
+
+    .df-content-header-right {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        width: 100%;
+        gap: 8px;
+    }
+
+    .df-secure-indicator,
+    .df-header-date {
+        min-width: 0;
+        padding: 8px;
+    }
+
+    .df-secure-info strong,
+    .df-date-info strong {
+        font-size: 9px;
+    }
+
+    .df-secure-info small,
+    .df-date-info small {
+        font-size: 8px;
+    }
+}
+
+@media (max-width: 380px) {
+    .df-content-header-right {
+        grid-template-columns: 1fr;
+    }
+
+    .df-secure-indicator,
+    .df-header-date {
+        width: 100%;
+    }
+}

@@ -100,83 +100,91 @@
                     </div>
                     <small class="text-muted"> Number of diagnosed cancer reports or affected locations. </small>
                 </div>
+                <div class="form-group col-lg-6">
+                    <label>Date of Cancer Occured</label>
+                    <input type="date" id="cancer_date" name="cancer_date"
+                        class="form-control registration-date-input" value="{{ old('cancer_date') }}">
 
-                {{-- Upload Images --}}
-                <div class="form-group col-lg-12">
-                    <label>Cancer Images</label>
-                    <div class="global-upload-box">
-                        <input type="file" name="xray_photo[]" class="form-control-file" accept="image/*" multiple>
-                        <div class="upload-placeholder">
-                            <i class="fas fa-cloud-upload-alt"></i>
-                            <h6>Upload Cancer Images</h6>
-                            <p> Upload X-Ray, CT Scan, MRI or PET Scan images. </p>
-                        </div>
+                    <small class="text-muted"> Select the cancer date. </small>
+                </div>
+            </div>
+
+            {{-- Upload Images --}}
+            <div class="form-group col-lg-12">
+                <label>Cancer Images</label>
+                <div class="global-upload-box">
+                    <input type="file" name="xray_photo[]" class="form-control-file" accept="image/*" multiple>
+                    <div class="upload-placeholder">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <h6>Upload Cancer Images</h6>
+                        <p> Upload X-Ray, CT Scan, MRI or PET Scan images. </p>
                     </div>
                 </div>
             </div>
+        </div>
 
-            {{-- Preview --}}
-            <div id="cancerPreviewContainer" class="cancer-preview-container mt-3">
+        {{-- Preview --}}
+        <div id="cancerPreviewContainer" class="cancer-preview-container mt-3">
+        </div>
+
+        {{-- ================= Diagnostic Description ================= --}}
+        <div class="section-divider my-4"></div>
+
+        <div class="section-subtitle">
+            <span> <i class="fas fa-align-left"></i> Diagnostic Description </span>
+            <hr>
+        </div>
+
+        <div class="section-note info">
+            <div class="section-note-icon">
+                <i class="fas fa-notes-medical"></i>
             </div>
 
-            {{-- ================= Diagnostic Description ================= --}}
-            <div class="section-divider my-4"></div>
-
-            <div class="section-subtitle">
-                <span> <i class="fas fa-align-left"></i> Diagnostic Description </span>
-                <hr>
-            </div>
-
-            <div class="section-note info">
-                <div class="section-note-icon">
-                    <i class="fas fa-notes-medical"></i>
-                </div>
-
-                <div class="section-note-content">
-                    <strong>Clinical Findings</strong>
-                    <p>
-                        Describe each uploaded diagnostic image including
-                        tumour location, staging, measurements and other
-                        important observations.
-                    </p>
-                </div>
-            </div>
-
-            <div id="xrayDescriptionWrapper">
-                <div class="form-group">
-                    <label>Diagnostic Description</label>
-                    <textarea name="xray_description" id="xray_description" class="form-control" rows="4"
-                        placeholder="Enter X-Ray / CT Scan / MRI findings..."></textarea>
-                    <small class="text-muted">One description will be generated for each uploaded image.</small>
-                </div>
-            </div>
-
-            {{-- ================= Medical Remarks ================= --}}
-            <div class="section-divider my-4"></div>
-            <div class="section-subtitle">
-                <span> <i class="fas fa-comment-medical"></i> Medical Remarks</span>
-                <hr>
-            </div>
-
-            <div class="section-note success">
-                <div class="section-note-icon"> <i class="fas fa-user-md"></i></div>
-                <div class="section-note-content">
-                    <strong>Doctor's Assessment</strong>
-                    <p>
-                        Record the final diagnosis, recommendations,
-                        treatment plan, follow-up instructions and
-                        additional clinical notes.
-                    </p>
-                </div>
-            </div>
-
-            <div class="form-group">
-                <label>Doctor's Remarks</label>
-                <textarea name="cancer_remarks" id="cancer_remarks" class="form-control ckeditor" rows="5"></textarea>
-                <small class="text-muted">
-                    Enter diagnosis, recommendations, follow-up schedule and additional observations.
-                </small>
+            <div class="section-note-content">
+                <strong>Clinical Findings</strong>
+                <p>
+                    Describe each uploaded diagnostic image including
+                    tumour location, staging, measurements and other
+                    important observations.
+                </p>
             </div>
         </div>
+
+        <div id="xrayDescriptionWrapper">
+            <div class="form-group">
+                <label>Diagnostic Description</label>
+                <textarea name="xray_description" id="xray_description" class="form-control" rows="4"
+                    placeholder="Enter X-Ray / CT Scan / MRI findings..."></textarea>
+                <small class="text-muted">One description will be generated for each uploaded image.</small>
+            </div>
+        </div>
+
+        {{-- ================= Medical Remarks ================= --}}
+        <div class="section-divider my-4"></div>
+        <div class="section-subtitle">
+            <span> <i class="fas fa-comment-medical"></i> Medical Remarks</span>
+            <hr>
+        </div>
+
+        <div class="section-note success">
+            <div class="section-note-icon"> <i class="fas fa-user-md"></i></div>
+            <div class="section-note-content">
+                <strong>Doctor's Assessment</strong>
+                <p>
+                    Record the final diagnosis, recommendations,
+                    treatment plan, follow-up instructions and
+                    additional clinical notes.
+                </p>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Doctor's Remarks</label>
+            <textarea name="cancer_remarks" id="cancer_remarks" class="form-control ckeditor" rows="5"></textarea>
+            <small class="text-muted">
+                Enter diagnosis, recommendations, follow-up schedule and additional observations.
+            </small>
+        </div>
     </div>
+</div>
 </div>

@@ -2,31 +2,8 @@
 
 @section('title', 'Register Patient Information')
 
-@section('content_header')
-    <div class="patient-page-header">
-        <div class="patient-header-left">
-            <div class="patient-header-icon">
-                <i class="fas fa-user-plus"></i>
-            </div>
-
-            <div>
-                <h1 class="mb-1">Register New Patient</h1>
-                <p class="mb-0"> Complete all required information before saving the patient.</p>
-            </div>
-        </div>
-
-        <div class="patient-header-right">
-            <a href="{{ route('patients.index') }}" class="btn btn-outline-secondary back-btn">
-                <i class="fas fa-arrow-left mr-2"></i>
-                Back to Patients
-            </a>
-        </div>
-    </div>
-@stop
-
-
-@section('content')
-    {{-- ========================= Date ========================= --}}
+@section('adminlte_css')
+{{-- ========================= Date ========================= --}}
     <link rel="stylesheet" href="{{ asset('css/backend/patient_page/create_page/patient_added_date.css') }}">
     {{-- ========================= Variables ========================= --}}
     <link rel="stylesheet" href="{{ asset('css/backend/patient_page/create_page/patient_variables.css') }}">
@@ -72,8 +49,7 @@
     <link rel="stylesheet" href="{{ asset('css/backend/patient_page/patient_investigation/investigation_card.css') }}">
     <link rel="stylesheet" href="{{ asset('css/backend/patient_page/patient_investigation/investigation_progress.css') }}">
     <link rel="stylesheet" href="{{ asset('css/backend/patient_page/patient_investigation/investigation_preview.css') }}">
-    <link rel="stylesheet"
-        href="{{ asset('css/backend/patient_page/patient_investigation/investigation_animation.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/backend/patient_page/patient_investigation/investigation_animation.css') }}">
     <link rel="stylesheet" href="{{ asset('css/backend/patient_page/patient_investigation/investigation_status.css') }}">
 
     {{-- ========================= Cancer ========================= --}}
@@ -101,6 +77,14 @@
     {{-- ========================= Footer ========================= --}}
     <link rel="stylesheet" href="{{ asset('css/backend/patient_page/create_page/patient_global_upload.css') }}">
     <link rel="stylesheet" href="{{ asset('css/backend/patient_page/create_page/patient_form_footer.css') }}">
+@stop
+
+@section('content_header')
+   @include('backend.patient_management.partial_pages.create_page.header_part')
+@stop
+
+
+@section('content')
     <div class="patient-create-wrapper">
         {{-- Validation --}}
         @if ($errors->any())
@@ -119,83 +103,7 @@
         @endif
 
         {{-- Progress --}}
-        <div class="patient-progress-card">
-
-            <div class="progress-item" data-target="part_1_general">
-                <div class="step">
-                    <i class="fas fa-user"></i>
-                </div>
-                <span>Basic</span>
-            </div>
-
-            <div class="progress-line"></div>
-
-            <div class="progress-item" data-target="part_2_address">
-                <div class="step">
-                    <i class="fas fa-map-marker-alt"></i>
-                </div>
-                <span>Address</span>
-            </div>
-
-            <div class="progress-line"></div>
-            {{-- ========================= REFERRAL INFORMATION ========================= --}}
-
-            <div class="progress-item" data-target="part_3_medical">
-                <div class="step">
-                    <i class="fas fa-notes-medical"></i>
-                </div>
-                <span>Medical</span>
-            </div>
-
-            <div class="progress-line"></div>
-
-            <div class="progress-item" data-target="part_4_referral">
-                <div class="step">
-                    <i class="fas fa-user-md"></i>
-                </div>
-                <span>
-
-                    Referral Information
-                </span>
-            </div>
-
-            <div class="progress-line"></div>
-
-            <div class="progress-item" data-target="part_5_treatment">
-                <div class="step">
-                    <i class="fas fa-procedures"></i>
-                </div>
-                <span>Treatment</span>
-            </div>
-
-            <div class="progress-line"></div>
-
-            <div class="progress-item" data-target="part_6_investigation">
-                <div class="step">
-                    <i class="fas fa-microscope"></i>
-                </div>
-                <span>Investigation</span>
-            </div>
-
-            <div class="progress-line"></div>
-
-            <div class="progress-item" data-target="part_7_emergency">
-                <div class="step">
-                    <i class="fas fa-ambulance"></i>
-                </div>
-                <span>Emergency</span>
-            </div>
-
-            <div class="progress-line"></div>
-
-            <div class="progress-item" data-target="part_8_cancer">
-                <div class="step">
-                    <i class="fas fa-ribbon"></i>
-                </div>
-                <span>Cancer</span>
-            </div>
-
-        </div>
+        @include('backend.patient_management.partial_pages.create_page.progress_part')
 
         <form action="{{ route('patients.store') }}" method="POST" enctype="multipart/form-data"
             id="patientCreateForm">
@@ -220,51 +128,8 @@
                 </div>
 
                 <div class="section-body">
-                    <div class="registration-wrapper">
-                        {{-- Left Side --}}
-                        <div class="registration-form">
-                            <div class="form-group mb-0">
-                                <label>
-                                    <i class="fas fa-calendar-plus mr-2 text-danger"></i>
-                                    Date of Registration
-                                </label>
-                                <input type="date" id="date_of_patient_added" name="date_of_patient_added"
-                                    class="form-control registration-date-input"
-                                    value="{{ old('date_of_patient_added') }}">
-                                <small class="text-muted mt-2 d-block">
-                                    Select the official patient registration date.
-                                </small>
-                            </div>
-                        </div>
-
-                        {{-- Right Side --}}
-                        <div class="registration-preview">
-                            <div class="registration-preview-header">
-                                <div class="registration-preview-icon">
-                                    <i class="fas fa-calendar-check"></i>
-                                </div>
-
-                                <div>
-                                    <h5>Registration Summary</h5>
-                                    <p class="mb-0">
-                                        Live overview of the selected date.
-                                    </p>
-                                </div>
-                            </div>
-
-                            <div class="registration-preview-body" id="patientAddedDateInfo">
-                                <div class="registration-empty">
-                                    <i class="far fa-calendar-alt"></i>
-                                    <h6>No Date Selected</h6>
-                                    <p>
-                                        Choose a registration date to view
-                                        the formatted calendar information.
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    @include('backend.patient_management.partial_pages.create_page.part_3')
+                    @include('backend.patient_management.partial_pages.create_page.part_3_a')
+                    @include('backend.patient_management.partial_pages.create_page.part_3_b')
                 </div>
             </div>
             {{-- MEDICAL --}}
@@ -291,22 +156,16 @@
             </div>
         </form>
     </div>
-    <div style="height:80px"></div>
 @stop
 
 @section('js')
-
     <script src="https://cdn.ckeditor.com/ckeditor5/39.0.1/classic/ckeditor.js"></script>
     {{-- TOGGLE ACTION PART --}}
-    <script src="{{ asset('js/backend/patient_management/create_page/toggle_action/patient_location_toggle.js') }}">
-    </script>
+    <script src="{{ asset('js/backend/patient_management/create_page/toggle_action/patient_location_toggle.js') }}"></script>
     <script src="{{ asset('js/backend/patient_management/create_page/toggle_action/patient_refer_toggle.js') }}"></script>
-    <script src="{{ asset('js/backend/patient_management/create_page/toggle_action/patient_treatment_toggle.js') }}">
-    </script>
-    <script src="{{ asset('js/backend/patient_management/create_page/toggle_action/patient_investigation_toggle.js') }}">
-    </script>
-    <script src="{{ asset('js/backend/patient_management/create_page/toggle_action/patient_emergency_toggle.js') }}">
-    </script>
+    <script src="{{ asset('js/backend/patient_management/create_page/toggle_action/patient_treatment_toggle.js') }}"></script>
+    <script src="{{ asset('js/backend/patient_management/create_page/toggle_action/patient_investigation_toggle.js') }}"></script>
+    <script src="{{ asset('js/backend/patient_management/create_page/toggle_action/patient_emergency_toggle.js') }}"></script>
     <script src="{{ asset('js/backend/patient_management/create_page/toggle_action/patient_cancer_toggle.js') }}"></script>
 
     {{-- ICON ACTION PART --}}
@@ -336,16 +195,11 @@
     <script src="{{ asset('js/backend/patient_management/patient_treatment/patient_treatment_preview.js') }}"></script>
     <script src="{{ asset('js/backend/patient_management/patient_treatment/patient_treatment_manager.js') }}"></script>
 
-    <script src="{{ asset('js/backend/patient_management/patient_investigation/patient_investigation_card.js') }}">
-    </script>
-    <script src="{{ asset('js/backend/patient_management/patient_investigation/patient_investigation_validation.js') }}">
-    </script>
-    <script src="{{ asset('js/backend/patient_management/patient_investigation/patient_investigation_progress.js') }}">
-    </script>
-    <script src="{{ asset('js/backend/patient_management/patient_investigation/patient_investigation_preview.js') }}">
-    </script>
-    <script src="{{ asset('js/backend/patient_management/patient_investigation/patient_investigation_manager.js') }}">
-    </script>
+    <script src="{{ asset('js/backend/patient_management/patient_investigation/patient_investigation_card.js') }}"></script>
+    <script src="{{ asset('js/backend/patient_management/patient_investigation/patient_investigation_validation.js') }}"></script>
+    <script src="{{ asset('js/backend/patient_management/patient_investigation/patient_investigation_progress.js') }}"></script>
+    <script src="{{ asset('js/backend/patient_management/patient_investigation/patient_investigation_preview.js') }}"></script>
+    <script src="{{ asset('js/backend/patient_management/patient_investigation/patient_investigation_manager.js') }}"></script>
 
     <script src="{{ asset('js/backend/patient_management/patient_cancer/patient_cancer_card.js') }}"></script>
     <script src="{{ asset('js/backend/patient_management/patient_cancer/patient_cancer_validation.js') }}"></script>
