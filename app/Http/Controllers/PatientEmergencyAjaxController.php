@@ -7,7 +7,7 @@ use App\Models\Patient;
 use App\Models\PatientEmergency;
 use Illuminate\Support\Facades\DB;
 
-class PatientEmergencyAjaxController extends Controller
+class PatientEmergencyHelperController extends Controller
 {
     public function updateEmergency(Request $request)
     {

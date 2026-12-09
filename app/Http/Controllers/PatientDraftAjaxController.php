@@ -6,7 +6,7 @@ use Illuminate\Http\Request;
 use App\Models\PatientDraft;
 use Illuminate\Support\Facades\Auth;
 
-class PatientDraftAjaxController extends Controller
+class PatientDraftHelperController extends Controller
 {
     /*Get One Patient Draft*/
     public function showDraft(PatientDraft $draft)

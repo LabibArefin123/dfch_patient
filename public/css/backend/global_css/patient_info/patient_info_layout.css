@@ -1,25 +1,51 @@
-
+/* Modal sizing */
 .patient-info-dialog {
-    max-width: 1050px;
-    padding: 12px;
+    width: calc(100% - 30px);
+    max-width: 1200px !important;
+    margin: 15px auto;
+    padding: 0;
 }
 
+.patient-info-content {
+    width: 100%;
+    max-width: 100%;
+}
+
+/* Modal body */
 .patient-info-body {
     display: none;
-    max-height: min(72vh, 760px);
-    padding: 24px 26px;
+    width: 100%;
+    max-height: min(76vh, 850px);
+    padding: 25px 28px;
+    overflow-x: hidden;
     overflow-y: auto;
-    background: #f7f9fc;
+    background: #f5f7fb;
+    scrollbar-width: thin;
+    scrollbar-color: #c5d1df transparent;
 }
 
 .patient-info-body.active {
     display: block;
 }
 
+.patient-info-body::-webkit-scrollbar {
+    width: 7px;
+}
+
+.patient-info-body::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.patient-info-body::-webkit-scrollbar-thumb {
+    border-radius: 10px;
+    background: #c5d1df;
+}
+
+/* Loading and error */
 .patient-info-loading,
 .patient-info-error {
     display: none;
-    min-height: 300px;
+    min-height: 350px;
     flex-direction: column;
     align-items: center;
     justify-content: center;
@@ -39,21 +65,23 @@
 }
 
 .patient-info-loader {
-    width: 38px;
-    height: 38px;
+    width: 40px;
+    height: 40px;
     border: 3px solid #dbe5ef;
     border-top-color: #26718d;
     border-radius: 50%;
-    animation: patientInfoSpin .8s linear infinite;
+    animation: patientInfoSpin 0.8s linear infinite;
 }
 
 @keyframes patientInfoSpin {
-    to { transform: rotate(360deg); }
+    to {
+        transform: rotate(360deg);
+    }
 }
 
 .patient-info-error > i {
     color: #dc6b6b;
-    font-size: 34px;
+    font-size: 36px;
 }
 
 .patient-info-error h6 {
@@ -79,12 +107,13 @@
     font-weight: 700;
 }
 
+/* Footer */
 .patient-info-footer {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    padding: 13px 25px;
+    padding: 14px 28px;
     border-top: 1px solid #edf0f4;
     background: #fff;
 }
@@ -107,4 +136,11 @@
     background: #fff;
     font-size: 12px;
     font-weight: 700;
+    transition: 0.2s ease;
+}
+
+.patient-info-footer button:hover {
+    border-color: #245b79;
+    color: #245b79;
+    background: #f4f9fc;
 }

@@ -10,11 +10,11 @@ use App\Http\Controllers\ActivityLogController;
 use App\Http\Controllers\DashboardController;
 
 use App\Http\Controllers\GlobalAjaxController;
-use App\Http\Controllers\PatientSummaryAjaxController;
-use App\Http\Controllers\PatientDocumentAjaxController;
-use App\Http\Controllers\PatientPhotoAjaxController;
-use App\Http\Controllers\PatientEmergencyAjaxController;
-use App\Http\Controllers\PatientDraftAjaxController;
+use App\Http\Controllers\PatientSummaryHelperController;
+use App\Http\Controllers\PatientDocumentHelperController;
+use App\Http\Controllers\PatientPhotoHelperController;
+use App\Http\Controllers\PatientEmergencyHelperController;
+use App\Http\Controllers\PatientDraftHelperController;
 
 use App\Http\Controllers\PatientController;
 use App\Http\Controllers\PatientInfoController;
@@ -91,20 +91,20 @@ Route::group(['middleware' => ['auth', 'check_banned_device', 'detect.attack', '
     Route::get('/ajax/patients/{patient}', [GlobalAjaxController::class, 'patientDetails'])->name('ajax.patient.details');
     Route::get('/patients/{patient}/info', [PatientInfoController::class, 'show'])->name('patients.info');
     Route::get('patients/{id}/modal-details', [GlobalAjaxController::class, 'getModalDetails'])->name('patients.modal_details');
-    Route::post('patients/summary/search', [PatientSummaryAjaxController::class, 'patientSummarySearch'])->name('patients.summary.search');
-    Route::get('patients/summary/animation/{patient}', [PatientSummaryAjaxController::class, 'patientSummaryAnimation'])->name('patients.summary.animation');
+    Route::post('patients/summary/search', [PatientSummaryHelperController::class, 'patientSummarySearch'])->name('patients.summary.search');
+    Route::get('patients/summary/animation/{patient}', [PatientSummaryHelperController::class, 'patientSummaryAnimation'])->name('patients.summary.animation');
 
-    Route::post('patients/document-search', [PatientDocumentAjaxController::class, 'patientDocumentSearch'])->name('patients.document.search');
-    Route::get('patients/{patient}/document-contents', [PatientDocumentAjaxController::class, 'patientDocumentContents'])->name('patients.document.contents');
-    Route::post('patients/photo-search', [PatientPhotoAjaxController::class, 'patientPhotoSearch'])->name('patients.photo.search');
-    Route::get('patients/{patient}/cancer-photo-contents', [PatientPhotoAjaxController::class, 'patientCancerPhotoContents'])->name('patients.cancer.photo.contents');
+    Route::post('patients/document-search', [PatientDocumentHelperController::class, 'patientDocumentSearch'])->name('patients.document.search');
+    Route::get('patients/{patient}/document-contents', [PatientDocumentHelperController::class, 'patientDocumentContents'])->name('patients.document.contents');
+    Route::post('patients/photo-search', [PatientPhotoHelperController::class, 'patientPhotoSearch'])->name('patients.photo.search');
+    Route::get('patients/{patient}/cancer-photo-contents', [PatientPhotoHelperController::class, 'patientCancerPhotoContents'])->name('patients.cancer.photo.contents');
 
-    Route::post('/patients/emergency', [PatientEmergencyAjaxController::class, 'updateEmergency'])->name('patients.emergency');
+    Route::post('/patients/emergency', [PatientEmergencyHelperController::class, 'updateEmergency'])->name('patients.emergency');
 
-    Route::post('patients/drafts/save', [PatientDraftAjaxController::class, 'saveDraft'])->name('patients.drafts.save');
-    Route::get('patients/drafts/pending', [PatientDraftAjaxController::class, 'pendingDrafts'])->name('patients.drafts.pending');
-    Route::get('patients/drafts/{draft}', [PatientDraftAjaxController::class, 'showDraft'])->name('patients.drafts.show');
-    Route::delete('patients/drafts/{draft}', [PatientDraftAjaxController::class, 'destroyDraft'])->name('patients.drafts.destroy');
+    Route::post('patients/drafts/save', [PatientDraftHelperController::class, 'saveDraft'])->name('patients.drafts.save');
+    Route::get('patients/drafts/pending', [PatientDraftHelperController::class, 'pendingDrafts'])->name('patients.drafts.pending');
+    Route::get('patients/drafts/{draft}', [PatientDraftHelperController::class, 'showDraft'])->name('patients.drafts.show');
+    Route::delete('patients/drafts/{draft}', [PatientDraftHelperController::class, 'destroyDraft'])->name('patients.drafts.destroy');
 
     Route::get('patients/referred', [PatientController::class, 'patient_referred'])->name('patients.recommend');
     Route::post('patients/export-excel', [PatientController::class, 'exportExcel'])->name('patients.export.excel');

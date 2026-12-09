@@ -1,0 +1,44 @@
+/* Section containers */
+.patient-info-section {
+    margin-top: 16px;
+    padding: 20px;
+    border: 1px solid #e5ebf2;
+    border-radius: 13px;
+    background: #fff;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, .02);
+}
+
+.patient-info-section-heading {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-bottom: 17px;
+    padding-bottom: 13px;
+    border-bottom: 1px solid #edf1f5;
+}
+
+.patient-info-section-icon {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    flex: 0 0 34px;
+    border-radius: 9px;
+    color: #28758d;
+    background: #eaf4f8;
+    font-size: 13px;
+}
+
+.patient-info-section-heading h6 {
+    margin: 0;
+    color: #263b52;
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.patient-info-empty {
+    display: block;
+    padding: 10px 0;
+    color: #9aa6b5;
+    font-size: 11px;
+}

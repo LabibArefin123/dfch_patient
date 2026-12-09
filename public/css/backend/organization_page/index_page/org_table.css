@@ -1,0 +1,203 @@
+.org-main-card {
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid #e8edf4;
+    border-radius: 13px;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.045);
+}
+
+.org-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 19px 21px;
+    border-bottom: 1px solid #edf1f6;
+}
+
+.org-card-header h5 {
+    margin: 0;
+    color: #24344d;
+    font-size: 15px;
+    font-weight: 750;
+}
+
+.org-card-header h5 i {
+    margin-right: 7px;
+    color: #2563eb;
+}
+
+.org-card-header p {
+    margin: 5px 0 0;
+    color: #94a0b1;
+    font-size: 11.5px;
+}
+
+.org-record-count {
+    padding: 7px 11px;
+    color: #52647c;
+    background: #f4f7fb;
+    border: 1px solid #e8edf4;
+    border-radius: 7px;
+    font-size: 11px;
+    font-weight: 650;
+}
+
+.org-record-count i {
+    margin-right: 5px;
+    color: #64748b;
+}
+
+.org-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.org-table {
+    width: 100%;
+    margin: 0;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.org-table thead th {
+    padding: 14px 13px;
+    color: #64748b;
+    background: #f8fafc;
+    border-top: 0;
+    border-bottom: 1px solid #e9eef5;
+    font-size: 10.5px;
+    font-weight: 750;
+    letter-spacing: 0.45px;
+    text-transform: uppercase;
+    vertical-align: middle;
+}
+
+.org-table tbody td {
+    padding: 13px;
+    color: #526176;
+    border-top: 0;
+    border-bottom: 1px solid #f0f3f7;
+    font-size: 12px;
+    vertical-align: middle;
+}
+
+.org-table tbody tr {
+    transition: background 0.18s ease;
+}
+
+.org-table tbody tr:hover {
+    background: #f8fbff;
+}
+
+.org-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.org-sl {
+    color: #94a3b8 !important;
+    font-weight: 650;
+}
+
+.org-logo-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px;
+    background: #fff;
+    border: 1px solid #e9eef5;
+    border-radius: 7px;
+}
+
+/* Preserve rectangular organization logo dimensions */
+.org-logo {
+    display: block;
+    width: 200px;
+    height: 50px;
+    object-fit: contain;
+}
+
+.org-logo-name {
+    color: #64748b;
+    font-weight: 600;
+}
+
+.org-name {
+    color: #26374f;
+    font-weight: 700;
+}
+
+.org-contact {
+    white-space: nowrap;
+}
+
+.org-contact i,
+.org-location i {
+    margin-right: 5px;
+    color: #94a3b8;
+    font-size: 10px;
+}
+
+.org-location {
+    color: #64748b;
+}
+
+.org-slogan {
+    color: #64748b;
+    font-style: italic;
+}
+
+.org-pdf-link,
+.org-no-file {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 10px;
+    border-radius: 7px;
+    font-size: 11px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.org-pdf-link {
+    color: #dc2626;
+    background: #fef2f2;
+    border: 1px solid #fee2e2;
+}
+
+.org-no-file {
+    color: #94a3b8;
+    background: #f8fafc;
+    border: 1px solid #e9eef5;
+}
+
+.org-empty-state {
+    padding: 55px 20px;
+    text-align: center;
+}
+
+.org-empty-icon {
+    width: 65px;
+    height: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 15px;
+    color: #94a3b8;
+    background: #f1f5f9;
+    border-radius: 18px;
+    font-size: 25px;
+}
+
+.org-empty-state h5 {
+    margin-bottom: 7px;
+    color: #334155;
+    font-size: 16px;
+    font-weight: 750;
+}
+
+.org-empty-state p {
+    margin-bottom: 17px;
+    color: #94a3b8;
+    font-size: 12px;
+}

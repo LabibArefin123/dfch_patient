@@ -3,11 +3,8 @@
 @section('title', 'Specialist Patient History')
 
 @section('content_header')
-
     <div class="d-flex justify-content-between align-items-center">
-
         <div>
-
             <h1 class="mb-1">
                 <i class="fas fa-user-md text-primary mr-2"></i>
                 Specialist Patient History
@@ -16,24 +13,17 @@
             <small class="text-muted">
                 Patient meeting overview of Dr. {{ $specialist->name }}
             </small>
-
         </div>
 
         <a href="{{ route('specialists.show', $specialist->id) }}" class="btn btn-outline-primary">
-
             <i class="fas fa-user-md mr-1"></i>
             Specialist Profile
-
         </a>
-
     </div>
-
 @stop
 
 @section('content')
-
     @php
-
         $today = \Carbon\Carbon::today();
 
         $recent = $specialist->meetings

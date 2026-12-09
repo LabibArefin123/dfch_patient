@@ -202,21 +202,12 @@ class PatientController extends Controller
 
                     return '
                     <div class="text-center">
-
                         <img src="' . $photo . '"
                             alt="' . e($p->patient_name) . '"
                             class="patient-img img-thumbnail"
-                            style="
-                                width:50px;
-                                height:50px;
-                                object-fit:contain;
-                                cursor:pointer;
-                                background:#fff;
-                            "
-                            data-bs-toggle="modal"
-                            data-bs-target="#imageZoomModal"
-                            data-bs-img-src="' . $photo . '">
-
+                            data-patient-info
+                            data-patient-info-url="' . e(route('patients.info', $p->id)) . '"
+                            title="View patient information">
                     </div>';
                 })
 

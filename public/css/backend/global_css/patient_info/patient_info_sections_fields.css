@@ -1,0 +1,119 @@
+/* Information fields */
+.patient-info-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.patient-info-field {
+    min-width: 0;
+    padding: 13px 14px;
+    border: 1px solid #edf1f5;
+    border-radius: 9px;
+    background: #fbfcfe;
+}
+
+.patient-info-field > span {
+    display: block;
+    margin-bottom: 7px;
+    color: #8592a3;
+    font-size: 10px;
+    font-weight: 750;
+    letter-spacing: .2px;
+}
+
+.patient-info-field > span i {
+    width: 16px;
+    margin-right: 4px;
+    color: #5591a5;
+}
+
+.patient-info-field > strong {
+    display: block;
+    overflow-wrap: anywhere;
+    color: #34465b;
+    font-size: 12px;
+    font-weight: 650;
+    line-height: 1.7;
+}
+
+/* Smart editor / rich text */
+.patient-info-rich-text {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    color: #34465b;
+    line-height: 1.8;
+}
+
+.patient-info-rich-text p {
+    margin: 0 0 9px;
+}
+
+.patient-info-rich-text p:last-child {
+    margin-bottom: 0;
+}
+
+.patient-info-rich-text h2,
+.patient-info-rich-text h3,
+.patient-info-rich-text h4,
+.patient-info-rich-text h5,
+.patient-info-rich-text h6 {
+    margin: 12px 0 7px;
+    color: #263b52;
+    font-weight: 750;
+    line-height: 1.4;
+}
+
+.patient-info-rich-text ul,
+.patient-info-rich-text ol {
+    margin: 7px 0 9px;
+    padding-left: 23px;
+}
+
+.patient-info-rich-text li {
+    margin: 4px 0;
+    padding-left: 2px;
+}
+
+.patient-info-rich-text blockquote {
+    margin: 9px 0;
+    padding: 9px 13px;
+    border-left: 3px solid #8bb5c4;
+    border-radius: 0 7px 7px 0;
+    color: #53677f;
+    background: #f1f7fa;
+}
+
+.patient-info-rich-text strong,
+.patient-info-rich-text b {
+    color: #263b52;
+    font-weight: 750;
+}
+
+.patient-info-rich-text u {
+    text-underline-offset: 3px;
+}
+
+/* List content */
+.patient-info-list {
+    display: grid;
+    gap: 9px;
+    margin-top: 11px;
+}
+
+.patient-info-list > div {
+    padding: 11px 13px;
+    border: 1px solid #edf1f5;
+    border-radius: 8px;
+    color: #52647a;
+    background: #f8fafc;
+    font-size: 11px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.patient-info-list-item strong {
+    display: block;
+    margin-bottom: 5px;
+    color: #34465b;
+}

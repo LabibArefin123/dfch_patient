@@ -1,0 +1,164 @@
+
+/* =========================================================
+   PATIENT RICH TEXT REPORTS
+========================================================= */
+
+.patient-info-field-rich {
+    grid-column: 1 / -1;
+    padding: 15px 17px;
+    background: #fff;
+}
+
+.patient-info-rich-text {
+    min-width: 0;
+    color: #475569;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+    white-space: normal;
+}
+
+.patient-info-rich-text > *:first-child {
+    margin-top: 0;
+}
+
+.patient-info-rich-text > *:last-child {
+    margin-bottom: 0;
+}
+
+/* Headings */
+.patient-info-rich-text h2,
+.patient-info-rich-text h3,
+.patient-info-rich-text h4,
+.patient-info-rich-text h5,
+.patient-info-rich-text h6 {
+    margin: 13px 0 7px;
+    color: #263b52;
+    font-size: 13px;
+    font-weight: 750;
+    line-height: 1.45;
+}
+
+.patient-info-rich-text h2 {
+    font-size: 15px;
+}
+
+.patient-info-rich-text h3 {
+    font-size: 14px;
+}
+
+/* Paragraphs */
+.patient-info-rich-text p {
+    margin: 0 0 8px;
+    color: #526174;
+    font-size: 12px;
+    line-height: 1.75;
+}
+
+/* Lists */
+.patient-info-rich-text ul,
+.patient-info-rich-text ol {
+    margin: 7px 0 10px;
+    padding-left: 22px;
+    color: #526174;
+}
+
+.patient-info-rich-text li {
+    margin: 4px 0;
+    padding-left: 3px;
+    font-size: 12px;
+    line-height: 1.65;
+}
+
+.patient-info-rich-text li::marker {
+    color: #43839a;
+    font-weight: 700;
+}
+
+/* Text emphasis */
+.patient-info-rich-text strong,
+.patient-info-rich-text b {
+    color: #34465b;
+    font-weight: 700;
+}
+
+.patient-info-rich-text em,
+.patient-info-rich-text i {
+    color: #64748b;
+}
+
+.patient-info-rich-text u {
+    text-underline-offset: 3px;
+}
+
+/* Quotes */
+.patient-info-rich-text blockquote {
+    margin: 9px 0;
+    padding: 9px 12px;
+    border-left: 3px solid #8bb5c4;
+    border-radius: 0 7px 7px 0;
+    color: #52647a;
+    background: #f3f8fa;
+    font-size: 12px;
+}
+
+/* Separate reports */
+.patient-info-report-list {
+    display: grid;
+    gap: 12px;
+    width: 100%;
+}
+
+.patient-info-report-card {
+    min-width: 0;
+    padding: 15px 17px;
+    border: 1px solid #e8edf3;
+    border-radius: 10px;
+    background: #fff;
+}
+
+.patient-info-report-content {
+    color: #526174;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.patient-info-report-content > *:first-child {
+    margin-top: 0;
+}
+
+.patient-info-report-content > *:last-child {
+    margin-bottom: 0;
+}
+
+/* Mobile */
+@media (max-width: 767.98px) {
+    .patient-info-field-rich {
+        padding: 12px;
+    }
+
+    .patient-info-rich-text,
+    .patient-info-rich-text p,
+    .patient-info-rich-text li {
+        font-size: 11px;
+    }
+
+    .patient-info-rich-text h2 {
+        font-size: 14px;
+    }
+
+    .patient-info-rich-text h3 {
+        font-size: 13px;
+    }
+
+    .patient-info-rich-text h4,
+    .patient-info-rich-text h5,
+    .patient-info-rich-text h6 {
+        font-size: 12px;
+    }
+
+    .patient-info-report-card {
+        padding: 12px;
+    }
+}

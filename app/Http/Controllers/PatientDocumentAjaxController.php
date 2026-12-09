@@ -7,7 +7,7 @@ use App\Models\Patient;
 use App\Models\PatientDocument;
 use App\Models\PatientCancerPhoto;
 
-class PatientDocumentAjaxController extends Controller
+class PatientDocumentHelperController extends Controller
 {
     public function patientDocumentSearch(Request $request)
     {
@@ -100,6 +100,4 @@ class PatientDocumentAjaxController extends Controller
             'documents' => $documents,
         ]);
     }
-
-  
 }

@@ -6,7 +6,7 @@ use Illuminate\Http\Request;
 use App\Models\Patient;
 use App\Models\PatientCancerPhoto;
 
-class PatientPhotoAjaxController extends Controller
+class PatientPhotoHelperController extends Controller
 {
     public function patientPhotoSearch(Request $request)
     {

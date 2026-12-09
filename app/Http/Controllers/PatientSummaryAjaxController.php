@@ -7,7 +7,7 @@ use Illuminate\Support\Str;
 use App\Models\Patient;
 use Carbon\Carbon;
 
-class PatientSummaryAjaxController extends Controller
+class PatientSummaryHelperController extends Controller
 {
     public function patientSummarySearch(Request $request)
     {

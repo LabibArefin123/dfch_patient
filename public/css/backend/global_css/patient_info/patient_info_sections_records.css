@@ -1,0 +1,102 @@
+/* Related record lists */
+.patient-info-record-list {
+    display: grid;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.patient-info-record {
+    display: flex;
+    gap: 13px;
+    padding: 15px;
+    border: 1px solid #e8edf3;
+    border-radius: 10px;
+    background: #fbfcfe;
+    transition: 0.2s ease;
+}
+
+.patient-info-record:hover {
+    border-color: #d2e1eb;
+    background: #f8fbfd;
+}
+
+.patient-info-record-number {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    flex: 0 0 32px;
+    border-radius: 8px;
+    color: #28758d;
+    background: #eaf4f8;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.patient-info-record-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.patient-info-record-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 7px 0;
+    border-bottom: 1px solid #edf1f5;
+}
+
+.patient-info-record-row:last-child {
+    border-bottom: 0;
+}
+
+.patient-info-record-row span {
+    flex: 0 0 35%;
+    color: #8492a3;
+    font-size: 10px;
+    font-weight: 650;
+}
+
+.patient-info-record-row strong {
+    max-width: 65%;
+    color: #34465b;
+    font-size: 11px;
+    font-weight: 650;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.patient-info-record-card {
+    margin-top: 13px;
+    padding: 16px;
+    border: 1px solid #e8edf3;
+    border-radius: 11px;
+    background: #fbfcfe;
+}
+
+.patient-info-record-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 14px;
+    padding-bottom: 11px;
+    border-bottom: 1px solid #edf1f5;
+}
+
+.patient-info-record-card-header strong {
+    color: #34465b;
+    font-size: 13px;
+    font-weight: 750;
+}
+
+.patient-info-record-card-header strong i {
+    margin-right: 6px;
+    color: #28758d;
+}
+
+.patient-info-record-card-header > span {
+    color: #8290a2;
+    font-size: 10px;
+}

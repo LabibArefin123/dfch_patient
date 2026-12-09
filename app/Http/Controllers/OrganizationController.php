@@ -12,10 +12,36 @@ class OrganizationController extends Controller
      */
     public function index()
     {
-        $organizations = Organization::latest()->paginate(10);
+        $organizations = Organization::latest()
+            ->paginate(10)
+            ->through(function ($organization) {
+
+                $organization->logo_url = null;
+                $organization->logo_type = null;
+
+                if ($organization->organization_picture) {
+
+                    $basePath = 'uploads/images/backend/organization/';
+                    $fileName = $organization->organization_picture;
+
+                    foreach (['jpg', 'jpeg', 'png', 'webp', 'pdf'] as $extension) {
+
+                        $relativePath = $basePath . $fileName . '.' . $extension;
+                        $absolutePath = public_path($relativePath);
+
+                        if (file_exists($absolutePath)) {
+                            $organization->logo_url = asset($relativePath);
+                            $organization->logo_type = $extension;
+                            break;
+                        }
+                    }
+                }
+
+                return $organization;
+            });
+
         return view('backend.organization_management.index', compact('organizations'));
     }
-
     /**
      * Show the form for creating a new organization.
      */

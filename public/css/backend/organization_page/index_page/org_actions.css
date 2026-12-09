@@ -1,0 +1,88 @@
+
+.org-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+.org-action-btn {
+    width: 31px;
+    height: 31px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    cursor: pointer;
+    text-decoration: none !important;
+    transition: all .18s ease;
+}
+
+.org-show-btn {
+    color: #0891b2;
+    background: #ecfeff;
+    border-color: #cffafe;
+}
+
+.org-edit-btn {
+    color: #2563eb;
+    background: #eff6ff;
+    border-color: #dbeafe;
+}
+
+.org-delete-btn {
+    color: #dc2626;
+    background: #fef2f2;
+    border-color: #fee2e2;
+}
+
+.org-show-btn:hover {
+    color: #fff;
+    background: #0891b2;
+}
+
+.org-edit-btn:hover {
+    color: #fff;
+    background: #2563eb;
+}
+
+.org-delete-btn:hover {
+    color: #fff;
+    background: #dc2626;
+}
+
+.org-action-btn:hover {
+    transform: translateY(-2px);
+}
+
+.org-pagination {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 15px 20px;
+    border-top: 1px solid #edf1f6;
+}
+
+.org-pagination-info {
+    color: #8492a6;
+    font-size: 11.5px;
+}
+
+.org-pagination .pagination {
+    margin: 0;
+}
+
+.org-pagination .page-link {
+    color: #475569;
+    border-color: #e8edf4;
+    font-size: 11px;
+}
+
+.org-pagination .page-item.active .page-link {
+    color: #fff;
+    background: #2563eb;
+    border-color: #2563eb;
+}

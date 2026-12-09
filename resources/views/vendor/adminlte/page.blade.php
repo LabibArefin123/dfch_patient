@@ -19,11 +19,11 @@
 <link rel="stylesheet" href="{{ asset('css/backend/global_css/04-datatables.css') }}">
 <link rel="stylesheet" href="{{ asset('css/backend/global_css/05-global-search.css') }}">
 <link rel="stylesheet" href="{{ asset('css/backend/global_css/06-animations.css') }}"> --}}
-<link rel="stylesheet" href="{{ asset('css/backend/global_css/shared_layout/backend-layout.css') }}"> 
-<link rel="stylesheet" href="{{ asset('css/backend/global_css/shared_layout/backend-brand.css') }}"> 
-<link rel="stylesheet" href="{{ asset('css/backend/global_css/shared_layout/backend-color.css') }}"> 
-<link rel="stylesheet" href="{{ asset('css/backend/global_css/shared_layout/backend-navbar.css') }}"> 
-<link rel="stylesheet" href="{{ asset('css/backend/global_css/shared_layout/backend-sidebar.css') }}"> 
+<link rel="stylesheet" href="{{ asset('css/backend/global_css/shared_layout/backend-layout.css') }}">
+<link rel="stylesheet" href="{{ asset('css/backend/global_css/shared_layout/backend-brand.css') }}">
+<link rel="stylesheet" href="{{ asset('css/backend/global_css/shared_layout/backend-color.css') }}">
+<link rel="stylesheet" href="{{ asset('css/backend/global_css/shared_layout/backend-navbar.css') }}">
+<link rel="stylesheet" href="{{ asset('css/backend/global_css/shared_layout/backend-sidebar.css') }}">
 
 <link rel="stylesheet" href="{{ asset('css/backend/global_css/premium_user_menu.css') }}">
 {{-- IMAGE MODAL CSS --}}
@@ -36,10 +36,14 @@
 <link rel="stylesheet" href="{{ asset('css/backend/global_css/patient_info/patient_info_header.css') }}">
 <link rel="stylesheet" href="{{ asset('css/backend/global_css/patient_info/patient_info_layout.css') }}">
 <link rel="stylesheet" href="{{ asset('css/backend/global_css/patient_info/patient_info_profile.css') }}">
-<link rel="stylesheet" href="{{ asset('css/backend/global_css/patient_info/patient_info_sections.css') }}">
+<link rel="stylesheet" href="{{ asset('css/backend/global_css/patient_info/patient_info_rich_text.css') }}">
+<link rel="stylesheet" href="{{ asset('css/backend/global_css/patient_info/patient_info_sections_base.css') }}">
+<link rel="stylesheet" href="{{ asset('css/backend/global_css/patient_info/patient_info_sections_fields.css') }}">
+<link rel="stylesheet" href="{{ asset('css/backend/global_css/patient_info/patient_info_sections_media.css') }}">
+<link rel="stylesheet" href="{{ asset('css/backend/global_css/patient_info/patient_info_sections_records.css') }}">
 <link rel="stylesheet" href="{{ asset('css/backend/global_css/patient_info/patient_info_resp.css') }}">
 <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet"
     integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
 {{-- <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet"> --}}
 
@@ -139,6 +143,10 @@
     <script src="{{ asset('js/backend/global_js/image_modal/image_modal_load.js') }}"></script>
 
     {{-- GLOBAL PATIENT INFO JS --}}
+    <script src="{{ asset('js/backend/global_js/patient_info/patient_info_render_core.js') }}"></script>
+    <script src="{{ asset('js/backend/global_js/patient_info/patient_info_render_profile.js') }}"></script>
+    <script src="{{ asset('js/backend/global_js/patient_info/patient_info_render_records.js') }}"></script>
+    <script src="{{ asset('js/backend/global_js/patient_info/patient_info_render_sections.js') }}"></script>
     <script src="{{ asset('js/backend/global_js/patient_info/patient_info_render.js') }}"></script>
     <script src="{{ asset('js/backend/global_js/patient_info/patient_info_loader.js') }}"></script>
     <script src="{{ asset('js/backend/global_js/patient_info/patient_info.js') }}"></script>
@@ -169,7 +177,7 @@
     <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
     <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
     {{-- Bootstrap 5.3.9 Bundle --}}
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
     <!-- end of jquery and bootstrap table -->
 
     {{-- start of image zoom modal js --}}
