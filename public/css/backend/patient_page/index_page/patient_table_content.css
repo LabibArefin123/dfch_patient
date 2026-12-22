@@ -1,0 +1,202 @@
+
+/* =========================================================
+   PATIENT TABLE - CONTENT
+========================================================= */
+
+.patient-table-card {
+    border: 1px solid #e8edf2;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 4px 18px rgba(27, 48, 68, 0.055);
+    overflow: hidden;
+}
+
+.patient-table-card .card-body {
+    padding: 16px;
+}
+
+.patient-table-scroll {
+    width: 100%;
+    overflow-x: auto;
+}
+
+/* Table */
+
+#patientsTable {
+    width: 100% !important;
+    border-collapse: separate !important;
+    border-spacing: 0;
+    margin: 0 !important;
+    color: #354657;
+    font-size: 12px;
+}
+
+#patientsTable thead th {
+    background: #263f53;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.35px;
+    text-transform: uppercase;
+    white-space: nowrap;
+    padding: 14px 12px;
+    vertical-align: middle;
+    border: none !important;
+}
+
+#patientsTable thead th:first-child {
+    border-radius: 7px 0 0 0;
+}
+
+#patientsTable thead th:last-child {
+    border-radius: 0 7px 0 0;
+}
+
+#patientsTable tbody td {
+    padding: 12px 11px;
+    vertical-align: middle;
+    border-bottom: 1px solid #edf0f4;
+    border-top: none !important;
+    background: #fff;
+    line-height: 1.6;
+}
+
+#patientsTable tbody tr {
+    transition: background 0.2s ease;
+}
+
+#patientsTable tbody tr:hover td {
+    background: #f5f9fc;
+}
+
+#patientsTable tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Patient photo */
+
+#patientsTable .patient-img {
+    width: 43px;
+    height: 43px;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 2px solid #e8edf2;
+    padding: 2px;
+    background: #fff;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+#patientsTable .patient-img:hover {
+    transform: scale(1.08);
+    border-color: #315d78;
+    box-shadow: 0 3px 10px rgba(49, 93, 120, 0.18);
+}
+
+/* Checkbox */
+
+#patientsTable input[type="checkbox"],
+#select-all {
+    width: 15px;
+    height: 15px;
+    accent-color: #315d78;
+    cursor: pointer;
+    vertical-align: middle;
+}
+
+/* Patient code */
+
+#patientsTable td:nth-child(5) .hover-box {
+    color: #315d78;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+}
+
+/* Patient name */
+
+#patientsTable td:nth-child(6) strong {
+    color: #253c4f;
+    font-size: 12px;
+}
+
+/* Status badges */
+
+#patientsTable .badge-success {
+    background: #e6f5ec;
+    color: #16804a;
+}
+
+#patientsTable .badge-danger {
+    background: #fdebed;
+    color: #cf3545;
+}
+
+#patientsTable .badge-warning {
+    background: #fff4dd;
+    color: #a56d13;
+}
+
+#patientsTable .badge-info {
+    background: #e5f3fa;
+    color: #21799e;
+}
+
+#patientsTable .badge-primary {
+    background: #e8eff8;
+    color: #315d78;
+}
+
+#patientsTable .badge-secondary {
+    background: #edf0f3;
+    color: #66717c;
+}
+
+/* Cancer reports */
+
+#patientsTable td:nth-child(15) .badge {
+    display: inline-block;
+    min-width: 92px;
+    margin: 2px 0;
+    text-align: center;
+}
+
+/* Action buttons */
+
+#patientsTable td:last-child {
+    white-space: nowrap;
+}
+
+#patientsTable td:last-child .btn {
+    padding: 5px 9px;
+    font-size: 10px;
+    font-weight: 600;
+    border-radius: 5px;
+    margin: 2px 1px;
+    transition: all 0.2s ease;
+}
+
+#patientsTable td:last-child .btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 3px 8px rgba(30, 45, 60, 0.14);
+}
+
+#patientsTable td:last-child .btn-primary {
+    background: #315d78;
+    border-color: #315d78;
+}
+
+#patientsTable td:last-child .btn-warning {
+    background: #f0b84b;
+    border-color: #f0b84b;
+    color: #273746;
+}
+
+#patientsTable td:last-child .btn-info {
+    background: #2786a8;
+    border-color: #2786a8;
+}
+
+#patientsTable td:last-child .btn-danger {
+    background: #dc3545;
+    border-color: #dc3545;
+}

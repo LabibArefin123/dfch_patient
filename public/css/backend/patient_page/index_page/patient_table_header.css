@@ -1,0 +1,104 @@
+
+/* =========================================================
+   PATIENT TABLE - HEADER
+========================================================= */
+
+.patient-index-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.patient-index-title {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    color: #263746;
+    font-size: 23px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    margin: 0;
+}
+
+.patient-index-title::before {
+    content: "";
+    width: 5px;
+    height: 27px;
+    background: #315d78;
+    border-radius: 5px;
+}
+
+.patient-index-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.patient-index-actions .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 34px;
+    padding: 7px 12px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.patient-index-actions .btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 10px rgba(30, 50, 70, 0.12);
+}
+
+.patient-index-actions .btn-success {
+    background: #198754;
+    border-color: #198754;
+}
+
+.patient-index-actions .btn-primary {
+    background: #315d78;
+    border-color: #315d78;
+}
+
+.patient-index-actions .btn-danger {
+    background: #dc3545;
+    border-color: #dc3545;
+}
+
+.patient-index-actions .dropdown-menu {
+    min-width: 205px;
+    padding: 7px;
+    border: 1px solid #e8edf2;
+    border-radius: 10px;
+    box-shadow: 0 8px 25px rgba(25, 45, 65, 0.12);
+}
+
+.patient-index-actions .dropdown-item {
+    display: flex;
+    align-items: center;
+    padding: 9px 11px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    transition: background 0.2s ease;
+}
+
+.patient-index-actions .dropdown-item:hover {
+    background: #f0f5f8;
+}
+
+.patient-index-actions .dropdown-divider {
+    margin: 6px 0;
+}
+
+.patient-index-actions .export-excel,
+.patient-index-actions .export-pdf {
+    display: none;
+}

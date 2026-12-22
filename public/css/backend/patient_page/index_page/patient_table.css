@@ -1,0 +1,138 @@
+
+/* =========================================================
+   PATIENT TABLE - MAIN STYLESHEET
+========================================================= */
+
+@import url("./patient_table_header.css");
+@import url("./patient_table_content.css");
+@import url("./patient_table_resp.css");
+
+:root {
+    --patient-primary: #315d78;
+    --patient-primary-dark: #24475f;
+    --patient-success: #198754;
+    --patient-danger: #dc3545;
+    --patient-warning: #d69e36;
+
+    --patient-text: #263746;
+    --patient-muted: #778595;
+    --patient-border: #e8edf2;
+    --patient-surface: #ffffff;
+    --patient-background: #f7f9fc;
+
+    --patient-radius: 12px;
+    --patient-shadow: 0 4px 18px rgba(27, 48, 68, 0.055);
+}
+
+#patientsTable_wrapper {
+    width: 100%;
+    color: var(--patient-text);
+}
+
+#patientsTable_wrapper *,
+#patientsTable_wrapper *::before,
+#patientsTable_wrapper *::after {
+    box-sizing: border-box;
+}
+
+#patientsTable_wrapper .dataTables_processing {
+    z-index: 20;
+    background: rgba(255, 255, 255, 0.94);
+    border: 1px solid var(--patient-border);
+    border-radius: 10px;
+    padding: 18px;
+    color: var(--patient-primary);
+    box-shadow: var(--patient-shadow);
+    font-weight: 600;
+}
+
+/* DataTables controls */
+
+#patientsTable_wrapper .dataTables_length,
+#patientsTable_wrapper .dataTables_filter,
+#patientsTable_wrapper .dataTables_info,
+#patientsTable_wrapper .dataTables_paginate {
+    padding-top: 14px;
+    color: var(--patient-muted);
+    font-size: 13px;
+}
+
+#patientsTable_wrapper .dataTables_length select,
+#patientsTable_wrapper .dataTables_filter input {
+    border: 1px solid var(--patient-border);
+    border-radius: 8px;
+    padding: 7px 11px;
+    color: var(--patient-text);
+    background: #fff;
+    outline: none;
+    transition: all 0.2s ease;
+}
+
+#patientsTable_wrapper .dataTables_length select:focus,
+#patientsTable_wrapper .dataTables_filter input:focus {
+    border-color: var(--patient-primary);
+    box-shadow: 0 0 0 3px rgba(49, 93, 120, 0.10);
+}
+
+#patientsTable_wrapper .dataTables_filter input {
+    margin-left: 7px;
+}
+
+#patientsTable_wrapper .dataTables_paginate .paginate_button {
+    border-radius: 7px !important;
+    margin: 0 2px;
+    border: 1px solid transparent !important;
+    transition: all 0.2s ease;
+}
+
+#patientsTable_wrapper .dataTables_paginate .paginate_button:hover {
+    background: #edf3f7 !important;
+    border-color: #dce6ed !important;
+    color: var(--patient-primary) !important;
+}
+
+#patientsTable_wrapper .dataTables_paginate .paginate_button.current {
+    background: var(--patient-primary) !important;
+    border-color: var(--patient-primary) !important;
+    color: #fff !important;
+}
+
+#patientsTable_wrapper .dataTables_paginate .paginate_button.disabled {
+    opacity: 0.4;
+    cursor: not-allowed !important;
+}
+
+/* Global patient links */
+
+#patientsTable .hover-box {
+    color: inherit;
+    text-decoration: none;
+    display: inline-block;
+    transition: color 0.2s ease;
+}
+
+#patientsTable .hover-box:hover {
+    color: var(--patient-primary);
+}
+
+#patientsTable .hover-box small {
+    font-size: 11px;
+    line-height: 1.7;
+    color: var(--patient-muted);
+}
+
+#patientsTable .hover-box strong {
+    font-weight: 700;
+}
+
+#patientsTable .badge {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+    padding: 6px 9px;
+    border-radius: 6px;
+}
+
+#patientsTable .badge i {
+    margin-right: 3px;
+}

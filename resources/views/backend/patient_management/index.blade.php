@@ -5,46 +5,54 @@
 @section('adminlte_css')
     <link rel="stylesheet" href="{{ asset('css/backend/patient_page/index_page/patient_lost_data.css') }}">
     <link rel="stylesheet" href="{{ asset('css/backend/patient_page/index_page/patient_image.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/backend/patient_page/index_page/patient_table.css') }}">
     <link rel="stylesheet" href="{{ asset('css/backend/patient_page/index_page/patient_search.css') }}">
     <link rel="stylesheet" href="{{ asset('css/backend/patient_page/index_page/patient_age.css') }}">
 @stop
 
-@section('content_header')
-    @include('backend.patient_management.partial_pages.index_page.header_part')
-@stop
-
 @section('content')
+    @include('backend.patient_management.partial_pages.index_page.header_part')
     {{-- Filter Form --}}
     @include('backend.patient_management.filter.filter')
 
-    <div class="card shadow-sm">
-        <div class="card-body table-responsive">
-            <table class="table table-striped table-hover text-nowrap w-100" id="patientsTable">
-                <thead class="table-dark">
-                    <tr>
-                        <th width="30">
-                            <input type="checkbox" id="select-all">
-                        </th>
-                        <th>#</th>
-                        <th>Photo</th>
-                        <th width="90">Status</th>
-                        <th>Patient Code</th>
-                        <th>Name</th>
-                        <th>Age</th>
-                        <th>Gender</th>
-                        <th>Phone</th>
-                        <th>Location</th>
-                        <th>Referred</th>
-                        <th>Treatment</th>
-                        <th>Investigation</th>
-                        <th>Old Cancer</th>
-                        <th>Cancer Report</th>
-                        <th>Date Added</th>
-                        <th width="170">Actions</th>
-                    </tr>
-                </thead>
-            </table>
+    <div class="patient-table-card">
+
+        <div class="card-body">
+
+            <div class="patient-table-scroll">
+
+                <table class="table table-striped table-hover text-nowrap w-100" id="patientsTable">
+
+                    <thead>
+                        <tr>
+                            <th width="30">
+                                <input type="checkbox" id="select-all">
+                            </th>
+                            <th>#</th>
+                            <th>Photo</th>
+                            <th width="90">Status</th>
+                            <th>Patient Code</th>
+                            <th>Name</th>
+                            <th>Age</th>
+                            <th>Gender</th>
+                            <th>Phone</th>
+                            <th>Location</th>
+                            <th>Referred</th>
+                            <th>Treatment</th>
+                            <th>Investigation</th>
+                            <th>Old Cancer</th>
+                            <th>Cancer Report</th>
+                            <th>Date Added</th>
+                            <th width="170">Actions</th>
+                        </tr>
+                    </thead>
+
+                </table>
+
+            </div>
+
         </div>
+
     </div>
 
     @include('backend.patient_management.modals.index_page.patient_emergency_modal')

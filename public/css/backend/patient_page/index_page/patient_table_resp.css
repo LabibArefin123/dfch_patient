@@ -1,0 +1,95 @@
+
+/* =========================================================
+   PATIENT TABLE - RESPONSIVE
+========================================================= */
+
+@media (max-width: 991.98px) {
+    .patient-index-header {
+        align-items: flex-start;
+    }
+
+    .patient-index-actions {
+        justify-content: flex-start;
+        width: 100%;
+    }
+
+    .patient-table-card .card-body {
+        padding: 12px;
+    }
+
+    #patientsTable thead th {
+        padding: 12px 10px;
+    }
+
+    #patientsTable tbody td {
+        padding: 10px;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .patient-index-title {
+        font-size: 20px;
+    }
+
+    .patient-index-actions {
+        gap: 6px;
+    }
+
+    .patient-index-actions .btn {
+        font-size: 11px;
+        padding: 6px 9px;
+    }
+
+    .patient-table-card {
+        border-radius: 9px;
+    }
+
+    #patientsTable_wrapper .dataTables_length,
+    #patientsTable_wrapper .dataTables_filter {
+        width: 100%;
+        text-align: left;
+        margin-bottom: 8px;
+    }
+
+    #patientsTable_wrapper .dataTables_filter input {
+        max-width: 65%;
+    }
+
+    #patientsTable_wrapper .dataTables_info,
+    #patientsTable_wrapper .dataTables_paginate {
+        float: none;
+        text-align: center;
+    }
+
+    #patientsTable_wrapper .dataTables_paginate {
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+}
+
+@media (max-width: 480px) {
+    .patient-index-actions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .patient-index-actions .btn {
+        width: 100%;
+    }
+
+    .patient-index-actions .dropdown {
+        width: 100%;
+    }
+
+    .patient-index-actions .dropdown > button {
+        width: 100%;
+    }
+
+    .patient-table-card .card-body {
+        padding: 8px;
+    }
+
+    #patientsTable_wrapper .dataTables_filter input {
+        max-width: 60%;
+    }
+}
