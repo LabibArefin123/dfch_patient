@@ -1,0 +1,108 @@
+/* =========================================================
+   ACTIVITY LOGS - PAGE HEADER
+========================================================= */
+
+.activity-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 22px;
+    padding: 18px 20px;
+    background: #ffffff;
+    border: 1px solid #e8edf3;
+    border-radius: 12px;
+    box-shadow: 0 3px 14px rgba(15, 23, 42, 0.045);
+}
+
+.activity-header-content {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.activity-header-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+    color: #2563eb;
+    background: #eff6ff;
+    border: 1px solid #dbeafe;
+    border-radius: 12px;
+    font-size: 19px;
+}
+
+.activity-title {
+    margin: 0 0 4px;
+    color: #1e293b;
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+}
+
+.activity-subtitle {
+    color: #8491a3;
+    font-size: 12px;
+}
+
+.activity-filter-toggle {
+    padding: 8px 13px;
+    color: #315d78;
+    background: #f8fafc;
+    border: 1px solid #dbe4ed;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.activity-filter-toggle:hover,
+.activity-filter-toggle:focus {
+    color: #ffffff;
+    background: #315d78;
+    border-color: #315d78;
+    box-shadow: none;
+}
+
+.filter-toggle-icon {
+    font-size: 10px;
+    transition: transform 0.2s ease;
+}
+
+.activity-filter-toggle[aria-expanded="true"] .filter-toggle-icon {
+    transform: rotate(180deg);
+}
+
+.activity-card-heading {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.activity-card-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    color: #315d78;
+    background: #edf4f8;
+    border-radius: 9px;
+    font-size: 14px;
+}
+
+.activity-card-heading h6 {
+    color: #263648;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.activity-card-heading small {
+    display: block;
+    margin-top: 3px;
+    color: #8995a5;
+    font-size: 11px;
+}

@@ -1,0 +1,84 @@
+/* =========================================================
+   ACTIVITY LOGS - FILTER SECTION
+========================================================= */
+
+.activity-filter-card {
+    overflow: hidden;
+    border: 1px solid #e6ebf1;
+    border-radius: 11px;
+    box-shadow: 0 3px 14px rgba(15, 23, 42, 0.045) !important;
+}
+
+.activity-filter-card .card-header {
+    padding: 13px 17px;
+    background: #ffffff;
+    border-bottom: 1px solid #edf0f4;
+}
+
+.activity-filter-card .card-body {
+    padding: 18px;
+}
+
+.activity-filter-card label {
+    display: block;
+    margin-bottom: 6px;
+    color: #526174;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.activity-filter-card .form-control {
+    height: 34px;
+    color: #334155;
+    background-color: #ffffff;
+    border: 1px solid #dce3eb;
+    border-radius: 6px;
+    font-size: 12px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.activity-filter-card .form-control:focus {
+    border-color: #7aa5c2;
+    box-shadow: 0 0 0 3px rgba(49, 93, 120, 0.09);
+}
+
+.activity-filter-card .form-control::placeholder {
+    color: #a4adba;
+}
+
+.activity-filter-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    padding-top: 13px;
+    border-top: 1px solid #edf0f4;
+}
+
+.activity-filter-actions .btn {
+    min-width: 105px;
+    padding: 7px 12px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.activity-filter-actions .btn-success {
+    background: #198754;
+    border-color: #198754;
+}
+
+.activity-filter-actions .btn-success:hover {
+    background: #146c43;
+    border-color: #146c43;
+}
+
+.activity-filter-actions .btn-light {
+    color: #64748b;
+    background: #f1f5f9;
+    border-color: #e2e8f0;
+}
+
+.activity-filter-actions .btn-light:hover {
+    color: #334155;
+    background: #e2e8f0;
+}

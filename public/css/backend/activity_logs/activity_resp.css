@@ -1,0 +1,76 @@
+/* =========================================================
+   ACTIVITY LOGS - RESPONSIVE
+========================================================= */
+
+@media (max-width: 767.98px) {
+    .activity-header {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 15px;
+    }
+
+    .activity-filter-toggle {
+        width: 100%;
+    }
+
+    .activity-filter-card .card-body {
+        padding: 14px;
+    }
+
+    .activity-filter-actions {
+        justify-content: stretch;
+    }
+
+    .activity-filter-actions .btn {
+        flex: 1;
+    }
+
+    .activity-table-card .card-body {
+        padding: 9px;
+    }
+
+    .activity-details-modal .modal-dialog {
+        margin: 10px;
+    }
+
+    .activity-details-modal .modal-body {
+        padding: 13px;
+    }
+
+    .activity-details-modal .modal-footer {
+        flex-wrap: wrap;
+        padding: 12px;
+    }
+}
+
+@media (max-width: 480px) {
+    .activity-title {
+        font-size: 16px;
+    }
+
+    .activity-subtitle {
+        font-size: 10px;
+    }
+
+    .activity-header-icon {
+        width: 40px;
+        height: 40px;
+        font-size: 16px;
+    }
+
+    .activity-filter-actions {
+        flex-direction: column;
+    }
+
+    .activity-filter-actions .btn {
+        width: 100%;
+    }
+
+    .activity-modal-heading small {
+        max-width: 200px;
+    }
+
+    .activity-details-modal .modal-footer .btn {
+        flex: 1;
+    }
+}

@@ -2,25 +2,63 @@
 
 @section('title', 'Activity Logs')
 
-@section('content_header')
-    <div class="d-flex justify-content-between align-items-center">
-        <h4 class="mb-0">
-            <i class="fas fa-history text-primary"></i> Activity Logs
-        </h4>
-        <button class="btn btn-outline-primary btn-sm" data-toggle="collapse" data-target="#filterSection">
-            <i class="fas fa-filter"></i> Filters
-        </button>
-    </div>
+@section('adminlte_css')
+    <link rel="stylesheet" href="{{ asset('css/backend/activity_logs/index_header.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/backend/activity_logs/index_filters.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/backend/activity_logs/index_table.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/backend/activity_logs/activity_modal.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/backend/activity_logs/activity_resp.css') }}">
 @stop
 
 @section('content')
 
-    {{-- FILTER CARD --}}
-    <div class="card shadow-sm collapse mb-3" id="filterSection">
-        <div class="card-body">
+    {{-- PAGE HEADER --}}
+    <div class="activity-header">
+        <div class="activity-header-content">
+            <div class="activity-header-icon">
+                <i class="fas fa-history"></i>
+            </div>
 
+            <div>
+                <h4 class="activity-title">Activity Logs</h4>
+                <p class="activity-subtitle mb-0">
+                    Monitor user activities and system changes.
+                </p>
+            </div>
+        </div>
+
+        <button type="button"
+            class="btn activity-filter-toggle"
+            data-toggle="collapse"
+            data-target="#filterSection"
+            aria-expanded="false"
+            aria-controls="filterSection">
+            <i class="fas fa-filter mr-1"></i>
+            Filters
+            <i class="fas fa-chevron-down ml-2 filter-toggle-icon"></i>
+        </button>
+    </div>
+
+    {{-- FILTER SECTION --}}
+    <div class="card activity-filter-card collapse mb-3" id="filterSection">
+        <div class="card-header">
+            <div class="activity-card-heading">
+                <span class="activity-card-icon">
+                    <i class="fas fa-sliders-h"></i>
+                </span>
+                <div>
+                    <h6 class="mb-0">Filter Activity Logs</h6>
+                    <small>Find records using the available filters.</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-body">
             <div class="row">
-                <div class="col-md-1"> <label>User</label> <select id="user" class="form-control form-control-sm">
+
+                <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
+                    <label for="user">User</label>
+                    <select id="user" class="form-control form-control-sm">
                         <option value="">All Users</option>
                         @foreach ($users as $id => $name)
                             <option value="{{ $id }}">{{ $name }}</option>
@@ -28,106 +66,162 @@
                     </select>
                 </div>
 
-                <div class="col-md-2">
-                    <label>Log</label>
-                    <input type="text" id="log_name" class="form-control form-control-sm">
+                <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
+                    <label for="log_name">Log</label>
+                    <input type="text" id="log_name" class="form-control form-control-sm"
+                        placeholder="Enter log name">
                 </div>
 
-                <div class="col-md-2">
-                    <label>From</label>
+                <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
+                    <label for="from_date">From</label>
                     <input type="date" id="from_date" class="form-control form-control-sm">
                 </div>
 
-                <div class="col-md-2">
-                    <label>To</label>
+                <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
+                    <label for="to_date">To</label>
                     <input type="date" id="to_date" class="form-control form-control-sm">
                 </div>
 
-                <div class="col-md-2">
-                    <label>Source</label>
+                <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
+                    <label for="source">Source</label>
                     <select id="source" name="source" class="form-control form-control-sm">
-                        <option value="">All</option>
+                        <option value="">All Sources</option>
                         @foreach ($sources as $key => $label)
                             <option value="{{ $key }}" {{ request('source') == $key ? 'selected' : '' }}>
-                                {{ $label }}</option>
+                                {{ $label }}
+                            </option>
                         @endforeach
                     </select>
                 </div>
 
-                <div class="col-md-2">
-                    <label>Description</label>
-                    <input type="text" id="description" class="form-control form-control-sm">
-                </div>
-
-                <div class="col-md-1 d-flex align-items-end">
-                    <button class="btn btn-success btn-sm w-100" id="filterBtn">
-                        Apply
-                    </button>
+                <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
+                    <label for="description">Description</label>
+                    <input type="text" id="description" class="form-control form-control-sm"
+                        placeholder="Search description">
                 </div>
 
             </div>
 
+            <div class="activity-filter-actions">
+                <button type="button" class="btn btn-success btn-sm" id="filterBtn">
+                    <i class="fas fa-search mr-1"></i>
+                    Apply Filters
+                </button>
+
+                <button type="button" class="btn btn-light btn-sm" id="resetFilterBtn">
+                    <i class="fas fa-redo mr-1"></i>
+                    Reset
+                </button>
+            </div>
         </div>
     </div>
 
-    {{-- TABLE --}}
-    <div class="card shadow-sm">
-        <div class="card-body table-responsive p-2">
+    {{-- ACTIVITY TABLE --}}
+    <div class="card activity-table-card">
+        <div class="card-header">
+            <div class="activity-card-heading">
+                <span class="activity-card-icon">
+                    <i class="fas fa-list-alt"></i>
+                </span>
+                <div>
+                    <h6 class="mb-0">Activity Records</h6>
+                    <small>Review recorded system activities.</small>
+                </div>
+            </div>
+        </div>
 
-            <table class="table table-sm table-hover align-middle" id="dataTables">
-                <thead class="bg-dark text-white">
-                    <tr>
-                        <th>#</th>
-                        <th>User</th>
-                        <th>Log</th>
-                        <th>Description</th>
-                        <th>Model</th>
-                        <th>ID</th>
-                        <th>Details</th>
-                        <th>Date</th>
-                    </tr>
-                </thead>
-            </table>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table
+                    class="table table-hover table-sm activity-table"
+                    id="dataTables"
+                    data-url="{{ route('activity.logs.index') }}"
+                    data-delete-url="{{ route('activity.logs.destroy', ':id') }}">
 
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>User</th>
+                            <th>Log</th>
+                            <th>Description</th>
+                            <th>Model</th>
+                            <th>ID</th>
+                            <th>Details</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                </table>
+            </div>
         </div>
     </div>
-    <div class="mt-4" style="height:50px;"> </div>
-    {{-- MODAL --}}
-    <div class="modal fade" id="propertyModal">
-        <div class="modal-dialog modal-xl">
+
+    <div class="activity-page-spacer"></div>
+
+    {{-- ACTIVITY DETAILS MODAL --}}
+    <div class="modal fade activity-details-modal" id="propertyModal"
+        tabindex="-1" role="dialog" aria-labelledby="activityModalTitle" aria-hidden="true">
+
+        <div class="modal-dialog modal-xl modal-dialog-centered" role="document">
             <div class="modal-content">
 
-                <div class="modal-header bg-dark">
-                    <h5 class="modal-title text-white">
-                        <i class="fas fa-database"></i> Activity Details
-                    </h5>
-                    <button type="button" class="close text-white" data-dismiss="modal">&times;</button>
+                <div class="modal-header">
+                    <div class="activity-modal-heading">
+                        <div class="activity-modal-icon">
+                            <i class="fas fa-database"></i>
+                        </div>
+                        <div>
+                            <h5 class="modal-title" id="activityModalTitle">
+                                Activity Details
+                            </h5>
+                            <small>Review the recorded changes and raw properties.</small>
+                        </div>
+                    </div>
+
+                    <button type="button" class="close activity-modal-close"
+                        data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
                 </div>
 
                 <div class="modal-body">
 
-                    <div id="changeHighlight" class="mb-3"></div>
+                    <div id="changeHighlight" class="activity-change-highlight"></div>
 
-                    <h6 class="text-muted">Full JSON</h6>
-                    <pre id="modalProperties"
-                        style="max-height:300px; overflow:auto; background:#111; color:#0f0; padding:10px; border-radius:5px;"></pre>
+                    <div class="activity-json-section">
+                        <div class="activity-json-heading">
+                            <div>
+                                <h6 class="mb-0">Full JSON</h6>
+                                <small>Complete activity properties</small>
+                            </div>
+
+                            <span class="activity-json-label">JSON</span>
+                        </div>
+
+                        <pre id="modalProperties" class="activity-json-viewer"></pre>
+                    </div>
 
                 </div>
 
                 <div class="modal-footer">
-                    <button class="btn btn-success btn-sm" onclick="copyJSON()">
-                        <i class="fas fa-copy"></i> Copy
+                    <button type="button" class="btn btn-success btn-sm" id="copyJsonBtn">
+                        <i class="fas fa-copy mr-1"></i>
+                        Copy JSON
                     </button>
 
                     <form id="deleteForm" method="POST">
                         @csrf
                         @method('DELETE')
-                        <button class="btn btn-danger btn-sm" onclick="return confirm('Delete this log?')">
-                            <i class="fas fa-trash"></i>
+
+                        <button type="submit" class="btn btn-danger btn-sm"
+                            id="deleteActivityBtn">
+                            <i class="fas fa-trash-alt mr-1"></i>
+                            Delete Log
                         </button>
                     </form>
 
-                    <button class="btn btn-secondary btn-sm" data-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-secondary btn-sm" data-dismiss="modal">
+                        Close
+                    </button>
                 </div>
 
             </div>
@@ -137,115 +231,6 @@
 @stop
 
 @push('js')
-    <script>
-        let table;
-
-        $(function() {
-
-            table = $('#dataTables').DataTable({
-                processing: true,
-                serverSide: true,
-                pageLength: 25,
-                responsive: true,
-                order: [
-                    [7, 'desc']
-                ],
-
-                ajax: {
-                    url: "{{ route('activity.logs.index') }}",
-                    data: function(d) {
-                        d.user = $('#user').val();
-                        d.log_name = $('#log_name').val();
-                        d.from_date = $('#from_date').val();
-                        d.to_date = $('#to_date').val();
-                        d.description = $('#description').val();
-                        d.source = $('#source').val();
-                    }
-                },
-
-                columns: [{
-                        data: 'DT_RowIndex'
-                    },
-                    {
-                        data: 'user'
-                    },
-                    {
-                        data: 'log'
-                    },
-                    {
-                        data: 'description'
-                    },
-                    {
-                        data: 'model'
-                    },
-                    {
-                        data: 'subject_id'
-                    },
-                    {
-                        data: 'details',
-                        orderable: false,
-                        searchable: false
-                    },
-                    {
-                        data: 'date'
-                    },
-                ]
-            });
-
-            // 🔥 Filter reload
-            $('#filterBtn').click(function() {
-                table.ajax.reload();
-            });
-
-        });
-    </script>
-    <script>
-        let currentJSON = '';
-
-        $('#propertyModal').on('show.bs.modal', function(event) {
-
-            let button = $(event.relatedTarget);
-            let properties = button.data('properties');
-            let id = button.data('id');
-
-            currentJSON = JSON.stringify(properties, null, 4);
-            $('#modalProperties').text(currentJSON);
-
-            let html = '';
-
-            if (properties.old || properties.attributes) {
-
-                html += '<div class="row">';
-
-                if (properties.old) {
-                    html += `
-                <div class="col-md-6">
-                    <h6 class="text-danger">Old</h6>
-                    <pre class="bg-light p-2 border">${JSON.stringify(properties.old, null, 2)}</pre>
-                </div>`;
-                }
-
-                if (properties.attributes) {
-                    html += `
-                <div class="col-md-6">
-                    <h6 class="text-success">New</h6>
-                    <pre class="bg-light p-2 border">${JSON.stringify(properties.attributes, null, 2)}</pre>
-                </div>`;
-                }
-
-                html += '</div>';
-            } else {
-                html = '<p class="text-muted">No change data available</p>';
-            }
-
-            $('#changeHighlight').html(html);
-
-            let url = "{{ route('activity.logs.destroy', ':id') }}";
-            $('#deleteForm').attr('action', url.replace(':id', id));
-        });
-
-        function copyJSON() {
-            navigator.clipboard.writeText(currentJSON);
-        }
-    </script>
+    <script src="{{ asset('js/backend/activity_logs/activity_table.js') }}"></script>
+    <script src="{{ asset('js/backend/activity_logs/activity_modal.js') }}"></script>
 @endpush
