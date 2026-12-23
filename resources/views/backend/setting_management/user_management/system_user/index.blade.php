@@ -4,15 +4,11 @@
 
 @section('adminlte_css')
     <link rel="stylesheet" href="{{ asset('css/backend/setting_management/system_user/index_page/custom_users_base.css') }}">
-    <link rel="stylesheet"
-        href="{{ asset('css/backend/setting_management/system_user/index_page/custom_users_header.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/backend/setting_management/system_user/index_page/custom_users_header.css') }}">
     <link rel="stylesheet" href="{{ asset('css/backend/setting_management/system_user/index_page/custom_users_table.css') }}">
-    <link rel="stylesheet"
-        href="{{ asset('css/backend/setting_management/system_user/index_page/custom_users_profile.css') }}">
-    <link rel="stylesheet"
-        href="{{ asset('css/backend/setting_management/system_user/index_page/custom_users_actions.css') }}">
-    <link rel="stylesheet"
-        href="{{ asset('css/backend/setting_management/system_user/index_page/custom_users_modal.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/backend/setting_management/system_user/index_page/custom_users_profile.css') }}">
+    <link rel="stylesheet"  href="{{ asset('css/backend/setting_management/system_user/index_page/custom_users_actions.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/backend/setting_management/system_user/index_page/custom_users_modal.css') }}">
 @stop
 
 @section('content')
