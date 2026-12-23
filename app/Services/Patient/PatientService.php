@@ -21,7 +21,6 @@ use Illuminate\Support\Facades\File;
 
 class PatientService
 {
-
     // START OF ORGANIZATION LOGO
     private function getOrganizationLogo(?Organization $organization): ?string
     {

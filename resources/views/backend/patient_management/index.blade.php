@@ -178,18 +178,10 @@
     <script src="{{ asset('js/backend/patient_management/emergency_patient/patient_emergency.js') }}"></script>
 
     {{-- Patient Summary Core --}}
-    <script
-        src="{{ asset('js/backend/patient_management/index_page/patient_summary/patient_summary_core/patient_summary.js') }}">
-    </script>
-    <script
-        src="{{ asset('js/backend/patient_management/index_page/patient_summary/patient_summary_core/patient_summary_state.js') }}">
-    </script>
-    <script
-        src="{{ asset('js/backend/patient_management/index_page/patient_summary/patient_summary_core/patient_summary_search.js') }}">
-    </script>
-    <script
-        src="{{ asset('js/backend/patient_management/index_page/patient_summary/patient_summary_core/patient_summary_result.js') }}">
-    </script>
+    <script src="{{ asset('js/backend/patient_management/index_page/patient_summary/patient_summary_core/patient_summary.js') }}"></script>
+    <script src="{{ asset('js/backend/patient_management/index_page/patient_summary/patient_summary_core/patient_summary_state.js') }}"></script>
+    <script src="{{ asset('js/backend/patient_management/index_page/patient_summary/patient_summary_core/patient_summary_search.js') }}"></script>
+    <script src="{{ asset('js/backend/patient_management/index_page/patient_summary/patient_summary_core/patient_summary_result.js') }}"></script>
     <script
         src="{{ asset('js/backend/patient_management/index_page/patient_summary/patient_summary_core/patient_summary_preview.js') }}">
     </script>
