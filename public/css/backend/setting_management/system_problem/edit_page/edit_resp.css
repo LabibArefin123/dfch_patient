@@ -1,0 +1,105 @@
+@media (max-width: 767.98px) {
+    .system-problem-edit-header {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 20px;
+    }
+
+    .system-problem-edit-heading h1 {
+        font-size: 21px;
+    }
+
+    .system-problem-back-btn {
+        margin-left: 71px;
+    }
+
+    .system-problem-edit-card-header,
+    .system-problem-edit-card-body {
+        padding: 16px;
+    }
+
+    .system-problem-edit-actions {
+        padding: 13px;
+    }
+}
+
+@media (max-width: 480px) {
+    .system-problem-edit-header {
+        padding: 17px 14px;
+    }
+
+    .system-problem-edit-heading {
+        align-items: flex-start;
+        gap: 11px;
+    }
+
+    .system-problem-edit-icon {
+        flex-basis: 44px;
+        width: 44px;
+        height: 44px;
+        border-radius: 11px;
+        font-size: 18px;
+    }
+
+    .system-problem-edit-heading h1 {
+        font-size: 19px;
+    }
+
+    .system-problem-edit-heading p {
+        font-size: 11px;
+        line-height: 1.6;
+    }
+
+    .system-problem-back-btn {
+        margin-left: 55px;
+    }
+
+    .system-problem-edit-card-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .system-problem-primary-file {
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .system-problem-primary-info {
+        flex-basis: calc(100% - 80px);
+    }
+
+    .system-problem-primary-file > .system-problem-remove-option {
+        margin-left: 79px !important;
+    }
+
+    .system-problem-attachment-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+    }
+
+    .system-problem-attachment-item > a {
+        height: 105px;
+    }
+
+    .system-problem-pdf-item {
+        flex-wrap: wrap;
+    }
+
+    .system-problem-pdf-info {
+        flex-basis: calc(100% - 55px);
+    }
+
+    .system-problem-pdf-item > .system-problem-remove-option {
+        margin-left: 50px !important;
+    }
+
+    .system-problem-edit-actions {
+        align-items: stretch;
+        flex-direction: column-reverse;
+    }
+
+    .system-problem-cancel-btn,
+    .system-problem-save-btn {
+        width: 100%;
+    }
+}

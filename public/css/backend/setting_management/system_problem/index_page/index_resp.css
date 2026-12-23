@@ -1,0 +1,100 @@
+@media (max-width: 991.98px) {
+    .system-problem-header {
+        padding: 22px;
+    }
+
+    .system-problem-heading h1 {
+        font-size: 22px;
+    }
+
+    .system-problem-table-wrapper {
+        padding-right: 12px;
+        padding-left: 12px;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .system-problem-header-content {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .system-problem-header-meta {
+        margin-left: 75px;
+    }
+
+    .system-problem-card-header {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 17px;
+    }
+
+    .system-problem-card-label {
+        align-self: flex-start;
+    }
+
+    .system-problem-table-wrapper {
+        padding: 5px 10px 12px;
+    }
+
+    .system-problem-card .dataTables_wrapper .dataTables_length,
+    .system-problem-card .dataTables_wrapper .dataTables_filter {
+        float: none;
+        width: 100%;
+        text-align: left;
+    }
+
+    .system-problem-card .dataTables_wrapper .dataTables_filter input {
+        width: calc(100% - 85px);
+        min-width: 0;
+    }
+
+    .system-problem-card .dataTables_wrapper .dataTables_info,
+    .system-problem-card .dataTables_wrapper .dataTables_paginate {
+        float: none;
+        width: 100%;
+        text-align: center;
+    }
+
+    .system-problem-card-footer {
+        padding: 12px 15px;
+        line-height: 1.6;
+    }
+}
+
+@media (max-width: 480px) {
+    .system-problem-header {
+        padding: 18px 15px;
+    }
+
+    .system-problem-heading {
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .system-problem-icon {
+        flex-basis: 45px;
+        width: 45px;
+        height: 45px;
+        border-radius: 11px;
+        font-size: 19px;
+    }
+
+    .system-problem-heading h1 {
+        font-size: 19px;
+    }
+
+    .system-problem-heading p {
+        font-size: 11px;
+        line-height: 1.6;
+    }
+
+    .system-problem-header-meta {
+        margin-left: 57px;
+    }
+
+    .system-problem-toast {
+        right: 12px;
+        bottom: 12px;
+    }
+}

@@ -1,0 +1,132 @@
+.system-problem-page .badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px 9px;
+    border-radius: 6px;
+    font-size: 10px;
+    font-weight: 750;
+    letter-spacing: 0.2px;
+    line-height: 1.4;
+}
+
+.system-problem-page .badge-success {
+    background: #e8f7ee;
+    color: #21834b;
+}
+
+.system-problem-page .badge-danger {
+    background: #fff0f0;
+    color: #d34545;
+}
+
+.system-problem-page .badge-warning {
+    background: #fff7e6;
+    color: #a96d08;
+}
+
+.system-problem-page .badge-info {
+    background: #eaf4ff;
+    color: #2874c8;
+}
+
+.system-problem-page .badge-secondary {
+    background: #eef1f5;
+    color: #657287;
+}
+
+.system-problem-page .btn {
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 650;
+    box-shadow: none !important;
+    transition: all 0.18s ease;
+}
+
+.system-problem-page .btn-sm {
+    padding: 6px 9px;
+}
+
+.system-problem-page .btn:hover {
+    transform: translateY(-1px);
+}
+
+.system-problem-page .btn-primary {
+    border-color: #2563eb;
+    background: #2563eb;
+}
+
+.system-problem-page .btn-primary:hover {
+    border-color: #1d4ed8;
+    background: #1d4ed8;
+}
+
+.system-problem-page .btn-info {
+    border-color: #2684c7;
+    background: #2684c7;
+}
+
+.system-problem-page .btn-success {
+    border-color: #23965a;
+    background: #23965a;
+}
+
+.system-problem-page .btn-danger {
+    border-color: #dc4c4c;
+    background: #dc4c4c;
+}
+
+.system-problem-page .btn-warning {
+    border-color: #e6a23c;
+    background: #e6a23c;
+    color: #fff;
+}
+
+.system-problem-page .btn-outline-primary {
+    border-color: #d5e2f8;
+    background: #f5f8ff;
+    color: #2866c7;
+}
+
+.system-problem-page .btn-outline-primary:hover {
+    border-color: #2563eb;
+    background: #2563eb;
+    color: #fff;
+}
+/* Action Buttons */
+.system-problem-actions {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    white-space: nowrap;
+}
+
+.system-problem-actions .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-width: 65px;
+    padding: 6px 9px;
+    border-radius: 6px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.system-problem-actions .btn-primary {
+    border-color: #2563eb;
+    background: #2563eb;
+    color: #fff;
+}
+
+.system-problem-actions .btn-warning {
+    border-color: #e6a23c;
+    background: #e6a23c;
+    color: #fff;
+}
+
+.system-problem-actions .btn:hover {
+    filter: brightness(0.94);
+    transform: translateY(-1px);
+}

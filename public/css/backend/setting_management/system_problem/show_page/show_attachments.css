@@ -1,0 +1,117 @@
+.attachment-heading-icon {
+    background: #fff3e3;
+    color: #d58b26;
+}
+
+.attachment-count {
+    padding: 6px 10px;
+    border-radius: 20px;
+    background: #f0f4f8;
+    color: #647184;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.attachment-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+    gap: 13px;
+}
+
+.attachment-item {
+    position: relative;
+    display: flex;
+    min-width: 0;
+    min-height: 145px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    overflow: hidden;
+    padding: 12px;
+    border: 1px solid #e9eef4;
+    border-radius: 10px;
+    background: #fbfcfe;
+    text-align: center;
+}
+
+.attachment-item > a:first-child {
+    display: block;
+    width: 100%;
+}
+
+.attachment-item img {
+    display: block;
+    width: 100%;
+    height: 125px;
+    border-radius: 7px;
+    object-fit: cover;
+    transition: transform 0.2s ease;
+}
+
+.attachment-item img:hover {
+    transform: scale(1.035);
+}
+
+.attachment-label {
+    display: block;
+    max-width: 100%;
+    color: #8793a4;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    overflow-wrap: anywhere;
+}
+
+.attachment-file-icon {
+    color: #e05c5c;
+    font-size: 36px;
+}
+
+.attachment-file-name {
+    max-width: 100%;
+    color: #4b596b;
+    font-size: 10px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.attachment-open-link {
+    color: #3475cf;
+    font-size: 10px;
+    font-weight: 800;
+    text-decoration: none !important;
+}
+
+.attachment-open-link:hover {
+    color: #1d559f;
+}
+
+.attachment-empty {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    gap: 7px;
+    padding: 30px 15px;
+    border: 1px dashed #dce3eb;
+    border-radius: 10px;
+    color: #8c98a8;
+    text-align: center;
+}
+
+.attachment-empty i {
+    margin-bottom: 4px;
+    color: #b6c1ce;
+    font-size: 28px;
+}
+
+.attachment-empty strong {
+    color: #536174;
+    font-size: 12px;
+}
+
+.attachment-empty span {
+    font-size: 10px;
+}

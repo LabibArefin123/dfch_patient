@@ -1,0 +1,124 @@
+
+.remarks-heading-icon {
+    background: #f1edff;
+    color: #7656c8;
+}
+
+.remarks-content {
+    padding: 14px;
+    border: 1px solid #dcefe4;
+    border-radius: 9px;
+    background: #f7fcf9;
+}
+
+.remarks-status {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 12px;
+    color: #218653;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.remarks-text {
+    color: #536174;
+    font-size: 12px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.remarks-text p:last-child {
+    margin-bottom: 0;
+}
+
+.remarks-text ul,
+.remarks-text ol {
+    padding-left: 20px;
+}
+
+.remarks-empty {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    padding: 20px 10px;
+    text-align: center;
+}
+
+.remarks-empty-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 12px;
+    border-radius: 50%;
+    background: #f1f4f8;
+    color: #9ba7b5;
+    font-size: 19px;
+}
+
+.remarks-empty strong {
+    color: #465468;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.remarks-empty p {
+    max-width: 230px;
+    margin: 7px 0 0;
+    color: #929dad;
+    font-size: 10px;
+    line-height: 1.7;
+}
+
+.show-add-remarks-btn {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 15px;
+    padding: 11px 14px;
+    border: 0;
+    border-radius: 8px;
+    background: #2868c7;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 800;
+    transition: .2s ease;
+}
+
+.show-add-remarks-btn:hover {
+    background: #1d55a7;
+    transform: translateY(-1px);
+}
+
+.show-help-card {
+    display: flex;
+    gap: 11px;
+    padding: 15px;
+    border: 1px solid #dce9f7;
+    border-radius: 10px;
+    background: #f4f8fd;
+    color: #3972ad;
+}
+
+.show-help-card > i {
+    margin-top: 2px;
+    font-size: 16px;
+}
+
+.show-help-card strong {
+    display: block;
+    margin-bottom: 4px;
+    color: #315f8e;
+    font-size: 11px;
+}
+
+.show-help-card p {
+    margin: 0;
+    color: #71869c;
+    font-size: 10px;
+    line-height: 1.7;
+}

@@ -2,152 +2,116 @@
 
 @section('title', 'System Problems')
 
-@section('content_header')
-    <div class="d-flex justify-content-between align-items-center flex-wrap">
-        <h1 class="mb-0">System Problems</h1>
-    </div>
+@section('adminlte_css')
+    <link rel="stylesheet" href="{{ asset('css/backend/setting_management/system_problem/index_page/index_header.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/backend/setting_management/system_problem/index_page/index_table.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/backend/setting_management/system_problem/index_page/index_badges.css') }}">
+    <link rel="stylesheet"
+        href="{{ asset('css/backend/setting_management/system_problem/index_page/index_components.css') }}">
+    <link rel="stylesheet"
+        href="{{ asset('css/backend/setting_management/system_problem/index_page/index_resp.css') }}">
 @stop
 
 @section('content')
-    <style>
-        .dataTables_processing {
-            background: transparent !important;
-            box-shadow: none !important;
-            border: none !important;
-        }
-    </style>
-    <div class="card shadow-sm">
-        <div class="card-body table-responsive">
-            <table class="table table-striped table-hover text-nowrap w-100" id="systemProblemTable">
-                <thead class="table-dark">
-                    <tr>
-                        <th>#</th>
-                        <th>Problem ID</th>
-                        <th>Title</th>
-                        <th>Priority</th>
-                        <th>Status Email</th>
-                        <th>Remarks</th>
-                        <th>Notify</th>
-                        <th>Attachment</th>
-                        <th>Reported At</th>
-                        <th>Actions</th>
-                    </tr>
-                </thead>
-            </table>
+    <div class="system-problem-page">
+
+        {{-- Page Header --}}
+        <div class="system-problem-header">
+            <div class="system-problem-header-content">
+                <div class="system-problem-heading">
+                    <div class="system-problem-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+
+                    <div>
+                        <div class="system-problem-eyebrow">SYSTEM MANAGEMENT</div>
+                        <h1>System Problems</h1>
+                        <p>Monitor reported issues, review their details and manage notifications.</p>
+                    </div>
+                </div>
+
+                <div class="system-problem-header-meta">
+                    <span class="system-live-indicator"></span>
+                    <span>Issue Monitoring</span>
+                </div>
+            </div>
         </div>
+
+        {{-- Table Section --}}
+        <div class="system-problem-card">
+
+            <div class="system-problem-card-header">
+                <div>
+                    <h5>
+                        <i class="fas fa-list-ul"></i>
+                        Reported Problems
+                    </h5>
+                    <p>Review and manage submitted system issues.</p>
+                </div>
+
+                <div class="system-problem-card-label">
+                    <i class="fas fa-database"></i>
+                    Live Records
+                </div>
+            </div>
+
+            <div class="system-problem-table-wrapper">
+                <table id="systemProblemTable" class="table system-problem-table w-100">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Problem ID</th>
+                            <th>Title</th>
+                            <th>Priority</th>
+                            <th>Status Email</th>
+                            <th>Remarks</th>
+                            <th>Notify</th>
+                            <th>Attachment</th>
+                            <th>Reported At</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                </table>
+            </div>
+
+            <div class="system-problem-card-footer">
+                <span>
+                    <i class="fas fa-info-circle"></i>
+                    Use the action buttons to manage reported problems.
+                </span>
+            </div>
+        </div>
+
     </div>
 
-    <div class="mb-4"></div>
+    {{-- DataTable Error Toast --}}
+    <div id="dtErrorToast" class="system-problem-toast">
+        <div class="system-problem-toast-icon">
+            <i class="fas fa-exclamation-triangle"></i>
+        </div>
+
+        <div class="system-problem-toast-content">
+            <strong>Unable to load records</strong>
+            <span id="dtErrorMessage">
+                A system configuration issue was detected.
+            </span>
+        </div>
+
+        <button type="button" class="system-problem-toast-close" id="closeDtErrorToast" aria-label="Close">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
 @stop
 
 @section('js')
     <script>
-        $(function() {
-
-            function showDtToast(message) {
-                $('#dtErrorMessage').text(message);
-                $('#dtErrorToast').addClass('show');
-            }
-
-            function closeDtToast() {
-                $('#dtErrorToast').removeClass('show');
-            }
-
-            $.fn.dataTable.ext.errMode = 'none'; // Disable default alert
-
-            const table = $('#systemProblemTable').DataTable({
-                processing: true,
-                serverSide: true,
-                responsive: true,
-                ajax: "{{ route('system_problems.index') }}",
-
-                language: {
-                    processing: "" // 🔥 removes white box
-                },
-
-                columns: [{
-                        data: 'DT_RowIndex',
-                        orderable: false,
-                        searchable: false
-                    },
-                    {
-                        data: 'problem_uid'
-                    },
-                    {
-                        data: 'problem_title'
-                    },
-                    {
-                        data: 'status'
-                    },
-                    {
-                        data: 'status_email',
-                        orderable: false,
-                        searchable: false
-                    },
-                    {
-                        data: 'remarks',
-                        orderable: false,
-                        searchable: false
-                    },
-                    {
-                        data: 'notify',
-                        orderable: false,
-                        searchable: false
-                    },
-                    {
-                        data: 'problem_file',
-                        orderable: false,
-                        searchable: false
-                    },
-                    {
-                        data: 'created_at'
-                    },
-                    {
-                        data: 'action',
-                        orderable: false,
-                        searchable: false
-                    }
-                ],
-                drawCallback: function() {
-                    initTooltips();
-                }
-            });
-
-            // Catch column mismatch / JSON issues
-            table.on('error.dt', function(e, settings, techNote, message) {
-                console.error('DataTable Tech Error:', message);
-                showDtToast(
-                    'A system configuration issue was detected. ' +
-                    'Please notify the technical team.'
-                );
-            });
-
-            // Notify button click
-            $(document).on('click', '.notify-btn', function() {
-                const id = $(this).data('id');
-
-                Swal.fire({
-                    title: 'Send Notification?',
-                    text: "Email will be sent automatically!",
-                    icon: 'warning',
-                    showCancelButton: true,
-                    confirmButtonText: 'Yes, send it!'
-                }).then((result) => {
-                    if (result.isConfirmed) {
-
-                        $.post('/system-problems/notify/' + id, {
-                                _token: '{{ csrf_token() }}'
-                            })
-                            .done(function(res) {
-                                Swal.fire('Sent!', 'Email sent successfully 🚀', 'success');
-                                table.ajax.reload();
-                            })
-                            .fail(function(err) {
-                                Swal.fire('Error', 'Failed to send email.', 'error');
-                            });
-                    }
-                });
-            });
-        });
+        window.systemProblemConfig = {
+            indexUrl: @json(route('system_problems.index')),
+            notifyUrl: @json(url('/system-problems/notify/__ID__')),
+            csrfToken: @json(csrf_token())
+        };
     </script>
-@endsection
+
+    <script src="{{ asset('js/backend/setting_management/system_problem/index_page/system-problem-table.js') }}"></script>
+    <script src="{{ asset('js/backend/setting_management/system_problem/index_page/system-problem-action.js') }}"></script>
+@stop

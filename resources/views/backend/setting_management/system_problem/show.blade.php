@@ -1,269 +1,304 @@
+
 @extends('adminlte::page')
 
-@section('title', 'View System Problem')
+@section('title', 'System Problem Details')
 
-@section('content_header')
-    <div class="d-flex justify-content-between align-items-center flex-wrap">
-        <h1 class="mb-0">System Problem Details</h1>
-
-        <div class="btn-group">
-            <a href="{{ route('system_problems.edit', $systemProblem->id) }}" class="btn btn-warning btn-sm">
-                <i class="fas fa-edit"></i> Edit
-            </a>
-
-            <a href="{{ route('system_problems.index') }}" class="btn btn-secondary btn-sm">
-                <i class="fas fa-arrow-left"></i> Go Back
-            </a>
-        </div>
-    </div>
+@section('adminlte_css')
+    <link rel="stylesheet" href="{{ asset('css/backend/setting_management/system_problem/show_page/show_header.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/backend/setting_management/system_problem/show_page/show_details.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/backend/setting_management/system_problem/show_page/show_attachments.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/backend/setting_management/system_problem/show_page/show_components.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/backend/setting_management/system_problem/show_page/show_resp.css') }}">
+    <link href="https://cdn.quilljs.com/1.3.6/quill.snow.css" rel="stylesheet">
 @stop
 
 @section('content')
-    <div class="card shadow-sm">
-        <div class="card-body">
+    <div class="system-problem-show">
 
-            <div class="row">
-
-                {{-- Problem ID --}}
-                <div class="col-md-6 mb-3">
-                    <label class="form-label fw-semibold">Problem ID</label>
-                    <input type="text" class="form-control" value="{{ $systemProblem->problem_uid }}" readonly>
+        {{-- Page Header --}}
+        <div class="show-page-header">
+            <div class="show-header-content">
+                <div class="show-header-icon">
+                    <i class="fas fa-file-alt"></i>
                 </div>
 
-                {{-- Priority --}}
-                <div class="col-md-6 mb-3">
-                    <label class="form-label fw-semibold">Priority</label>
-                    <input type="text" class="form-control" value="{{ ucfirst($systemProblem->status) }}" readonly>
+                <div>
+                    <div class="show-header-eyebrow">SYSTEM MANAGEMENT</div>
+                    <h1>Problem Details</h1>
+                    <p>Review the reported issue, priority, remarks and attachments.</p>
                 </div>
+            </div>
 
-                {{-- Title --}}
-                <div class="col-md-6 mb-3">
-                    <label class="form-label fw-semibold">Problem Title</label>
-                    <input type="text" class="form-control" value="{{ $systemProblem->problem_title }}" readonly>
+            <div class="show-header-actions">
+                <a href="{{ route('system_problems.index') }}" class="show-btn show-btn-light">
+                    <i class="fas fa-arrow-left"></i>
+                    <span>Back to List</span>
+                </a>
+
+                <a href="{{ route('system_problems.edit', $systemProblem->id) }}"
+                    class="show-btn show-btn-warning">
+                    <i class="fas fa-edit"></i>
+                    <span>Edit Problem</span>
+                </a>
+            </div>
+        </div>
+
+        {{-- Summary --}}
+        <div class="show-summary-grid">
+            <div class="show-summary-card">
+                <div class="summary-icon summary-icon-blue">
+                    <i class="fas fa-fingerprint"></i>
                 </div>
-
-                {{-- Reported Date --}}
-                <div class="col-md-6 mb-3">
-                    <label class="form-label fw-semibold">Reported At</label>
-                    <input type="text" class="form-control"
-                        value="{{ $systemProblem->created_at->format('d M Y, h:i A') }}" readonly>
+                <div>
+                    <span>Problem ID</span>
+                    <strong>{{ $systemProblem->problem_uid ?: 'N/A' }}</strong>
                 </div>
+            </div>
 
-                {{-- Description --}}
-                <div class="col-md-12 mb-3">
-                    <label class="form-label fw-semibold">Problem Description</label>
-                    <textarea class="form-control" rows="5" readonly>{{ $systemProblem->problem_description }}</textarea>
+            <div class="show-summary-card">
+                <div class="summary-icon summary-icon-orange">
+                    <i class="fas fa-flag"></i>
                 </div>
-
-                {{-- Remarks --}}
-                <div class="col-md-12 mb-3">
-                    <label class="form-label fw-semibold">Remarks</label>
-
-                    @if (!empty($systemProblem->remarks))
-                        <div class="alert alert-success shadow-sm">
-                            {{ $systemProblem->remarks }}
-                        </div>
-                    @else
-                        <div class="alert alert-light text-muted">
-                            No remarks added yet.
-                        </div>
-                    @endif
+                <div>
+                    <span>Priority</span>
+                    <strong>
+                        <span class="priority-badge {{ $priorityClass }}">
+                            {{ ucfirst($priority) }}
+                        </span>
+                    </strong>
                 </div>
+            </div>
 
-                {{-- Attachments --}}
-                <div class="col-md-12 mb-3">
-                    <label class="form-label fw-semibold">Attachments</label>
+            <div class="show-summary-card">
+                <div class="summary-icon summary-icon-green">
+                    <i class="fas fa-calendar-check"></i>
+                </div>
+                <div>
+                    <span>Reported At</span>
+                    <strong>
+                        {{ optional($systemProblem->created_at)->format('d M Y') ?? 'N/A' }}
+                    </strong>
+                    <small>
+                        {{ optional($systemProblem->created_at)->format('h:i A') }}
+                    </small>
+                </div>
+            </div>
 
-                    @php
-                        $attachments = [];
-
-                        // Single file
-                        if ($systemProblem->problem_file) {
-                            $attachments[] = [
-                                'name' => $systemProblem->problem_file,
-                                'type' => pathinfo($systemProblem->problem_file, PATHINFO_EXTENSION),
-                            ];
-                        }
-
-                        // Multiple images
-                        if (!empty($systemProblem->multiple_images) && is_array($systemProblem->multiple_images)) {
-                            foreach ($systemProblem->multiple_images as $img) {
-                                if ($img) {
-                                    $attachments[] = [
-                                        'name' => $img,
-                                        'type' => pathinfo($img, PATHINFO_EXTENSION),
-                                    ];
-                                }
-                            }
-                        }
-
-                        // Multiple PDFs / other files
-                        if (!empty($systemProblem->multiple_pdfs) && is_array($systemProblem->multiple_pdfs)) {
-                            foreach ($systemProblem->multiple_pdfs as $pdf) {
-                                if ($pdf) {
-                                    $attachments[] = [
-                                        'name' => $pdf,
-                                        'type' => pathinfo($pdf, PATHINFO_EXTENSION),
-                                    ];
-                                }
-                            }
-                        }
-                    @endphp
-
-                    @if (count($attachments) > 0)
-                        <div class="d-flex flex-wrap mt-2">
-                            @foreach ($attachments as $file)
-                                @php
-                                    $ext = strtolower($file['type']);
-                                    $name = $file['name'];
-                                    $isImage = in_array($ext, ['jpg', 'jpeg', 'png', 'gif']);
-                                    $isPDF = $ext === 'pdf';
-
-                                    // Map correct path
-                                    if ($isImage) {
-                                        $filePath = asset('uploads/problem/images/' . $name);
-                                    } else {
-                                        $filePath = asset('uploads/problem/files/' . $name);
-                                    }
-                                @endphp
-
-                                @if ($isImage)
-                                    <div class="me-2 mb-2">
-                                        <a href="{{ $filePath }}" target="_blank">
-                                            <img src="{{ $filePath }}" class="img-thumbnail" style="max-height:150px;">
-                                        </a>
-                                    </div>
-                                @elseif($isPDF)
-                                    <div class="me-2 mb-2">
-                                        <a href="{{ $filePath }}" target="_blank" class="btn btn-outline-info">
-                                            <i class="fas fa-file-pdf"></i> {{ basename($name) }}
-                                        </a>
-                                    </div>
-                                @else
-                                    <div class="me-2 mb-2">
-                                        <a href="{{ $filePath }}" target="_blank" class="btn btn-outline-secondary">
-                                            <i class="fas fa-file"></i> {{ basename($name) }}
-                                        </a>
-                                    </div>
-                                @endif
-                            @endforeach
-                        </div>
-                    @else
-                        <p class="text-muted">No attachments provided.</p>
-                    @endif
-                    {{-- Floating Remarks Button (Admin Only) --}}
-                    @role('admin')
-                        @if (empty($systemProblem->remarks))
-                            <button id="remarksBtn" class="btn btn-primary shadow"
-                                style="position: absolute; bottom: 20px; right: 20px;">
-                                <i class="fas fa-comment-dots"></i> Add Remarks
-                            </button>
+            <div class="show-summary-card">
+                <div class="summary-icon summary-icon-purple">
+                    <i class="fas fa-envelope"></i>
+                </div>
+                <div>
+                    <span>Email Notification</span>
+                    <strong>
+                        @if ($systemProblem->status_email === 'Sent')
+                            <span class="notification-badge notification-sent">Sent</span>
+                        @else
+                            <span class="notification-badge notification-pending">
+                                {{ $systemProblem->status_email ?: 'Not Notified' }}
+                            </span>
                         @endif
-                    @endrole
+                    </strong>
                 </div>
             </div>
         </div>
-    </div>
 
-    <div class="mb-4"></div>
+        {{-- Main Details --}}
+        <div class="show-content-grid">
+
+            <div class="show-main-column">
+                <section class="show-card">
+                    <div class="show-card-header">
+                        <div class="show-card-heading">
+                            <span class="show-card-icon"><i class="fas fa-align-left"></i></span>
+                            <div>
+                                <h3>Problem Information</h3>
+                                <p>Basic information about the reported issue</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="show-card-body">
+                        <div class="detail-block">
+                            <label>Problem Title</label>
+                            <h2 class="problem-title">
+                                {{ $systemProblem->problem_title ?: 'Untitled Problem' }}
+                            </h2>
+                        </div>
+
+                        <div class="detail-block">
+                            <label>Problem Description</label>
+                            <div class="problem-description">
+                                {{ $systemProblem->problem_description ?: 'No description provided.' }}
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                {{-- Attachments --}}
+                <section class="show-card">
+                    <div class="show-card-header">
+                        <div class="show-card-heading">
+                            <span class="show-card-icon attachment-heading-icon">
+                                <i class="fas fa-paperclip"></i>
+                            </span>
+                            <div>
+                                <h3>Attachments</h3>
+                                <p>Files and images submitted with this problem</p>
+                            </div>
+                        </div>
+
+                        <span class="attachment-count">
+                            {{ ($singleFile ? 1 : 0) + count($images) + count($pdfs) }} Files
+                        </span>
+                    </div>
+
+                    <div class="show-card-body">
+                        <div class="attachment-grid">
+
+                            @if ($singleFile)
+                                @php
+                                    $singlePath = asset(
+                                        ($singleIsImage ? 'uploads/problem/images/' : 'uploads/problem/files/') .
+                                        basename($singleFile)
+                                    );
+                                @endphp
+
+                                <div class="attachment-item">
+                                    @if ($singleIsImage)
+                                        <a href="{{ $singlePath }}" target="_blank" rel="noopener">
+                                            <img src="{{ $singlePath }}" alt="Problem attachment">
+                                        </a>
+                                    @else
+                                        <div class="attachment-file-icon">
+                                            <i class="fas {{ $singleIsPdf ? 'fa-file-pdf' : 'fa-file-alt' }}"></i>
+                                        </div>
+                                        <div class="attachment-file-name">
+                                            {{ basename($singleFile) }}
+                                        </div>
+                                        <a href="{{ $singlePath }}" target="_blank" rel="noopener"
+                                            class="attachment-open-link">
+                                            Open file <i class="fas fa-external-link-alt"></i>
+                                        </a>
+                                    @endif
+                                    <span class="attachment-label">Main Attachment</span>
+                                </div>
+                            @endif
+
+                            @foreach ($images as $image)
+                                @if ($image)
+                                    @php
+                                        $imagePath = asset('uploads/problem/images/' . basename($image));
+                                    @endphp
+                                    <div class="attachment-item">
+                                        <a href="{{ $imagePath }}" target="_blank" rel="noopener">
+                                            <img src="{{ $imagePath }}" alt="Problem image" loading="lazy">
+                                        </a>
+                                        <span class="attachment-label">Image</span>
+                                    </div>
+                                @endif
+                            @endforeach
+
+                            @foreach ($pdfs as $pdf)
+                                @if ($pdf)
+                                    @php
+                                        $pdfPath = asset('uploads/problem/files/' . basename($pdf));
+                                    @endphp
+                                    <div class="attachment-item attachment-document">
+                                        <div class="attachment-file-icon">
+                                            <i class="fas fa-file-pdf"></i>
+                                        </div>
+                                        <div class="attachment-file-name">{{ basename($pdf) }}</div>
+                                        <a href="{{ $pdfPath }}" target="_blank" rel="noopener"
+                                            class="attachment-open-link">
+                                            Open PDF <i class="fas fa-external-link-alt"></i>
+                                        </a>
+                                        <span class="attachment-label">PDF Document</span>
+                                    </div>
+                                @endif
+                            @endforeach
+
+                            @if (!$singleFile && count($images) === 0 && count($pdfs) === 0)
+                                <div class="attachment-empty">
+                                    <i class="fas fa-folder-open"></i>
+                                    <strong>No attachments available</strong>
+                                    <span>No files were uploaded with this problem.</span>
+                                </div>
+                            @endif
+
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            {{-- Remarks Sidebar --}}
+            <aside class="show-side-column">
+                <section class="show-card remarks-card">
+                    <div class="show-card-header">
+                        <div class="show-card-heading">
+                            <span class="show-card-icon remarks-heading-icon">
+                                <i class="fas fa-comment-dots"></i>
+                            </span>
+                            <div>
+                                <h3>Remarks</h3>
+                                <p>Admin notes and resolution updates</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="show-card-body">
+                        @if (filled($systemProblem->remarks))
+                            <div class="remarks-content">
+                                <div class="remarks-status">
+                                    <i class="fas fa-check-circle"></i>
+                                    Remarks available
+                                </div>
+                                <div class="remarks-text">
+                                    {!! nl2br(e(strip_tags($systemProblem->remarks, '<b><strong><i><em><u><br><p><ul><ol><li>'))) !!}
+                                </div>
+                            </div>
+                        @else
+                            <div class="remarks-empty">
+                                <div class="remarks-empty-icon">
+                                    <i class="far fa-comment-alt"></i>
+                                </div>
+                                <strong>No remarks yet</strong>
+                                <p>There are no admin notes or resolution updates for this problem.</p>
+                            </div>
+                        @endif
+
+                        @role('admin')
+                            @if (blank($systemProblem->remarks))
+                                <button type="button" id="remarksBtn" class="show-add-remarks-btn">
+                                    <i class="fas fa-plus"></i>
+                                    Add Remarks
+                                </button>
+                            @endif
+                        @endrole
+                    </div>
+                </section>
+
+                <div class="show-help-card">
+                    <i class="fas fa-info-circle"></i>
+                    <div>
+                        <strong>Problem Management</strong>
+                        <p>Update the priority or add remarks to keep this report up to date.</p>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </div>
 @stop
+
 @section('js')
     <script src="https://cdn.quilljs.com/1.3.6/quill.min.js"></script>
-    <link href="https://cdn.quilljs.com/1.3.6/quill.snow.css" rel="stylesheet">
 
     <script>
-        $(document).on('click', '#remarksBtn', function() {
-
-            Swal.fire({
-                title: 'Add Remarks',
-                html: `
-            <select id="remark_type" class="swal2-input">
-                <option value="">Select Option</option>
-                <option value="solved">✔ Problem Solved</option>
-                <option value="custom">✍ Custom Message</option>
-            </select>
-
-            <div id="custom_remark_container" style="display:none; margin-top:10px;">
-                <div id="custom_remark_editor" style="height:150px; background:#fff;"></div>
-            </div>
-        `,
-                showCancelButton: true,
-                confirmButtonText: 'Save',
-                didOpen: () => {
-                    const select = document.getElementById('remark_type');
-                    const container = document.getElementById('custom_remark_container');
-
-                    // Initialize Quill editor
-                    let quill;
-                    select.addEventListener('change', function() {
-                        if (this.value === 'custom') {
-                            container.style.display = 'block';
-                            if (!quill) {
-                                quill = new Quill('#custom_remark_editor', {
-                                    theme: 'snow',
-                                    placeholder: 'Write your custom message...',
-                                    modules: {
-                                        toolbar: [
-                                            [{
-                                                'header': [1, 2, 3, false]
-                                            }],
-                                            ['bold', 'italic', 'underline',
-                                                'strike'],
-                                            [{
-                                                'list': 'ordered'
-                                            }, {
-                                                'list': 'bullet'
-                                            }],
-                                            [{
-                                                'align': []
-                                            }],
-                                            ['link', 'clean']
-                                        ]
-                                    }
-                                });
-                            }
-                        } else {
-                            container.style.display = 'none';
-                        }
-                    });
-                },
-                preConfirm: () => {
-                    const type = document.getElementById('remark_type').value;
-                    let custom = '';
-
-                    if (type === 'custom') {
-                        const quillEditor = document.querySelector('#custom_remark_editor .ql-editor');
-                        custom = quillEditor ? quillEditor.innerHTML.trim() : '';
-                    }
-
-                    if (!type) {
-                        Swal.showValidationMessage('Please select a remark type');
-                    }
-
-                    if (type === 'custom' && !custom) {
-                        Swal.showValidationMessage('Custom message is required');
-                    }
-
-                    return {
-                        type,
-                        custom
-                    };
-                }
-            }).then((result) => {
-                if (result.isConfirmed) {
-                    $.post("{{ route('system_problems.remarks', $systemProblem->id) }}", {
-                        _token: '{{ csrf_token() }}',
-                        type: result.value.type,
-                        custom: result.value.custom
-                    }).done(function() {
-                        Swal.fire('Saved!', 'Remarks added successfully.', 'success')
-                            .then(() => location.reload());
-                    }).fail(function() {
-                        Swal.fire('Error', 'Failed to save remarks.', 'error');
-                    });
-                }
-            });
-
-        });
+        window.systemProblemShowConfig = {
+            remarksUrl: @json(route('system_problems.remarks', $systemProblem->id)),
+            csrfToken: @json(csrf_token())
+        };
     </script>
-@endsection
+
+    <script src="{{ asset('js/backend/setting_management/system_problem/show_page/system-problem-show.js') }}"></script>
+@stop

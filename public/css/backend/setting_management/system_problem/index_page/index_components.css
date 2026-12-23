@@ -1,0 +1,121 @@
+/* DataTables processing state */
+.system-problem-card .dataTables_processing {
+    position: absolute !important;
+    top: 50% !important;
+    left: 50% !important;
+    z-index: 10;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 42px !important;
+    height: 42px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    transform: translate(-50%, -50%);
+    border: 0 !important;
+    border-radius: 50%;
+    background: #fff !important;
+    box-shadow: 0 3px 15px rgba(30, 55, 90, 0.12) !important;
+    color: transparent !important;
+    font-size: 0 !important;
+}
+
+.system-problem-card .dataTables_processing::after {
+    width: 23px;
+    height: 23px;
+    border: 3px solid #e4ecfa;
+    border-top-color: #2563eb;
+    border-radius: 50%;
+    content: "";
+    animation: systemProblemSpin 0.75s linear infinite;
+}
+
+@keyframes systemProblemSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Error toast */
+.system-problem-toast {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: min(390px, calc(100vw - 32px));
+    padding: 15px;
+    border: 1px solid #f3d7d7;
+    border-radius: 11px;
+    background: #fff;
+    box-shadow: 0 12px 35px rgba(40, 45, 60, 0.15);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(12px);
+    transition: all 0.22s ease;
+}
+
+.system-problem-toast.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.system-problem-toast-icon {
+    display: flex;
+    flex: 0 0 38px;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: #fff0f0;
+    color: #d94b4b;
+}
+
+.system-problem-toast-content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+}
+
+.system-problem-toast-content strong {
+    color: #29364a;
+    font-size: 12px;
+}
+
+.system-problem-toast-content span {
+    color: #8490a1;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.system-problem-toast-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 27px;
+    height: 27px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: #9aa4b2;
+    cursor: pointer;
+}
+
+.system-problem-toast-close:hover {
+    background: #f2f4f7;
+    color: #39475c;
+}
+
+/* Tooltip */
+.tooltip .tooltip-inner {
+    padding: 6px 9px;
+    border-radius: 5px;
+    background: #26354d;
+    font-size: 10px;
+}
