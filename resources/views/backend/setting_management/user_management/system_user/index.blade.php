@@ -3,12 +3,10 @@
 @section('title', 'System Users')
 
 @section('adminlte_css')
-    <link rel="stylesheet"
-        href="{{ asset('css/backend/setting_management/system_user/index_page/custom_users_base.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/backend/setting_management/system_user/index_page/custom_users_base.css') }}">
     <link rel="stylesheet"
         href="{{ asset('css/backend/setting_management/system_user/index_page/custom_users_header.css') }}">
-    <link rel="stylesheet"
-        href="{{ asset('css/backend/setting_management/system_user/index_page/custom_users_table.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/backend/setting_management/system_user/index_page/custom_users_table.css') }}">
     <link rel="stylesheet"
         href="{{ asset('css/backend/setting_management/system_user/index_page/custom_users_profile.css') }}">
     <link rel="stylesheet"
@@ -17,7 +15,7 @@
         href="{{ asset('css/backend/setting_management/system_user/index_page/custom_users_modal.css') }}">
 @stop
 
-@section('content_header')
+@section('content')
     <div class="system-users-header">
         <div class="system-users-heading">
             <span class="system-users-eyebrow">USER MANAGEMENT</span>
@@ -30,14 +28,8 @@
             <span>Add User</span>
         </a>
     </div>
-@stop
-
-@section('content')
-
-    <div class="container-fluid system-users-page">
-
+    <div class="system-users-page">
         <div class="system-users-card">
-
             <div class="system-users-card-header">
                 <div>
                     <h5>
@@ -268,7 +260,7 @@
                             <div class="input-group password-input-group">
 
                                 <input type="password" name="password" id="password" class="form-control"
-                                    placeholder="Enter new password" autocomplete="new-password" >
+                                    placeholder="Enter new password" autocomplete="new-password">
 
                                 <div class="input-group-append">
                                     <button type="button" class="input-group-text toggle-password"
@@ -289,8 +281,7 @@
                             <div class="input-group password-input-group">
 
                                 <input type="password" name="password_confirmation" id="password_confirmation"
-                                    class="form-control" placeholder="Confirm new password" autocomplete="new-password"
-                                    >
+                                    class="form-control" placeholder="Confirm new password" autocomplete="new-password">
 
                                 <div class="input-group-append">
                                     <button type="button" class="input-group-text toggle-password"

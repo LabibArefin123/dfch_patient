@@ -10,8 +10,8 @@
     <link rel="stylesheet" href="{{ asset('css/backend/setting_management/system_user/show_page/show_resp.css') }}">
 @stop
 
-@section('content_header')
-    <div class="user-show-page-header">
+@section('content')
+  <div class="user-show-page-header">
         <div class="user-show-heading">
             <span class="user-show-eyebrow">
                 <i class="fas fa-user-shield"></i>
@@ -26,16 +26,13 @@
             <span>Back to Users</span>
         </a>
     </div>
-@stop
-
-@section('content')
     @php
         $roleName = $user->getRoleNames()->first();
         $profileImage = $user->profile_picture ?: 'uploads/images/default.jpg';
         $phoneOne = $user->phone_1 ?? ($user->phone ?? null);
     @endphp
 
-    <div class="container-fluid user-show-container">
+    <div class="user-show-container">
         <div class="user-show-layout">
 
             {{-- PROFILE SUMMARY --}}

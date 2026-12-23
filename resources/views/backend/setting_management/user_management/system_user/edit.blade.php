@@ -10,7 +10,7 @@
     <link rel="stylesheet" href="{{ asset('css/backend/setting_management/system_user/form_part/form_resp.css') }}">
 @stop
 
-@section('content_header')
+@section('content')
     <div class="user-form-header">
         <div class="user-form-heading">
             <span class="user-form-eyebrow">USER MANAGEMENT</span>
@@ -23,10 +23,7 @@
             Go Back
         </a>
     </div>
-@stop
-
-@section('content')
-    <div class="container-fluid user-form-page">
+    <div class="user-form-page">
 
         @if ($errors->any())
             <div class="user-form-alert user-form-alert-danger">

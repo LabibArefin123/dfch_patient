@@ -1,4 +1,3 @@
-
 @extends('adminlte::page')
 
 @section('title', 'Add System User')
@@ -11,7 +10,7 @@
     <link rel="stylesheet" href="{{ asset('css/backend/setting_management/system_user/form_part/form_resp.css') }}">
 @stop
 
-@section('content_header')
+@section('content')
     <div class="user-form-header">
         <div class="user-form-heading">
             <span class="user-form-eyebrow">USER MANAGEMENT</span>
@@ -24,11 +23,7 @@
             Go Back
         </a>
     </div>
-@stop
-
-@section('content')
-    <div class="container-fluid user-form-page">
-
+    <div class="user-form-page">
         @if ($errors->any())
             <div class="user-form-alert user-form-alert-danger">
                 <i class="fas fa-exclamation-circle"></i>
@@ -62,8 +57,7 @@
                 </div>
             </div>
 
-            <form action="{{ route('system_users.store') }}"
-                method="POST" class="system-user-form">
+            <form action="{{ route('system_users.store') }}" method="POST" class="system-user-form">
 
                 @csrf
 
@@ -83,8 +77,7 @@
                             <div class="user-input-wrapper">
                                 <i class="fas fa-user"></i>
                                 <input type="text" id="name" name="name"
-                                    class="form-control @error('name') is-invalid @enderror"
-                                    value="{{ old('name') }}"
+                                    class="form-control @error('name') is-invalid @enderror" value="{{ old('name') }}"
                                     placeholder="Enter full name" required>
                             </div>
                             @error('name')
@@ -118,8 +111,7 @@
                                 <i class="fas fa-at"></i>
                                 <input type="text" id="username" name="username"
                                     class="form-control @error('username') is-invalid @enderror"
-                                    value="{{ old('username') }}"
-                                    placeholder="Choose a username" required>
+                                    value="{{ old('username') }}" placeholder="Choose a username" required>
                             </div>
                             @error('username')
                                 <div class="invalid-feedback d-block">{{ $message }}</div>
@@ -131,8 +123,7 @@
                             <div class="user-input-wrapper">
                                 <i class="fas fa-envelope"></i>
                                 <input type="email" id="email" name="email"
-                                    class="form-control @error('email') is-invalid @enderror"
-                                    value="{{ old('email') }}"
+                                    class="form-control @error('email') is-invalid @enderror" value="{{ old('email') }}"
                                     placeholder="Enter email address" required>
                             </div>
                             @error('email')
@@ -159,8 +150,7 @@
                             <div class="user-input-wrapper">
                                 <i class="fas fa-phone"></i>
                                 <input type="text" id="phone" name="phone"
-                                    class="form-control @error('phone') is-invalid @enderror"
-                                    value="{{ old('phone') }}"
+                                    class="form-control @error('phone') is-invalid @enderror" value="{{ old('phone') }}"
                                     placeholder="Enter phone number" required>
                             </div>
                             @error('phone')
@@ -174,8 +164,7 @@
                                 <i class="fas fa-mobile-alt"></i>
                                 <input type="text" id="phone_2" name="phone_2"
                                     class="form-control @error('phone_2') is-invalid @enderror"
-                                    value="{{ old('phone_2') }}"
-                                    placeholder="Enter alternative phone">
+                                    value="{{ old('phone_2') }}" placeholder="Enter alternative phone">
                             </div>
                             @error('phone_2')
                                 <div class="invalid-feedback d-block">{{ $message }}</div>
@@ -203,8 +192,8 @@
                                 <input type="password" id="password" name="password"
                                     class="form-control @error('password') is-invalid @enderror"
                                     placeholder="Enter password" autocomplete="new-password" required>
-                                <button type="button" class="user-password-toggle"
-                                    data-target="password" aria-label="Show password">
+                                <button type="button" class="user-password-toggle" data-target="password"
+                                    aria-label="Show password">
                                     <i class="fas fa-eye"></i>
                                 </button>
                             </div>
@@ -218,12 +207,11 @@
                             <label for="password_confirmation">Confirm Password <span>*</span></label>
                             <div class="user-input-wrapper user-password-wrapper">
                                 <i class="fas fa-lock"></i>
-                                <input type="password" id="password_confirmation"
-                                    name="password_confirmation"
+                                <input type="password" id="password_confirmation" name="password_confirmation"
                                     class="form-control @error('password_confirmation') is-invalid @enderror"
                                     placeholder="Confirm password" autocomplete="new-password" required>
-                                <button type="button" class="user-password-toggle"
-                                    data-target="password_confirmation" aria-label="Show password">
+                                <button type="button" class="user-password-toggle" data-target="password_confirmation"
+                                    aria-label="Show password">
                                     <i class="fas fa-eye"></i>
                                 </button>
                             </div>
