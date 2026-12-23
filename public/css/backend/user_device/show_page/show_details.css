@@ -1,0 +1,137 @@
+
+/* =========================================
+   USER DEVICE DETAILS - INFORMATION FIELDS
+========================================= */
+
+.uds-section-heading {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 17px;
+    color: #344054;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.uds-section-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 29px;
+    height: 29px;
+    border: 1px solid #dbeafe;
+    border-radius: 7px;
+    background: #eff6ff;
+    color: #2563eb;
+    font-size: 11px;
+}
+
+.uds-info-grid {
+    row-gap: 17px;
+}
+
+.uds-info-field {
+    height: 100%;
+}
+
+.uds-info-field label {
+    display: block;
+    margin-bottom: 7px;
+    color: #8490a2;
+    font-size: 10px;
+    font-weight: 750;
+    letter-spacing: 0.45px;
+    text-transform: uppercase;
+}
+
+.uds-info-value {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 41px;
+    padding: 10px 12px;
+    border: 1px solid #e8edf4;
+    border-radius: 7px;
+    background: #fafbfd;
+    color: #344054;
+    font-size: 12px;
+    font-weight: 650;
+    overflow-wrap: anywhere;
+}
+
+.uds-info-value > i {
+    flex: 0 0 auto;
+    color: #93a1b5;
+    font-size: 12px;
+}
+
+.uds-info-value.uds-monospace {
+    font-family: monospace;
+}
+
+.uds-status-value {
+    background: #fff;
+}
+
+.uds-status-value .uds-status-badge {
+    min-width: 78px;
+}
+
+.uds-section-divider {
+    height: 1px;
+    margin: 23px 0;
+    background: #edf0f5;
+}
+
+.uds-user-agent-field {
+    margin-top: 2px;
+}
+
+.uds-user-agent-box {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    min-height: 75px;
+    padding: 14px;
+    border: 1px solid #e4eaf2;
+    border-radius: 8px;
+    background: #f8fafc;
+}
+
+.uds-user-agent-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    flex: 0 0 32px;
+    border-radius: 7px;
+    background: #eaf1fc;
+    color: #5278b8;
+    font-size: 12px;
+}
+
+.uds-user-agent-content {
+    min-width: 0;
+    padding-top: 2px;
+    color: #5c6b80;
+    font-family: monospace;
+    font-size: 11px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.uds-footer-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #2563eb !important;
+    font-size: 11px;
+    font-weight: 750;
+    text-decoration: none !important;
+}
+
+.uds-footer-back:hover {
+    color: #1d4ed8 !important;
+}

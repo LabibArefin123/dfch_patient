@@ -1,0 +1,109 @@
+
+/* =========================================
+   USER DEVICE - RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 991.98px) {
+    .ud-page-header {
+        align-items: flex-start;
+    }
+
+    .ud-header-meta {
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 10px;
+    }
+
+    .ud-record-count {
+        padding-left: 0;
+        border-left: 0;
+        text-align: right;
+    }
+
+    .ud-table-body {
+        padding-right: 13px;
+        padding-left: 13px;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .ud-page-header {
+        flex-direction: column;
+        gap: 17px;
+        padding: 18px;
+    }
+
+    .ud-header-meta {
+        width: 100%;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .ud-record-count {
+        text-align: right;
+    }
+
+    .ud-page-title {
+        font-size: 20px;
+    }
+
+    .ud-page-subtitle {
+        max-width: 290px;
+    }
+
+    .ud-table-card-header {
+        align-items: flex-start;
+        padding: 16px;
+    }
+
+    .ud-table-indicator {
+        font-size: 10px;
+    }
+
+    .ud-pagination {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .ud-pagination .pagination {
+        flex-wrap: wrap;
+    }
+
+    .ud-page-footer {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 7px;
+        line-height: 1.5;
+    }
+}
+
+@media (max-width: 480px) {
+    .ud-title-icon {
+        width: 40px;
+        height: 40px;
+        flex-basis: 40px;
+        font-size: 16px;
+    }
+
+    .ud-page-title {
+        font-size: 18px;
+    }
+
+    .ud-table-card-header {
+        flex-direction: column;
+    }
+
+    .ud-header-meta {
+        align-items: flex-start;
+    }
+
+    .ud-record-count {
+        text-align: left;
+    }
+
+    .ud-table-body {
+        padding-right: 10px;
+        padding-left: 10px;
+    }
+}

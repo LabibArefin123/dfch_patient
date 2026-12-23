@@ -1,0 +1,117 @@
+
+/* =========================================
+   USER DEVICE - PREMIUM PAGE HEADER
+========================================= */
+
+.ud-page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 20px;
+    padding: 22px 24px;
+    border: 1px solid #e6edf7;
+    border-radius: 13px;
+    background:
+        radial-gradient(circle at 88% 15%, rgba(59, 130, 246, 0.09), transparent 28%),
+        linear-gradient(115deg, #ffffff 0%, #f8fbff 100%);
+    box-shadow: 0 5px 22px rgba(24, 39, 75, 0.04);
+}
+
+.ud-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 13px;
+    color: #8793a6;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.ud-breadcrumb i {
+    color: #b5c0cf;
+    font-size: 9px;
+}
+
+.ud-breadcrumb strong {
+    color: #2563eb;
+    font-weight: 700;
+}
+
+.ud-title-row {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.ud-title-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 47px;
+    height: 47px;
+    flex: 0 0 47px;
+    border: 1px solid #dbeafe;
+    border-radius: 11px;
+    background: #eff6ff;
+    color: #2563eb;
+    font-size: 19px;
+}
+
+.ud-page-title {
+    margin: 0;
+    color: #172033;
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: -0.7px;
+}
+
+.ud-page-subtitle {
+    margin: 5px 0 0;
+    color: #7b8799;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.ud-header-meta {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.ud-security-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 11px;
+    border: 1px solid #dcefe7;
+    border-radius: 7px;
+    background: #f2fbf6;
+    color: #16845a;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.ud-record-count {
+    min-width: 105px;
+    padding-left: 19px;
+    border-left: 1px solid #e2e8f0;
+}
+
+.ud-count-label {
+    display: block;
+    margin-bottom: 3px;
+    color: #8793a6;
+    font-size: 10px;
+    font-weight: 650;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.ud-record-count strong {
+    color: #172033;
+    font-size: 22px;
+    font-weight: 800;
+    line-height: 1;
+}

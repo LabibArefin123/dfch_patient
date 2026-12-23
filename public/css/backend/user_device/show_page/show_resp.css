@@ -1,0 +1,120 @@
+
+/* =========================================
+   USER DEVICE DETAILS - RESPONSIVE
+========================================= */
+
+@media (max-width: 767.98px) {
+
+    .uds-page-header {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 18px;
+    }
+
+    .uds-back-btn {
+        align-self: flex-start;
+    }
+
+    .uds-title-row h1 {
+        font-size: 20px;
+    }
+
+    .uds-overview-card {
+        padding: 16px;
+    }
+
+    .uds-card-header {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 17px;
+    }
+
+    .uds-card-body {
+        padding: 18px;
+    }
+
+    .uds-card-footer {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 14px 18px;
+    }
+
+    .uds-page-footer {
+        align-items: flex-start;
+        flex-direction: column;
+        line-height: 1.5;
+    }
+
+    .uds-section-divider {
+        margin: 19px 0;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .uds-page-header {
+        gap: 15px;
+        padding: 15px;
+    }
+
+    .uds-breadcrumb {
+        flex-wrap: wrap;
+        gap: 6px;
+        font-size: 10px;
+    }
+
+    .uds-title-icon {
+        width: 41px;
+        height: 41px;
+        flex-basis: 41px;
+        font-size: 16px;
+    }
+
+    .uds-title-row h1 {
+        font-size: 18px;
+    }
+
+    .uds-title-row p {
+        max-width: 260px;
+        font-size: 11px;
+    }
+
+    .uds-overview-card {
+        align-items: flex-start;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .uds-overview-icon {
+        width: 45px;
+        height: 45px;
+        flex-basis: 45px;
+        font-size: 18px;
+    }
+
+    .uds-overview-info h4 {
+        font-size: 14px;
+    }
+
+    .uds-overview-status {
+        width: 100%;
+        justify-content: flex-start;
+        padding-left: 57px;
+    }
+
+    .uds-card-body {
+        padding: 15px;
+    }
+
+    .uds-info-value {
+        font-size: 11px;
+    }
+
+    .uds-user-agent-box {
+        padding: 11px;
+    }
+
+    .uds-user-agent-content {
+        font-size: 10px;
+    }
+}

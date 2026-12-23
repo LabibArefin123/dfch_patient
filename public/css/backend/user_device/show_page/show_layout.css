@@ -1,0 +1,108 @@
+
+/* =========================================
+   USER DEVICE DETAILS - PAGE LAYOUT
+========================================= */
+
+.ud-show-page {
+    --uds-primary: #2563eb;
+    --uds-text: #172033;
+    --uds-muted: #8490a2;
+    --uds-border: #e8edf4;
+    --uds-surface: #ffffff;
+
+    padding: 5px 2px 20px;
+    color: var(--uds-text);
+}
+
+.ud-show-page,
+.ud-show-page * {
+    box-sizing: border-box;
+}
+
+.uds-details-card {
+    overflow: hidden;
+    border: 1px solid var(--uds-border);
+    border-radius: 13px;
+    background: #fff;
+    box-shadow: 0 5px 22px rgba(24, 39, 75, 0.045);
+}
+
+.uds-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 20px 23px;
+    border-bottom: 1px solid var(--uds-border);
+}
+
+.uds-card-header h5 {
+    margin: 0;
+    color: #172033;
+    font-size: 15px;
+    font-weight: 750;
+}
+
+.uds-card-header h5 i {
+    margin-right: 7px;
+    color: var(--uds-primary);
+}
+
+.uds-card-header p {
+    margin: 5px 0 0;
+    color: var(--uds-muted);
+    font-size: 12px;
+}
+
+.uds-card-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 10px;
+    border: 1px solid #e2eaf7;
+    border-radius: 6px;
+    background: #f7faff;
+    color: #64748b;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.uds-card-tag i {
+    color: #2563eb;
+}
+
+.uds-card-body {
+    padding: 23px;
+}
+
+.uds-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 14px 23px;
+    border-top: 1px solid #edf0f5;
+    background: #fafbfd;
+    color: #8995a7;
+    font-size: 11px;
+}
+
+.uds-card-footer i {
+    margin-right: 5px;
+}
+
+.uds-page-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 14px;
+    padding: 0 3px;
+    color: #8490a2;
+    font-size: 11px;
+}
+
+.uds-page-footer i {
+    margin-right: 5px;
+    color: #2563eb;
+}

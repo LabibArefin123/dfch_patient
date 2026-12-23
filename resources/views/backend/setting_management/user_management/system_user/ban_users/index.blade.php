@@ -1,4 +1,3 @@
-
 @extends('adminlte::page')
 
 @section('title', 'Banned Users')
@@ -12,7 +11,7 @@
     <link rel="stylesheet" href="{{ asset('css/backend/setting_management/system_user/ban_user/index_page/ban_users_resp.css') }}">
 @stop
 
-@section('content_header')
+@section('content')
     <div class="ban-page-header">
         <div class="ban-page-heading">
             <span class="ban-page-eyebrow">
@@ -28,9 +27,6 @@
             <span>Add User</span>
         </a>
     </div>
-@stop
-
-@section('content')
     <div class="container-fluid ban-index-container">
 
         <div class="ban-summary-card">
@@ -118,8 +114,7 @@
                                 </td>
 
                                 <td>
-                                    <span class="ban-reason-text"
-                                        title="{{ $ban->ban_reason ?? 'Not Provided' }}">
+                                    <span class="ban-reason-text" title="{{ $ban->ban_reason ?? 'Not Provided' }}">
                                         {{ $ban->ban_reason ?: 'Not Provided' }}
                                     </span>
                                 </td>
@@ -140,8 +135,7 @@
 
                                 <td class="text-center">
                                     @if ($ban->is_banned)
-                                        <form action="{{ route('ban_users.destroy', $ban->id) }}"
-                                            method="POST"
+                                        <form action="{{ route('ban_users.destroy', $ban->id) }}" method="POST"
                                             class="ban-unban-form"
                                             onsubmit="return confirm('Are you sure you want to unban this user?');">
                                             @csrf

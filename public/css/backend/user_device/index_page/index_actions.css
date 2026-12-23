@@ -1,0 +1,97 @@
+
+/* =========================================
+   USER DEVICE - ACTION BUTTONS
+========================================= */
+
+.ud-inline-form {
+    display: inline-flex;
+    margin: 0;
+}
+
+.ud-row-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.ud-action-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 29px;
+    padding: 6px 9px;
+    border: 1px solid transparent;
+    border-radius: 5px;
+    font-family: inherit;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1;
+    text-decoration: none !important;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+        color 0.18s ease,
+        background 0.18s ease,
+        border-color 0.18s ease,
+        transform 0.18s ease;
+}
+
+.ud-action-btn:hover {
+    transform: translateY(-1px);
+}
+
+.ud-action-btn:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.ud-ban-btn {
+    border-color: #f3dfbd;
+    background: #fff8eb;
+    color: #b7791f;
+}
+
+.ud-ban-btn:hover {
+    border-color: #e9c98e;
+    background: #fff0d2;
+    color: #925b0c;
+}
+
+.ud-unban-btn {
+    border-color: #ccebdc;
+    background: #effaf4;
+    color: #16845a;
+}
+
+.ud-unban-btn:hover {
+    border-color: #a8dfc3;
+    background: #def5e8;
+    color: #116b49;
+}
+
+.ud-view-btn {
+    border-color: #dbeafe;
+    background: #eff6ff;
+    color: #2563eb;
+}
+
+.ud-view-btn:hover {
+    border-color: #bfd7ff;
+    background: #dfeeff;
+    color: #1d4ed8;
+}
+
+.ud-delete-btn {
+    border-color: #f3d5d5;
+    background: #fff4f4;
+    color: #d14343;
+}
+
+.ud-delete-btn:hover {
+    border-color: #edbaba;
+    background: #ffe5e5;
+    color: #b42323;
+}

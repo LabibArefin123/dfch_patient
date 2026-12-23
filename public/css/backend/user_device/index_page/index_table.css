@@ -1,0 +1,248 @@
+
+/* =========================================
+   USER DEVICE - TABLE DESIGN
+========================================= */
+
+.ud-table-body {
+    padding: 0 20px 17px;
+}
+
+.ud-device-table {
+    width: 100%;
+    margin: 0;
+    border-collapse: separate;
+    border-spacing: 0;
+    color: #344054;
+    font-size: 12px;
+}
+
+.ud-device-table thead th {
+    padding: 14px 12px;
+    border-top: 0;
+    border-bottom: 1px solid #e8edf4;
+    background: #f7f9fc;
+    color: #65738a;
+    font-size: 10px;
+    font-weight: 750;
+    text-transform: uppercase;
+    letter-spacing: 0.45px;
+    white-space: nowrap;
+    vertical-align: middle;
+}
+
+.ud-device-table tbody td {
+    padding: 13px 12px;
+    border-top: 0;
+    border-bottom: 1px solid #edf0f5;
+    background: #fff;
+    vertical-align: middle;
+}
+
+.ud-device-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.ud-device-table tbody tr {
+    transition: background 0.18s ease;
+}
+
+.ud-device-table tbody tr:hover td {
+    background: #f9fbff;
+}
+
+.ud-col-number {
+    width: 45px;
+}
+
+.ud-row-number {
+    color: #94a0b1;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.ud-user-cell {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 145px;
+}
+
+.ud-user-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 33px;
+    height: 33px;
+    flex: 0 0 33px;
+    border: 1px solid #e3eaf5;
+    border-radius: 9px;
+    background: #f1f5fb;
+    color: #64748b;
+    font-size: 12px;
+}
+
+.ud-user-info {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.ud-user-info strong {
+    color: #253148;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.ud-user-info span {
+    color: #9aa4b3;
+    font-size: 10px;
+}
+
+.ud-ip-address {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #52627a;
+    font-family: monospace;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.ud-ip-address i {
+    color: #9aa7b9;
+    font-size: 10px;
+}
+
+.ud-device-name {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 125px;
+    color: #344054;
+    font-weight: 650;
+}
+
+.ud-device-name i {
+    color: #8290a4;
+    font-size: 13px;
+}
+
+.ud-type-badge {
+    display: inline-block;
+    padding: 5px 9px;
+    border: 1px solid #dbeafe;
+    border-radius: 5px;
+    background: #eff6ff;
+    color: #2563eb;
+    font-size: 10px;
+    font-weight: 750;
+    white-space: nowrap;
+}
+
+.ud-login-time {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    white-space: nowrap;
+}
+
+.ud-login-time strong {
+    color: #46546a;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.ud-login-time span {
+    color: #9aa4b3;
+    font-size: 10px;
+}
+
+.ud-status-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-width: 75px;
+    padding: 6px 9px;
+    border-radius: 5px;
+    font-size: 10px;
+    font-weight: 750;
+    white-space: nowrap;
+}
+
+.ud-status-badge > span {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+}
+
+.ud-status-active {
+    border: 1px solid #ccebdc;
+    background: #effaf4;
+    color: #16845a;
+}
+
+.ud-status-active > span {
+    background: #16a36a;
+}
+
+.ud-status-banned {
+    border: 1px solid #f5d5d5;
+    background: #fff4f4;
+    color: #d14343;
+}
+
+.ud-status-banned > span {
+    background: #dc4c4c;
+}
+
+.ud-empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 55px 15px;
+    text-align: center;
+}
+
+.ud-empty-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 55px;
+    height: 55px;
+    margin-bottom: 13px;
+    border-radius: 15px;
+    background: #f1f5fb;
+    color: #94a3b8;
+    font-size: 21px;
+}
+
+.ud-empty-state strong {
+    color: #344054;
+    font-size: 13px;
+}
+
+.ud-empty-state span {
+    margin-top: 5px;
+    color: #98a2b3;
+    font-size: 11px;
+}
+
+.ud-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding-top: 15px;
+    border-top: 1px solid #edf0f5;
+}
+
+.ud-pagination-info {
+    color: #8793a6;
+    font-size: 11px;
+}
+
+.ud-pagination .pagination {
+    margin: 0;
+}
