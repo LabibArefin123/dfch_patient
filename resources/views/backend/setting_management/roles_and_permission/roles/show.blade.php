@@ -10,7 +10,7 @@
     <link rel="stylesheet" href="{{ asset('css/backend/setting_management/roles/show_page/role_show_resp.css') }}">
 @stop
 
-@section('content_header')
+@section('content')
     <div class="role-show-heading">
         <div class="role-show-heading-content">
             <div class="role-show-heading-icon">
@@ -35,9 +35,6 @@
             </a>
         </div>
     </div>
-@stop
-
-@section('content')
     <div class="role-show-page">
 
         {{-- Role Summary --}}

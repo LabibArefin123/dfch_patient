@@ -1,0 +1,170 @@
+
+/* =========================================================
+   PERMISSION PAGE HEADER
+========================================================= */
+
+.permission-page-header {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 23px 26px;
+    margin-bottom: 24px;
+    overflow: hidden;
+    background: linear-gradient(120deg, #ffffff 0%, #f7f9fd 100%);
+    border: 1px solid #e8edf5;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(25, 42, 70, 0.045);
+}
+
+.permission-page-header::after {
+    position: absolute;
+    top: -65px;
+    right: -35px;
+    width: 190px;
+    height: 190px;
+    content: "";
+    background: radial-gradient(
+        circle,
+        rgba(49, 120, 220, 0.09),
+        transparent 70%
+    );
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.permission-header-content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-width: 0;
+}
+
+.permission-header-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 54px;
+    width: 54px;
+    height: 54px;
+    color: #ffffff;
+    font-size: 21px;
+    background: linear-gradient(135deg, #3478d4, #2456a5);
+    border-radius: 14px;
+    box-shadow: 0 6px 14px rgba(43, 103, 190, 0.22);
+}
+
+.permission-header-text {
+    min-width: 0;
+}
+
+.permission-header-text h1 {
+    margin: 0 0 5px;
+    color: #1c2d45;
+    font-size: 23px;
+    font-weight: 750;
+    letter-spacing: -0.45px;
+}
+
+.permission-header-text p {
+    margin: 0;
+    color: #778399;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* =========================================================
+   DELETE SELECTED BUTTON
+========================================================= */
+
+.permission-delete-selected {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-height: 41px;
+    padding: 9px 15px;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 650;
+    white-space: nowrap;
+    background: linear-gradient(135deg, #e34b58, #c92d3c);
+    border: 0;
+    border-radius: 9px;
+    box-shadow: 0 4px 11px rgba(201, 45, 60, 0.16);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.permission-delete-selected:hover:not(:disabled) {
+    color: #ffffff;
+    background: linear-gradient(135deg, #d83b49, #b92131);
+    box-shadow: 0 6px 15px rgba(201, 45, 60, 0.23);
+    transform: translateY(-1px);
+}
+
+.permission-delete-selected:disabled {
+    cursor: not-allowed;
+    opacity: 0.65;
+}
+
+.permission-delete-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 21px;
+    height: 21px;
+    padding: 0 5px;
+    margin-left: 3px;
+    color: #c92d3c;
+    font-size: 11px;
+    font-weight: 750;
+    background: #ffffff;
+    border-radius: 20px;
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 767.98px) {
+    .permission-page-header {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 19px;
+    }
+
+    .permission-header-icon {
+        flex-basis: 47px;
+        width: 47px;
+        height: 47px;
+        font-size: 19px;
+    }
+
+    .permission-header-text h1 {
+        font-size: 20px;
+    }
+
+    .permission-delete-selected {
+        width: 100%;
+    }
+}
+
+@media (max-width: 420px) {
+    .permission-header-content {
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .permission-header-text h1 {
+        font-size: 18px;
+    }
+
+    .permission-header-text p {
+        font-size: 12px;
+    }
+}

@@ -24,8 +24,10 @@
                     <td> {{ $permission->name }}</td>
                     <td class="text-center"> {{ $permission->guard_name }}</td>
                     <td class="text-center">
+                        <a href="{{ route('permissions.show', $permission->id) }}" class="btn btn-primary btn-sm">
+                            Show
+                        </a>
                         <a href="{{ route('permissions.edit', $permission->id) }}" class="btn btn-warning btn-sm">
-                            <i class="fas fa-edit me-1"></i>
                             Edit
                         </a>
 
@@ -35,7 +37,6 @@
                             @method('DELETE')
                             <button type="submit" class="btn btn-danger btn-sm"
                                 onclick="return confirm('Are you sure you want to delete this permission?')">
-                                <i class="fas fa-trash-alt me-1"></i>
                                 Delete
                             </button>
                         </form>

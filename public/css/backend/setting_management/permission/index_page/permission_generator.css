@@ -120,3 +120,42 @@
     font-size: 13px;
     font-weight: 600;
 }
+
+
+/* =========================================
+   GENERATOR INPUT GROUP
+========================================= */
+
+.permission-generator-input-group {
+    display: flex;
+    align-items: stretch;
+    gap: 10px;
+}
+
+.permission-generator-input-group .permission-input {
+    flex: 1;
+    min-width: 0;
+}
+
+.generate-permissions-btn {
+    flex-shrink: 0;
+    min-width: 125px;
+    border-radius: 9px;
+    font-weight: 600;
+    transition: all 0.25s ease;
+}
+
+.generate-permissions-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 5px 14px rgba(13, 110, 253, 0.18);
+}
+
+@media (max-width: 575.98px) {
+    .permission-generator-input-group {
+        flex-direction: column;
+    }
+
+    .generate-permissions-btn {
+        width: 100%;
+    }
+}

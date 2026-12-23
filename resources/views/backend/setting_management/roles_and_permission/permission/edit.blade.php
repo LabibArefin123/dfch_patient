@@ -1,18 +1,33 @@
-
 @extends('adminlte::page')
 
 @section('title', 'Edit Permission')
 
-@section('content_header')
-    <h1>Update Permission</h1>
-@stop
-
 @section('adminlte_css')
-    <link rel="stylesheet"
-        href="{{ asset('css/backend/setting_management/permission/edit_page/permission_edit.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/backend/setting_management/permission/edit_page/edit_header.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/backend/setting_management/permission/edit_page/permission_edit.css') }}">
 @stop
 
 @section('content')
+    <div class="permission-edit-page-header">
+        <div class="permission-edit-header-content">
+            <span class="permission-edit-eyebrow">ACCESS CONTROL</span>
+            <h1>Update Permission</h1>
+            <p>Modify permission name and guard configuration.</p>
+        </div>
+
+        <div class="permission-edit-header-actions">
+            <a href="{{ route('permissions.show', $permission->id) }}" class="permission-edit-back">
+                <i class="fas fa-eye"></i>
+                <span>View Permission</span>
+            </a>
+
+            <a href="{{ route('permissions.index') }}" class="permission-edit-back">
+                <i class="fas fa-arrow-left"></i>
+                <span>Back to Permissions</span>
+            </a>
+        </div>
+    </div>
+
     <div class="container-fluid permission-edit-container">
 
         <form method="POST" action="{{ route('permissions.update', $permission->id) }}">
@@ -41,15 +56,9 @@
                             Permission Name <span class="text-danger">*</span>
                         </label>
 
-                        <input
-                            type="text"
-                            id="name"
-                            name="name"
-                            class="form-control @error('name') is-invalid @enderror"
-                            placeholder="Enter permission name"
-                            value="{{ old('name', $permission->name) }}"
-                            required
-                        >
+                        <input type="text" id="name" name="name"
+                            class="form-control @error('name') is-invalid @enderror" placeholder="Enter permission name"
+                            value="{{ old('name', $permission->name) }}" required>
 
                         @error('name')
                             <span class="permission-edit-error">{{ $message }}</span>
@@ -61,15 +70,9 @@
                             Guard <span class="text-danger">*</span>
                         </label>
 
-                        <input
-                            type="text"
-                            id="guard_name"
-                            name="guard_name"
-                            class="form-control @error('guard_name') is-invalid @enderror"
-                            placeholder="Enter guard name"
-                            value="{{ old('guard_name', $permission->guard_name) }}"
-                            required
-                        >
+                        <input type="text" id="guard_name" name="guard_name"
+                            class="form-control @error('guard_name') is-invalid @enderror" placeholder="Enter guard name"
+                            value="{{ old('guard_name', $permission->guard_name) }}" required>
 
                         @error('guard_name')
                             <span class="permission-edit-error">{{ $message }}</span>
@@ -84,9 +87,7 @@
                         Update Permission
                     </button>
                 </div>
-
             </div>
         </form>
-
     </div>
 @stop

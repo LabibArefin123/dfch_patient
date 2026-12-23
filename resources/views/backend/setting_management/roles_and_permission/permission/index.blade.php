@@ -3,9 +3,9 @@
 @section('title', 'Permissions List')
 
 @section('adminlte_css')
+    <link rel="stylesheet" href="{{ asset('css/backend/setting_management/permission/index_page/permission_header.css') }}">
     {{-- Permission Generator --}}
-    <link rel="stylesheet"
-        href="{{ asset('css/backend/setting_management/permission/index_page/permission_generator.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/backend/setting_management/permission/index_page/permission_generator.css') }}">
     {{-- Permission Modal --}}
     <link rel="stylesheet" href="{{ asset('css/backend/setting_management/permission/index_page/permission_modal.css') }}">
     {{-- Permission Table --}}
@@ -13,27 +13,13 @@
     {{-- Permission Buttons --}}
     <link rel="stylesheet" href="{{ asset('css/backend/setting_management/permission/index_page/permission_buttons.css') }}">
     {{-- Permission Pagination --}}
-    <link rel="stylesheet"
-        href="{{ asset('css/backend/setting_management/permission/index_page/permission_pagination.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/backend/setting_management/permission/index_page/permission_pagination.css') }}">
     {{-- Permission Responsive --}}
     <link rel="stylesheet" href="{{ asset('css/backend/setting_management/permission/index_page/permission_resp.css') }}">
 @stop
 
-
-@section('content_header')
-    <div class="d-flex justify-content-between align-items-center">
-        <h1>Permissions List</h1>
-        @if (auth()->user()->hasRole('admin'))
-            <button type="button" id="delete-selected" class="btn btn-danger btn-sm">
-                <i class="fas fa-trash-alt me-1"></i>
-                Delete Selected
-            </button>
-        @endif
-    </div>
-@stop
-
 @section('content')
-
+    @include('backend.setting_management.roles_and_permission.permission.partials.index_page.header_part')
     {{-- Validation Errors --}}
     @if ($errors->any())
         <div class="alert alert-danger">
@@ -66,5 +52,31 @@
 @stop
 
 @section('js')
-    @include('backend.setting_management.roles_and_permission.permission.partials.index_page._permission_scripts')
+    {{--  Permission Generator Modules --}}
+    <script
+        src="{{ asset('js/backend/setting_management/permission/create_page/generator_core/generator_core_validation.js') }}">
+    </script>
+    <script
+        src="{{ asset('js/backend/setting_management/permission/create_page/generator_core/generator_core_render.js') }}">
+    </script>
+    <script
+        src="{{ asset('js/backend/setting_management/permission/create_page/generator_core/generator_core_selection.js') }}">
+    </script>
+    <script
+        src="{{ asset('js/backend/setting_management/permission/create_page/generator_core/generator_core_init.js') }}">
+    </script>
+
+    <script src="{{ asset('js/backend/setting_management/permission/create_page/generator-save.js') }}"></script>
+    <script src="{{ asset('js/backend/setting_management/permission/create_page/generator-ui.js') }}"></script>
+
+    {{--  Permission Table Modules --}}
+    <script src="{{ asset('js/backend/setting_management/permission/permission_table/permission_table_state.js') }}"></script>
+    <script src="{{ asset('js/backend/setting_management/permission/permission_table/permission_table_selection.js') }}"></script>
+    <script src="{{ asset('js/backend/setting_management/permission/permission_table/permission_table_shift.js') }}"></script>
+    <script src="{{ asset('js/backend/setting_management/permission/permission_table/permission_table_init.js') }}"></script>
+
+    {{-- Permission Bulk Delete Modules --}}
+    <script src="{{ asset('js/backend/setting_management/permission/bulk_delete/bulk_delete_ui.js') }}"></script>
+    <script src="{{ asset('js/backend/setting_management/permission/bulk_delete/bulk_delete_request.js') }}"></script>
+    <script src="{{ asset('js/backend/setting_management/permission/bulk_delete/bulk_delete_init.js') }}"></script>
 @stop

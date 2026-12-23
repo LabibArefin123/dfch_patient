@@ -9,7 +9,7 @@
     <link rel="stylesheet" href="{{ asset('css/backend/setting_management/roles/index_page/role_index_resp.css') }}">
 @stop
 
-@section('content_header')
+@section('content')
     <div class="role-index-heading">
         <div class="role-index-heading-content">
             <div class="role-index-heading-icon">
@@ -27,9 +27,6 @@
             <span>Create New Role</span>
         </a>
     </div>
-@stop
-
-@section('content')
     <div class="role-index-page">
 
         <div class="role-index-overview">
