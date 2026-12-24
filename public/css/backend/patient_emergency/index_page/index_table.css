@@ -1,0 +1,240 @@
+/* =========================================================
+   PATIENT EMERGENCY HISTORY - TABLE
+========================================================= */
+
+.emergency-table-container {
+    padding: 0 !important;
+}
+
+.emergency-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.emergency-table {
+    width: 100%;
+    min-width: 1050px;
+    margin-bottom: 0;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.emergency-table thead th {
+    padding: 14px 13px;
+    border: 0;
+    border-bottom: 1px solid #dfe6ed;
+    background: #f5f7fa;
+    color: #65758a;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.55px;
+    text-transform: uppercase;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+.emergency-table tbody td {
+    padding: 12px 13px;
+    border-top: 0;
+    border-bottom: 1px solid #edf0f4;
+    color: #435166;
+    font-size: 12px;
+    vertical-align: middle;
+}
+
+.emergency-table tbody tr {
+    transition: background 0.18s ease;
+}
+
+.emergency-table tbody tr:hover {
+    background: #f8fafc;
+}
+
+.emergency-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.emergency-table-index {
+    color: #8996a6;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.emergency-patient-photo {
+    width: 55px;
+    height: 55px;
+    object-fit: cover;
+    border: 2px solid #fff;
+    border-radius: 10px;
+    background: #f0f3f7;
+    box-shadow: 0 2px 7px rgba(20, 43, 60, 0.12);
+}
+
+.emergency-patient-code {
+    display: inline-flex;
+    padding: 5px 8px;
+    border: 1px solid #dfe7f0;
+    border-radius: 5px;
+    background: #f4f7fb;
+    color: #315d78;
+    font-family: Consolas, monospace;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.emergency-patient-name {
+    color: #26384b;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.emergency-reason {
+    min-width: 180px;
+    max-width: 300px;
+    color: #657286;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.emergency-reason-btn {
+    margin-left: 4px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #315d78;
+    font-size: 11px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.emergency-reason-btn:hover {
+    color: #142b3c;
+    text-decoration: underline;
+}
+
+.emergency-date {
+    color: #637286;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.emergency-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 6px 10px;
+    border: 1px solid transparent;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.emergency-status-danger {
+    border-color: #f1c6ca;
+    background: #fff0f1;
+    color: #c0394b;
+}
+
+.emergency-status-normal {
+    border-color: #c3e8d7;
+    background: #edfaf3;
+    color: #21845d;
+}
+
+.emergency-action-group {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    white-space: nowrap;
+}
+
+.emergency-action-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-height: 30px;
+    padding: 6px 9px;
+    border: 1px solid transparent;
+    border-radius: 5px;
+    font-size: 10px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.emergency-action-btn:hover {
+    transform: translateY(-1px);
+    text-decoration: none;
+}
+
+.emergency-action-show {
+    border-color: #c7e2ef;
+    background: #eff9fd;
+    color: #247a9d;
+}
+
+.emergency-action-show:hover {
+    border-color: #247a9d;
+    background: #247a9d;
+    color: #fff;
+}
+
+.emergency-action-edit {
+    border-color: #d2dcf4;
+    background: #f0f4ff;
+    color: #4567ad;
+}
+
+.emergency-action-edit:hover {
+    border-color: #4567ad;
+    background: #4567ad;
+    color: #fff;
+}
+
+.emergency-action-delete {
+    border-color: #f0c9cc;
+    background: #fff3f3;
+    color: #c0394b;
+    cursor: pointer;
+}
+
+.emergency-action-delete:hover {
+    border-color: #c0394b;
+    background: #c0394b;
+    color: #fff;
+}
+
+.emergency-empty-state {
+    padding: 55px 20px !important;
+    color: #8794a5 !important;
+    text-align: center;
+}
+
+.emergency-empty-state i {
+    display: block;
+    margin-bottom: 13px;
+    color: #bdc7d2;
+    font-size: 34px;
+}
+
+.emergency-empty-state strong {
+    display: block;
+    margin-bottom: 5px;
+    color: #536276;
+    font-size: 13px;
+}
+
+.emergency-empty-state span {
+    font-size: 11px;
+}
+
+.emergency-table-footer {
+    padding: 12px 18px;
+    border-top: 1px solid var(--emergency-border);
+    background: #fff;
+}

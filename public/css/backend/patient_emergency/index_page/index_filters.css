@@ -1,0 +1,73 @@
+/* =========================================================
+   PATIENT EMERGENCY HISTORY - FILTER PANEL
+========================================================= */
+
+.emergency-filter-panel {
+    padding: 20px;
+    border-bottom: 1px solid var(--emergency-border);
+    background: #fafbfd;
+}
+
+.emergency-filter-panel .form-group {
+    margin-bottom: 14px;
+}
+
+.emergency-filter-panel label {
+    display: block;
+    margin-bottom: 7px;
+    color: #425166;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.emergency-filter-panel label i {
+    margin-right: 5px;
+}
+
+.emergency-filter-panel .form-control {
+    height: 38px;
+    border: 1px solid #dce3eb;
+    border-radius: 6px;
+    background: #fff;
+    color: #344256;
+    font-size: 12px;
+    box-shadow: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.emergency-filter-panel .form-control:focus {
+    border-color: var(--emergency-blue);
+    box-shadow: 0 0 0 3px rgba(49, 93, 120, 0.09);
+}
+
+.emergency-filter-panel .form-control::placeholder {
+    color: #a0aab7;
+}
+
+.emergency-custom-date {
+    padding-top: 5px;
+    animation: emergencyFadeIn 0.2s ease;
+}
+
+.emergency-filter-loading {
+    padding: 20px;
+    color: var(--emergency-muted);
+    font-size: 12px;
+    text-align: center;
+}
+
+.emergency-filter-loading i {
+    color: var(--emergency-red);
+}
+
+@keyframes emergencyFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

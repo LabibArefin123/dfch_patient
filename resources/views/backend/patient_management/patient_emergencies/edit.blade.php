@@ -2,7 +2,7 @@
 
 @section('title', 'Edit Patient Emergency')
 
-@section('content_header')
+@section('content')
     <div class="d-flex justify-content-between align-items-center">
         <h3 class="mb-0">Edit Patient Emergency</h3>
 
@@ -16,10 +16,6 @@
             Back
         </a>
     </div>
-@stop
-
-@section('content')
-
     <div class="card">
         <div class="card-body">
 

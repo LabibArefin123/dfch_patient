@@ -26,8 +26,17 @@ class SecurityController extends Controller
         }
 
         $logs = $query->latest()->paginate(20);
+        $blockedAttempts = \App\Models\SecurityLog::query()
+            ->selectRaw('ip_address, attack_type, COUNT(*) as total')
+            ->groupBy('ip_address', 'attack_type')
+            ->get()
+            ->mapWithKeys(function ($item) {
+                return [
+                    $item->ip_address . '|' . $item->attack_type => $item->total
+                ];
+            });
 
-        return view('security_logs.index', compact('logs'));
+        return view('security_logs.index', compact('logs', 'blockedAttempts'));
     }
 
     /**

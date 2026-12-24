@@ -1,0 +1,173 @@
+/* =========================================================
+   PATIENT EMERGENCY HISTORY - PAGE HEADER
+========================================================= */
+
+.emergency-page {
+    --emergency-navy: #142b3c;
+    --emergency-deep: #0c1e2c;
+    --emergency-blue: #315d78;
+    --emergency-red: #dc4c55;
+    --emergency-green: #229b72;
+    --emergency-border: #e5eaf0;
+    --emergency-muted: #7b8797;
+    --emergency-text: #344256;
+
+    color: var(--emergency-text);
+    padding-bottom: 25px;
+}
+
+.emergency-page-header {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 23px 26px;
+    margin-bottom: 20px;
+    overflow: hidden;
+    border-radius: 12px;
+    background: linear-gradient(
+        115deg,
+        var(--emergency-deep),
+        var(--emergency-navy) 65%,
+        var(--emergency-blue)
+    );
+    box-shadow: 0 7px 22px rgba(12, 30, 44, 0.13);
+    color: #fff;
+}
+
+.emergency-page-header::after {
+    content: "";
+    position: absolute;
+    top: -95px;
+    right: 55px;
+    width: 190px;
+    height: 190px;
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    border-radius: 50%;
+    box-shadow:
+        0 0 0 20px rgba(255, 255, 255, 0.025),
+        0 0 0 42px rgba(255, 255, 255, 0.025);
+    pointer-events: none;
+}
+
+.emergency-page-header-content {
+    position: relative;
+    z-index: 1;
+}
+
+.emergency-page-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0 0 7px;
+    font-size: 23px;
+    font-weight: 700;
+    letter-spacing: -0.4px;
+}
+
+.emergency-page-title i {
+    color: #f0a0a4;
+    font-size: 25px;
+}
+
+.emergency-page-subtitle {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.72);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.emergency-header-actions {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.emergency-add-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 7px;
+    background: #fff;
+    color: var(--emergency-navy);
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.emergency-add-btn:hover {
+    transform: translateY(-2px);
+    background: #f2f5f8;
+    color: var(--emergency-deep);
+    text-decoration: none;
+    box-shadow: 0 5px 14px rgba(0, 0, 0, 0.13);
+}
+
+.emergency-add-btn i {
+    font-size: 11px;
+}
+
+.emergency-main-card {
+    overflow: hidden;
+    border: 1px solid var(--emergency-border);
+    border-radius: 11px;
+    background: #fff;
+    box-shadow: 0 4px 16px rgba(22, 34, 51, 0.045);
+}
+
+.emergency-main-card > .card-header {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--emergency-border);
+    background: #fff;
+}
+
+.emergency-card-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.emergency-card-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    color: var(--emergency-navy);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.emergency-card-title i {
+    color: var(--emergency-red);
+    font-size: 16px;
+}
+
+.emergency-filter-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 7px 13px;
+    border: 1px solid #f0c9cc;
+    border-radius: 6px;
+    background: #fff5f5;
+    color: #c43e49;
+    font-size: 11px;
+    font-weight: 700;
+    transition: all 0.2s ease;
+}
+
+.emergency-filter-btn:hover,
+.emergency-filter-btn.active {
+    border-color: var(--emergency-red);
+    background: var(--emergency-red);
+    color: #fff;
+}

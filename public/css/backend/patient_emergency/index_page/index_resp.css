@@ -1,0 +1,91 @@
+/* =========================================================
+   PATIENT EMERGENCY HISTORY - RESPONSIVE
+========================================================= */
+
+@media (max-width: 991.98px) {
+    .emergency-page-header {
+        padding: 20px;
+    }
+
+    .emergency-table {
+        min-width: 1000px;
+    }
+
+    .emergency-filter-panel {
+        padding: 16px;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .emergency-page-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 16px;
+        padding: 19px;
+    }
+
+    .emergency-page-title {
+        font-size: 20px;
+    }
+
+    .emergency-header-actions {
+        width: 100%;
+    }
+
+    .emergency-add-btn {
+        width: 100%;
+    }
+
+    .emergency-main-card > .card-header {
+        padding: 14px;
+    }
+
+    .emergency-card-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .emergency-filter-btn {
+        width: 100%;
+    }
+
+    .emergency-filter-panel {
+        padding: 15px;
+    }
+
+    .emergency-table {
+        min-width: 950px;
+    }
+
+    .emergency-table-footer {
+        padding: 12px;
+    }
+}
+
+@media (max-width: 480px) {
+    .emergency-page-title {
+        font-size: 18px;
+    }
+
+    .emergency-page-subtitle {
+        font-size: 11px;
+    }
+
+    .emergency-page-header::after {
+        right: -80px;
+    }
+
+    .emergency-card-title {
+        font-size: 13px;
+    }
+
+    .emergency-patient-photo {
+        width: 45px;
+        height: 45px;
+    }
+
+    .emergency-action-btn {
+        padding: 6px 8px;
+        font-size: 9px;
+    }
+}
