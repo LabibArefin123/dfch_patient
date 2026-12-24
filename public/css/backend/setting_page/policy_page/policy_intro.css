@@ -1,0 +1,86 @@
+.policy-intro {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 25px 28px;
+    margin-bottom: 22px;
+    overflow: hidden;
+    color: #ffffff;
+    background: linear-gradient(115deg, #183b5c, #245f88 65%, #327fa4);
+    border-radius: 14px;
+    box-shadow: 0 8px 22px rgba(27, 67, 99, 0.12);
+}
+
+.policy-intro::after {
+    content: "";
+    position: absolute;
+    width: 190px;
+    height: 190px;
+    right: 70px;
+    top: -110px;
+    border: 30px solid rgba(255, 255, 255, 0.055);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.policy-intro-icon {
+    width: 62px;
+    height: 62px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: #ffffff;
+    font-size: 27px;
+    background: rgba(255, 255, 255, 0.13);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 15px;
+}
+
+.policy-eyebrow {
+    display: block;
+    margin-bottom: 7px;
+    color: #8fd1f1;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+}
+
+.policy-intro-content h4 {
+    margin: 0 0 7px;
+    color: #ffffff;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.policy-intro-content p {
+    max-width: 650px;
+    margin: 0;
+    color: rgba(255, 255, 255, 0.76);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.policy-intro-status {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 13px;
+    margin-left: auto;
+    color: #e2f4ff;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 30px;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.policy-status-dot {
+    width: 7px;
+    height: 7px;
+    background: #70e2b0;
+    border-radius: 50%;
+}

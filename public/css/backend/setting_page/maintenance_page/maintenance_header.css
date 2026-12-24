@@ -1,0 +1,231 @@
+/* =========================================
+   PAGE HEADER
+========================================= */
+
+.maintenance-page {
+    padding-bottom: 28px;
+    color: #303b4d;
+}
+
+.maintenance-page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 8px 2px 23px;
+}
+
+.maintenance-breadcrumb {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 15px;
+    color: #929baa;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.maintenance-breadcrumb i {
+    color: #c4cad3;
+    font-size: 9px;
+}
+
+.maintenance-breadcrumb strong {
+    color: #344054;
+}
+
+.maintenance-title-area {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.maintenance-title-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 53px;
+    height: 53px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #fff0e4, #fbe2ce);
+    color: #c87839;
+    font-size: 21px;
+}
+
+.maintenance-title-area h3 {
+    margin: 0 0 5px;
+    color: #273549;
+    font-size: 23px;
+    font-weight: 750;
+    letter-spacing: -0.6px;
+}
+
+.maintenance-title-area p {
+    margin: 0;
+    color: #929baa;
+    font-size: 11px;
+}
+
+.maintenance-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.maintenance-header-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 12px;
+    border: 1px solid #f0e4d7;
+    border-radius: 8px;
+    background: #fff8f0;
+    color: #b8793e;
+    font-size: 10px;
+    font-weight: 750;
+}
+
+.maintenance-back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    border: 1px solid #e4e8ed;
+    border-radius: 8px;
+    background: #fff;
+    color: #475467;
+    font-size: 11px;
+    font-weight: 700;
+    text-decoration: none !important;
+    transition: 0.2s ease;
+}
+
+.maintenance-back-btn:hover {
+    border-color: #efc69f;
+    background: #fff9f3;
+    color: #ba7438;
+}
+
+/* =========================================
+   HERO
+========================================= */
+
+.maintenance-hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 240px;
+    overflow: hidden;
+    padding: 34px 40px;
+    margin-bottom: 25px;
+    border-radius: 15px;
+    transition: background 0.25s ease;
+}
+
+.maintenance-hero-live {
+    background: linear-gradient(115deg, #29364c, #3d506c 58%, #526c7e);
+    box-shadow: 0 9px 27px rgba(39, 55, 78, 0.13);
+}
+
+.maintenance-hero-active {
+    background: linear-gradient(115deg, #49352c, #78513b 58%, #a16d48);
+    box-shadow: 0 9px 27px rgba(112, 73, 47, 0.14);
+}
+
+.maintenance-hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 590px;
+}
+
+.maintenance-hero-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 16px;
+    color: #c5d4df;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.maintenance-status-pulse {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #76dfb0;
+    box-shadow: 0 0 0 4px rgba(118, 223, 176, 0.13);
+}
+
+.maintenance-hero-active .maintenance-status-pulse {
+    background: #ffc17e;
+    box-shadow: 0 0 0 4px rgba(255, 193, 126, 0.15);
+}
+
+.maintenance-hero-content h2 {
+    margin: 0 0 12px;
+    color: #fff;
+    font-size: 27px;
+    font-weight: 750;
+    letter-spacing: -0.7px;
+}
+
+.maintenance-hero-content > p {
+    max-width: 510px;
+    margin: 0;
+    color: #c5d0dc;
+    font-size: 11px;
+    line-height: 1.9;
+}
+
+.maintenance-hero-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 22px;
+    color: #d4e0e8;
+    font-size: 10px;
+}
+
+.maintenance-hero-meta i {
+    margin-right: 5px;
+}
+
+.maintenance-hero-status {
+    padding: 7px 10px;
+    border: 1px solid rgba(255, 255, 255, 0.17);
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.09);
+    color: #fff;
+    font-weight: 700;
+}
+
+/* =========================================
+   HERO DECORATION
+========================================= */
+
+.maintenance-hero::after {
+    position: absolute;
+    top: -130px;
+    right: -85px;
+    width: 390px;
+    height: 390px;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 50%;
+    content: "";
+}
+
+.maintenance-hero::before {
+    position: absolute;
+    top: -90px;
+    right: -45px;
+    width: 310px;
+    height: 310px;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 50%;
+    content: "";
+}

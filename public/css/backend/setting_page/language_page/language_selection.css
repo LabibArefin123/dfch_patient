@@ -1,0 +1,331 @@
+.language-settings-card {
+    margin-bottom: 22px;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid #e8edf3;
+    border-radius: 13px;
+    box-shadow: 0 4px 16px rgba(31, 45, 61, 0.04);
+}
+
+.language-settings-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 21px 24px;
+    border-bottom: 1px solid #edf0f4;
+}
+
+.language-settings-header .language-eyebrow {
+    margin-bottom: 6px;
+    color: #4784b2;
+}
+
+.language-settings-header h5 {
+    margin: 0 0 5px;
+    color: #293b50;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.language-settings-header p {
+    margin: 0;
+    color: #929eac;
+    font-size: 11px;
+}
+
+.language-settings-header-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 43px;
+    height: 43px;
+    color: #397bb0;
+    background: #edf5fc;
+    border-radius: 11px;
+    font-size: 19px;
+}
+
+.language-settings-body {
+    padding: 24px;
+}
+
+/* Messages */
+
+.language-success-message,
+.language-error-message {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 13px 15px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    font-size: 12px;
+}
+
+.language-success-message {
+    color: #21865b;
+    background: #eaf7f0;
+    border: 1px solid #d1ecdd;
+}
+
+.language-error-message {
+    align-items: flex-start;
+    color: #bf4e59;
+    background: #fceef0;
+    border: 1px solid #f3d9dc;
+}
+
+.language-error-message p {
+    margin: 0 0 4px;
+}
+
+.language-error-message p:last-child {
+    margin-bottom: 0;
+}
+
+/* Selection heading */
+
+.language-selection-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 17px;
+}
+
+.language-selection-heading h6 {
+    margin: 0;
+    color: #34465a;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.language-selection-heading span {
+    color: #929eac;
+    font-size: 10px;
+}
+
+/* Language cards */
+
+.language-options > div {
+    margin-bottom: 15px;
+}
+
+.language-option {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 235px;
+    padding: 21px;
+    margin: 0;
+    background: #fff;
+    border: 1px solid #e7ecf2;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.language-option:hover {
+    border-color: #9dbbd5;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 18px rgba(31, 45, 61, 0.06);
+}
+
+.language-option.selected {
+    background: #f5f9fe;
+    border: 2px solid #4385bd;
+    box-shadow: 0 5px 16px rgba(67, 133, 189, 0.09);
+}
+
+.language-option input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+.language-option:focus-within {
+    outline: 3px solid rgba(67, 133, 189, 0.2);
+    outline-offset: 3px;
+}
+
+.language-option-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 17px;
+}
+
+.language-flag {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    font-size: 21px;
+}
+
+.language-flag-en {
+    color: #397bc0;
+    background: #eaf3fc;
+}
+
+.language-flag-bn {
+    color: #29966c;
+    background: #e8f7f0;
+}
+
+.language-option-check {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 25px;
+    height: 25px;
+    color: transparent;
+    background: #f1f3f6;
+    border-radius: 50%;
+    font-size: 11px;
+    transition: all 0.2s ease;
+}
+
+.language-option.selected .language-option-check {
+    color: #fff;
+    background: #4385bd;
+}
+
+.language-option-content h5 {
+    margin: 0 0 5px;
+    color: #30445a;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.language-native {
+    display: block;
+    margin-bottom: 11px;
+    color: #4385bd;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.language-option-content p {
+    margin: 0;
+    color: #8491a1;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.language-option-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 17px;
+    border-top: 1px solid #edf0f4;
+}
+
+.language-code {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 34px;
+    padding: 5px 8px;
+    color: #64758a;
+    background: #edf1f5;
+    border-radius: 5px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.language-current {
+    color: #929eac;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.language-option.selected .language-current {
+    color: #397bb0;
+}
+
+/* Notice */
+
+.language-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    padding: 17px 19px;
+    margin-top: 10px;
+    background: #f0f6fc;
+    border: 1px solid #dce9f5;
+    border-left: 4px solid #4789bc;
+    border-radius: 9px;
+}
+
+.language-notice-icon {
+    padding-top: 2px;
+    color: #4789bc;
+    font-size: 19px;
+}
+
+.language-notice h6 {
+    margin: 0 0 6px;
+    color: #355b7d;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.language-notice p {
+    margin: 0;
+    color: #71869a;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+/* Footer */
+
+.language-form-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding-top: 23px;
+}
+
+.language-footer-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #929eac;
+    font-size: 10px;
+}
+
+.language-footer-info i {
+    color: #4789bc;
+    font-size: 13px;
+}
+
+.language-save-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 11px 21px;
+    color: #fff;
+    background: linear-gradient(135deg, #21875f, #269e70);
+    border: none;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.language-save-btn:hover {
+    color: #fff;
+    background: linear-gradient(135deg, #176e4b, #21875f);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 13px rgba(33, 135, 95, 0.2);
+}

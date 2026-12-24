@@ -1,0 +1,122 @@
+@media (max-width: 991.98px) {
+    .language-intro {
+        flex-wrap: wrap;
+    }
+
+    .language-intro-label {
+        margin-left: 82px;
+    }
+
+    .language-option {
+        min-height: 220px;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .language-page-header {
+        align-items: flex-start;
+        padding: 17px;
+    }
+
+    .language-header-left {
+        gap: 11px;
+    }
+
+    .language-header-icon {
+        width: 43px;
+        height: 43px;
+        font-size: 18px;
+    }
+
+    .language-header-left h3 {
+        font-size: 17px;
+    }
+
+    .language-header-left p {
+        font-size: 10px;
+        line-height: 1.5;
+    }
+
+    .language-back-btn {
+        padding: 9px 11px;
+        font-size: 11px;
+    }
+
+    .language-intro {
+        gap: 13px;
+        padding: 20px;
+    }
+
+    .language-intro-icon {
+        width: 49px;
+        height: 49px;
+        font-size: 21px;
+    }
+
+    .language-intro-content {
+        flex: 1;
+        min-width: 180px;
+    }
+
+    .language-intro-content h4 {
+        font-size: 16px;
+    }
+
+    .language-intro-label {
+        margin-left: 62px;
+    }
+
+    .language-settings-header {
+        padding: 18px;
+    }
+
+    .language-settings-body {
+        padding: 17px;
+    }
+
+    .language-option {
+        min-height: 210px;
+        padding: 17px;
+    }
+
+    .language-form-footer {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .language-save-btn {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .language-page-header {
+        flex-wrap: wrap;
+    }
+
+    .language-back-btn {
+        margin-left: auto;
+    }
+
+    .language-intro-label {
+        margin-left: 0;
+    }
+
+    .language-overview-card {
+        min-height: 95px;
+        padding: 15px;
+    }
+
+    .language-selection-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .language-option {
+        min-height: 205px;
+    }
+
+    .language-notice {
+        padding: 14px;
+    }
+}

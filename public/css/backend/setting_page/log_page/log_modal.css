@@ -1,0 +1,197 @@
+.log-details-modal .modal-dialog {
+    max-width: 950px;
+}
+
+.log-details-modal .modal-content {
+    overflow: hidden;
+    border: 0;
+    border-radius: 14px;
+    box-shadow: 0 20px 65px rgba(15, 30, 55, 0.2);
+}
+
+.log-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 24px;
+    border-bottom: 1px solid #edf0f4;
+    background: #fff;
+}
+
+.log-modal-title {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.log-modal-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 43px;
+    height: 43px;
+    border-radius: 11px;
+    background: #edf3ff;
+    color: #426ac1;
+    font-size: 18px;
+}
+
+.log-modal-title h5 {
+    margin: 0 0 5px;
+    color: #263449;
+    font-size: 16px;
+    font-weight: 750;
+}
+
+.log-modal-title p {
+    margin: 0;
+    color: #929baa;
+    font-size: 10px;
+}
+
+.log-modal-close {
+    width: 34px;
+    height: 34px;
+    border: 0;
+    border-radius: 7px;
+    background: #f3f5f8;
+    color: #7b8493;
+    transition: 0.2s;
+}
+
+.log-modal-close:hover {
+    background: #fff0f0;
+    color: #d74750;
+}
+
+.log-modal-body {
+    max-height: 65vh;
+    overflow-y: auto;
+    padding: 23px;
+    background: #fafbfd;
+}
+
+.log-modal-meta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 13px;
+    margin-bottom: 20px;
+}
+
+.log-modal-meta > div {
+    padding: 14px;
+    border: 1px solid #edf0f4;
+    border-radius: 9px;
+    background: #fff;
+}
+
+.log-modal-meta span {
+    display: block;
+    margin-bottom: 7px;
+    color: #929baa;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.log-modal-meta strong {
+    display: block;
+    color: #344054;
+    font-size: 12px;
+    word-break: break-word;
+}
+
+.log-detail-block {
+    overflow: hidden;
+    margin-bottom: 17px;
+    border: 1px solid #e9edf2;
+    border-radius: 9px;
+    background: #fff;
+}
+
+.log-detail-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 15px;
+    border-bottom: 1px solid #edf0f4;
+    color: #475467;
+    font-size: 11px;
+    font-weight: 750;
+}
+
+.log-copy-btn {
+    border: 0;
+    background: transparent;
+    color: #5277c8;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.log-detail-block pre {
+    max-height: 330px;
+    overflow: auto;
+    margin: 0;
+    padding: 17px;
+    background: #1d2939;
+    color: #d6e2f1;
+    font-family: Consolas, Monaco, monospace;
+    font-size: 11px;
+    line-height: 1.8;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.log-modal-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 15px 23px;
+    border-top: 1px solid #edf0f4;
+    background: #fff;
+}
+
+.log-modal-footer span {
+    color: #929baa;
+    font-size: 10px;
+}
+
+.log-modal-footer span i {
+    margin-right: 5px;
+    color: #426ac1;
+}
+
+.log-modal-done {
+    padding: 9px 18px;
+    border: 0;
+    border-radius: 7px;
+    background: #426ac1;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.log-modal-done:hover {
+    background: #3156a6;
+}
+
+@media (max-width: 575px) {
+    .log-modal-meta {
+        grid-template-columns: 1fr;
+    }
+
+    .log-modal-header,
+    .log-modal-body {
+        padding: 16px;
+    }
+
+    .log-modal-footer {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .log-details-modal .modal-dialog {
+        margin: 10px;
+    }
+}

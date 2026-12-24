@@ -1,0 +1,126 @@
+.log-filter-section {
+    padding: 20px 23px;
+    border-bottom: 1px solid #edf0f4;
+    background: #fbfcfe;
+}
+
+.log-filter-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 17px;
+}
+
+.log-filter-heading h6 {
+    margin: 0 0 5px;
+    color: #344054;
+    font-size: 13px;
+    font-weight: 750;
+}
+
+.log-filter-heading h6 i {
+    margin-right: 6px;
+    color: #5277c8;
+}
+
+.log-filter-heading span {
+    color: #929baa;
+    font-size: 10px;
+}
+
+.log-reset-btn {
+    border: 0;
+    background: transparent;
+    color: #5475ba;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.log-reset-btn:hover {
+    color: #294e9a;
+}
+
+.log-filter-form {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr 1fr auto;
+    align-items: end;
+    gap: 14px;
+}
+
+.log-filter-group label {
+    display: block;
+    margin-bottom: 7px;
+    color: #596579;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.log-filter-group .form-control {
+    height: 40px;
+    border: 1px solid #e1e6ee;
+    border-radius: 7px;
+    background: #fff;
+    color: #475467;
+    font-size: 12px;
+    box-shadow: none;
+}
+
+.log-filter-group .form-control:focus {
+    border-color: #7b9be1;
+    box-shadow: 0 0 0 3px rgba(74, 112, 194, 0.09);
+}
+
+.log-filter-group .form-control:disabled {
+    background: #f0f2f5;
+    cursor: not-allowed;
+}
+
+.log-filter-btn {
+    height: 40px;
+    padding: 0 19px;
+    border: 0;
+    border-radius: 7px;
+    background: #426ac1;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: 0.2s ease;
+}
+
+.log-filter-btn:hover {
+    background: #3156a6;
+}
+
+.log-filter-btn i {
+    margin-right: 5px;
+}
+
+@media (max-width: 767px) {
+    .log-filter-form {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .log-filter-action {
+        grid-column: 1 / -1;
+    }
+
+    .log-filter-btn {
+        width: 100%;
+    }
+}
+
+@media (max-width: 450px) {
+    .log-filter-form {
+        grid-template-columns: 1fr;
+    }
+
+    .log-filter-action {
+        grid-column: auto;
+    }
+
+    .log-filter-heading {
+        align-items: flex-start;
+    }
+}

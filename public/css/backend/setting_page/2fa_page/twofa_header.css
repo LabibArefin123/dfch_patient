@@ -1,0 +1,127 @@
+.twofa-page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 8px 2px 23px;
+}
+
+.twofa-breadcrumb {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 15px;
+    color: #929baa;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.twofa-breadcrumb i {
+    color: #c2c8d0;
+    font-size: 9px;
+}
+
+.twofa-breadcrumb strong {
+    color: #344054;
+}
+
+.twofa-title-area {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.twofa-title-icon {
+    width: 52px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #eaf1ff, #dce8ff);
+    color: #3567c8;
+    font-size: 21px;
+}
+
+.twofa-title-area h3 {
+    margin: 0 0 5px;
+    color: #202b3c;
+    font-size: 23px;
+    font-weight: 750;
+    letter-spacing: -0.5px;
+}
+
+.twofa-title-area p {
+    margin: 0;
+    color: #8993a2;
+    font-size: 12px;
+}
+
+.twofa-header-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.twofa-secure-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 13px;
+    border: 1px solid #dcefe5;
+    border-radius: 8px;
+    background: #f1faf5;
+    color: #238354;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.twofa-back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 15px;
+    border: 1px solid #e3e7ed;
+    border-radius: 8px;
+    background: #fff;
+    color: #475467;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none !important;
+    transition: 0.2s ease;
+}
+
+.twofa-back-btn:hover {
+    border-color: #b9cdf6;
+    background: #f6f9ff;
+    color: #3567c8;
+}
+
+@media (max-width: 767px) {
+    .twofa-page-header {
+        align-items: flex-start;
+    }
+
+    .twofa-header-right {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .twofa-title-area h3 {
+        font-size: 20px;
+    }
+}
+
+@media (max-width: 400px) {
+    .twofa-secure-badge {
+        font-size: 10px;
+        padding: 8px;
+    }
+
+    .twofa-back-btn {
+        padding: 8px 10px;
+        font-size: 10px;
+    }
+}

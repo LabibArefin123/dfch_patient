@@ -1,0 +1,76 @@
+
+/* =========================================
+   THEME INTRODUCTION
+========================================= */
+
+.theme-intro-card {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    overflow: hidden;
+    min-height: 160px;
+    margin-bottom: 22px;
+    padding: 28px 30px;
+    color: #ffffff;
+    background: linear-gradient(115deg, #37316f 0%, #6155b7 55%, #8172df 100%);
+    border-radius: 15px;
+    box-shadow: 0 8px 22px rgba(70, 60, 145, 0.13);
+}
+
+.theme-intro-content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 19px;
+    max-width: 700px;
+}
+
+.theme-intro-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 58px;
+    height: 58px;
+    flex-shrink: 0;
+    color: #ffffff;
+    font-size: 24px;
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 15px;
+}
+
+.theme-eyebrow {
+    display: block;
+    margin-bottom: 7px;
+    color: #d9d3ff;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.theme-intro-content h3 {
+    margin: 0 0 8px;
+    color: #ffffff;
+    font-size: 23px;
+    font-weight: 750;
+}
+
+.theme-intro-content p {
+    max-width: 570px;
+    margin: 0;
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.theme-intro-decoration {
+    position: absolute;
+    right: 35px;
+    bottom: -52px;
+    color: rgba(255, 255, 255, 0.09);
+    font-size: 185px;
+    transform: rotate(-15deg);
+    pointer-events: none;
+}

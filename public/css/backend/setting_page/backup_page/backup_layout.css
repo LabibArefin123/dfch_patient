@@ -1,0 +1,272 @@
+/* =========================================
+   MAIN CONTENT LAYOUT
+========================================= */
+
+.backup-content-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.65fr) minmax(285px, 0.85fr);
+    gap: 22px;
+    align-items: start;
+}
+
+.backup-main-column,
+.backup-sidebar {
+    min-width: 0;
+}
+
+.backup-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+}
+
+/* =========================================
+   SECTION HEADING
+========================================= */
+
+.backup-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 17px;
+}
+
+.backup-section-eyebrow {
+    display: block;
+    margin-bottom: 7px;
+    color: #26958b;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.3px;
+}
+
+.backup-section-heading h4 {
+    margin: 0 0 5px;
+    color: #28374a;
+    font-size: 18px;
+    font-weight: 750;
+}
+
+.backup-section-heading p {
+    margin: 0;
+    color: #929baa;
+    font-size: 11px;
+}
+
+.backup-operation-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 43px;
+    height: 43px;
+    border-radius: 12px;
+    background: #eaf6f4;
+    color: #22877e;
+    font-size: 17px;
+}
+
+/* =========================================
+   SIDEBAR CARDS
+========================================= */
+
+.backup-info-card,
+.backup-checklist-card {
+    padding: 20px;
+    border: 1px solid #e9edf1;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 3px 13px rgba(29, 45, 65, 0.035);
+}
+
+.backup-sidebar-heading {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding-bottom: 17px;
+    border-bottom: 1px solid #edf0f3;
+}
+
+.backup-sidebar-heading-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 39px;
+    height: 39px;
+    min-width: 39px;
+    border-radius: 10px;
+    background: #eaf5f4;
+    color: #21877e;
+    font-size: 15px;
+}
+
+.backup-sidebar-heading-icon.checklist-icon {
+    background: #f1edff;
+    color: #8167bd;
+}
+
+.backup-sidebar-heading h5 {
+    margin: 0 0 4px;
+    color: #344054;
+    font-size: 12px;
+    font-weight: 750;
+}
+
+.backup-sidebar-heading p {
+    margin: 0;
+    color: #98a1ae;
+    font-size: 10px;
+}
+
+/* =========================================
+   INFORMATION LIST
+========================================= */
+
+.backup-info-list {
+    padding-top: 5px;
+}
+
+.backup-info-item {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 13px 0;
+    border-bottom: 1px solid #f1f3f5;
+}
+
+.backup-info-item:last-child {
+    padding-bottom: 2px;
+    border-bottom: 0;
+}
+
+.backup-info-item-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
+    border-radius: 9px;
+    background: #f5f7fa;
+    color: #718093;
+    font-size: 13px;
+}
+
+.backup-info-item div {
+    min-width: 0;
+}
+
+.backup-info-item div span,
+.backup-info-item div strong {
+    display: block;
+}
+
+.backup-info-item div span {
+    margin-bottom: 4px;
+    color: #929baa;
+    font-size: 9px;
+}
+
+.backup-info-item div strong {
+    color: #344054;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+/* =========================================
+   CHECKLIST
+========================================= */
+
+.backup-checklist {
+    padding-top: 8px;
+}
+
+.backup-check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 9px 0;
+}
+
+.backup-check-item > span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    min-width: 18px;
+    border-radius: 50%;
+    background: #e8f6ee;
+    color: #269967;
+    font-size: 9px;
+}
+
+.backup-check-item p {
+    margin: 1px 0 0;
+    color: #697789;
+    font-size: 10px;
+    line-height: 1.7;
+}
+
+/* =========================================
+   SECURITY NOTICE
+========================================= */
+
+.backup-security-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 17px;
+    border: 1px solid #dcece7;
+    border-radius: 11px;
+    background: linear-gradient(135deg, #f2faf7, #f8fcfa);
+}
+
+.backup-security-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 37px;
+    height: 37px;
+    min-width: 37px;
+    border-radius: 10px;
+    background: #dff1e9;
+    color: #238767;
+    font-size: 15px;
+}
+
+.backup-security-card h6 {
+    margin: 2px 0 6px;
+    color: #28755d;
+    font-size: 11px;
+    font-weight: 750;
+}
+
+.backup-security-card p {
+    margin: 0;
+    color: #738c82;
+    font-size: 10px;
+    line-height: 1.8;
+}
+
+/* =========================================
+   PAGE FOOTER
+========================================= */
+
+.backup-page-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 16px 3px 0;
+    margin-top: 23px;
+    border-top: 1px solid #e9edf1;
+    color: #929baa;
+    font-size: 10px;
+}
+
+.backup-page-footer i {
+    margin-right: 5px;
+    color: #298e83;
+}

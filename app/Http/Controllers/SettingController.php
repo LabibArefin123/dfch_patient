@@ -9,6 +9,7 @@ use Carbon\Carbon;
 use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Facades\Mail;
 use Yajra\DataTables\Facades\DataTables;
+use Illuminate\Support\Facades\App;
 
 class SettingController extends Controller
 {
@@ -102,8 +103,8 @@ class SettingController extends Controller
     {
         // Get current timeout from config or database; default 15 sec
         $timeout = config('session.lifetime') ?? 0.25;
-
-        return view('backend.setting_management.setting_menu.security_setting.timeout', compact('timeout'));
+        $standardTimes = [0.25, 0.5, 1, 2, 5, 10, 15, 30, 60];
+        return view('backend.setting_management.setting_menu.security_setting.timeout', compact('timeout', 'standardTimes'));
     }
 
     // Update timeout
@@ -383,18 +384,29 @@ class SettingController extends Controller
 
     public function language()
     {
-        return view('backend.setting_management.setting_menu.language_setting.language');
+        $currentLanguage = session('app_locale', app()->getLocale());
+        $currentLanguage = in_array($currentLanguage, ['en', 'bn']) ? $currentLanguage : 'en';
+        return view('backend.setting_management.setting_menu.language_setting.language', compact('currentLanguage'));
     }
 
     public function updateLanguage(Request $request)
     {
-        $request->validate([
+        $validated = $request->validate([
             'app_language' => 'required|in:en,bn',
         ]);
 
-        session(['app_locale' => $request->app_language]);
+        $locale = $validated['app_language'];
 
-        return back()->with('success', 'Language updated successfully!');
+        // Save selected language in session
+        session()->put('app_locale', $locale);
+
+        // Apply language immediately
+        App::setLocale($locale);
+
+        return back()->with(
+            'success',
+            __('Language updated successfully!')
+        );
     }
 
     public function dateTime()

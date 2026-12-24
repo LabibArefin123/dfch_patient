@@ -1,0 +1,385 @@
+
+/* =========================================
+   CONTROL CARD
+========================================= */
+
+.maintenance-control-card,
+.maintenance-message-card {
+    padding: 21px;
+    margin-bottom: 17px;
+    border: 1px solid #e8edf1;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 3px 13px rgba(29, 45, 65, 0.035);
+}
+
+.maintenance-control-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid #edf0f3;
+}
+
+.maintenance-control-heading {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.maintenance-control-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 41px;
+    height: 41px;
+    min-width: 41px;
+    border-radius: 11px;
+    background: #fff0e4;
+    color: #bf7c42;
+    font-size: 16px;
+}
+
+.maintenance-control-heading h5 {
+    margin: 0 0 5px;
+    color: #344054;
+    font-size: 13px;
+    font-weight: 750;
+}
+
+.maintenance-control-heading p {
+    margin: 0;
+    color: #929baa;
+    font-size: 10px;
+}
+
+.maintenance-config-label {
+    padding: 6px 9px;
+    border-radius: 5px;
+    background: #f5f6f8;
+    color: #929baa;
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: 0.7px;
+}
+
+/* =========================================
+   CUSTOM SWITCH
+========================================= */
+
+.maintenance-toggle-area {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 21px 0;
+}
+
+.maintenance-toggle-information {
+    min-width: 0;
+}
+
+.maintenance-toggle-label {
+    display: block;
+    margin-bottom: 6px;
+    color: #344054;
+    font-size: 12px;
+    font-weight: 750;
+}
+
+.maintenance-toggle-information p {
+    margin: 0;
+    color: #929baa;
+    font-size: 10px;
+    line-height: 1.7;
+}
+
+.maintenance-switch {
+    position: relative;
+    display: inline-block;
+    width: 58px;
+    height: 31px;
+    min-width: 58px;
+    margin: 0;
+    cursor: pointer;
+}
+
+.maintenance-switch input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+.maintenance-switch-track {
+    position: absolute;
+    inset: 0;
+    border-radius: 30px;
+    background: #d1d6df;
+    transition: 0.25s ease;
+}
+
+.maintenance-switch-thumb {
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    width: 23px;
+    height: 23px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.17);
+    transition: 0.25s ease;
+}
+
+.maintenance-switch input:checked + .maintenance-switch-track {
+    background: linear-gradient(100deg, #c27c43, #e2a263);
+}
+
+.maintenance-switch input:checked + .maintenance-switch-track .maintenance-switch-thumb {
+    transform: translateX(27px);
+}
+
+.maintenance-switch input:focus-visible + .maintenance-switch-track {
+    outline: 3px solid rgba(194, 124, 67, 0.2);
+    outline-offset: 3px;
+}
+
+/* =========================================
+   CURRENT STATE
+========================================= */
+
+.maintenance-current-state {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 12px 13px;
+    border: 1px solid #edf0f3;
+    border-radius: 8px;
+    background: #fafbfd;
+}
+
+.maintenance-state-indicator {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #718092;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+}
+
+.maintenance-state-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+.state-dot-live {
+    background: #2ca873;
+    box-shadow: 0 0 0 4px rgba(44, 168, 115, 0.1);
+}
+
+.state-dot-active {
+    background: #d18b47;
+    box-shadow: 0 0 0 4px rgba(209, 139, 71, 0.12);
+}
+
+.maintenance-state-caption {
+    color: #929baa;
+    font-size: 9px;
+}
+
+/* =========================================
+   MESSAGE CARD
+========================================= */
+
+.maintenance-card-heading {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding-bottom: 18px;
+    margin-bottom: 19px;
+    border-bottom: 1px solid #edf0f3;
+}
+
+.maintenance-card-heading-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 41px;
+    height: 41px;
+    min-width: 41px;
+    border-radius: 11px;
+    background: #f0edfc;
+    color: #8269b8;
+    font-size: 16px;
+}
+
+.maintenance-card-heading h5 {
+    margin: 0 0 5px;
+    color: #344054;
+    font-size: 13px;
+    font-weight: 750;
+}
+
+.maintenance-card-heading p {
+    margin: 0;
+    color: #929baa;
+    font-size: 10px;
+}
+
+/* =========================================
+   FORM FIELDS
+========================================= */
+
+.maintenance-form-group {
+    width: 100%;
+}
+
+.maintenance-label-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 9px;
+}
+
+.maintenance-label-row label {
+    margin: 0;
+    color: #475467;
+    font-size: 11px;
+    font-weight: 750;
+}
+
+.maintenance-required-mark {
+    color: #d46c60;
+}
+
+.maintenance-field-hint {
+    color: #929baa;
+    font-size: 9px;
+}
+
+.maintenance-field-hint i {
+    margin-right: 4px;
+    color: #927cc0;
+}
+
+.maintenance-textarea {
+    min-height: 130px;
+    padding: 13px 14px;
+    border: 1px solid #e2e7ed;
+    border-radius: 8px;
+    background: #fcfdff;
+    color: #344054;
+    font-size: 11px;
+    line-height: 1.8;
+    box-shadow: none !important;
+    resize: vertical;
+    transition: 0.2s ease;
+}
+
+.maintenance-textarea::placeholder {
+    color: #b0b8c3;
+}
+
+.maintenance-textarea:focus {
+    border-color: #c4946d;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(196, 148, 109, 0.1) !important;
+}
+
+.maintenance-textarea.is-invalid {
+    border-color: #dc6b73;
+}
+
+.maintenance-input-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 10px;
+    color: #929baa;
+    font-size: 9px;
+}
+
+.maintenance-input-footer i {
+    margin-right: 4px;
+    color: #8b79b6;
+}
+
+/* =========================================
+   SAVE PANEL
+========================================= */
+
+.maintenance-save-panel {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 16px 18px;
+    border: 1px solid #ece8e2;
+    border-radius: 10px;
+    background: #fcfaf7;
+}
+
+.maintenance-save-information {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    max-width: 310px;
+    color: #8d887e;
+    font-size: 9px;
+    line-height: 1.7;
+}
+
+.maintenance-save-information i {
+    margin-top: 2px;
+    color: #bd8954;
+}
+
+.maintenance-save-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 41px;
+    padding: 10px 17px;
+    border: 0;
+    border-radius: 7px;
+    background: linear-gradient(105deg, #b8753d, #d49359);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 750;
+    box-shadow: 0 4px 10px rgba(184, 117, 61, 0.16);
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.maintenance-save-btn:hover {
+    background: linear-gradient(105deg, #a56330, #bf7c43);
+    color: #fff;
+    box-shadow: 0 6px 14px rgba(184, 117, 61, 0.22);
+    transform: translateY(-1px);
+}
+
+.maintenance-save-btn:active {
+    transform: translateY(0);
+}
+
+.maintenance-save-btn:focus-visible {
+    outline: 3px solid rgba(184, 117, 61, 0.25);
+    outline-offset: 3px;
+}
+
+.maintenance-save-btn:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}

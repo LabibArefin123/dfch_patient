@@ -1,0 +1,75 @@
+.timeout-page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 22px;
+    padding: 8px 2px;
+}
+
+.timeout-heading {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.timeout-heading-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    flex-shrink: 0;
+    color: #fff;
+    font-size: 23px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #263b59, #416b91);
+    box-shadow: 0 7px 18px rgba(38, 59, 89, 0.18);
+}
+
+.timeout-eyebrow {
+    display: block;
+    margin-bottom: 4px;
+    color: #66809c;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.timeout-heading h1 {
+    margin: 0;
+    color: #24364b;
+    font-size: 25px;
+    font-weight: 750;
+    letter-spacing: -0.5px;
+}
+
+.timeout-heading p {
+    margin: 5px 0 0;
+    color: #8492a4;
+    font-size: 13px;
+}
+
+.timeout-back-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 11px 17px;
+    color: #344b64;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none !important;
+    border: 1px solid #dce5ed;
+    border-radius: 9px;
+    background: #fff;
+    transition: all 0.2s ease;
+}
+
+.timeout-back-btn:hover {
+    color: #fff;
+    border-color: #344f6c;
+    background: #344f6c;
+    box-shadow: 0 5px 13px rgba(52, 79, 108, 0.17);
+    transform: translateY(-2px);
+}

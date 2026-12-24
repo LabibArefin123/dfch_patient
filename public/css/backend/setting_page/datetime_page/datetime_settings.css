@@ -1,0 +1,343 @@
+
+.datetime-settings-card {
+    margin-bottom: 22px;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid #e8edf3;
+    border-radius: 13px;
+    box-shadow: 0 4px 16px rgba(31, 45, 61, .04);
+}
+
+.datetime-settings-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 21px 24px;
+    border-bottom: 1px solid #edf0f4;
+}
+
+.datetime-settings-header .datetime-eyebrow {
+    margin-bottom: 6px;
+    color: #4784b2;
+}
+
+.datetime-settings-header h5 {
+    margin: 0 0 5px;
+    color: #293b50;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.datetime-settings-header p {
+    margin: 0;
+    color: #929eac;
+    font-size: 11px;
+}
+
+.datetime-settings-header-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 43px;
+    height: 43px;
+    color: #397bb0;
+    background: #edf5fc;
+    border-radius: 11px;
+    font-size: 19px;
+}
+
+.datetime-settings-body {
+    padding: 24px;
+}
+
+/* Messages */
+
+.datetime-success-message,
+.datetime-error-message {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 13px 15px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    font-size: 12px;
+}
+
+.datetime-success-message {
+    color: #21865b;
+    background: #eaf7f0;
+    border: 1px solid #d1ecdd;
+}
+
+.datetime-error-message {
+    align-items: flex-start;
+    color: #bf4e59;
+    background: #fceef0;
+    border: 1px solid #f3d9dc;
+}
+
+.datetime-error-message p {
+    margin: 0 0 4px;
+}
+
+.datetime-error-message p:last-child {
+    margin-bottom: 0;
+}
+
+/* Form sections */
+
+.datetime-form-section {
+    padding: 5px 0;
+}
+
+.datetime-section-heading {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-bottom: 20px;
+}
+
+.datetime-section-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    font-size: 17px;
+}
+
+.datetime-section-heading h6 {
+    margin: 0 0 5px;
+    color: #34465a;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.datetime-section-heading p {
+    margin: 0;
+    color: #929eac;
+    font-size: 11px;
+}
+
+.datetime-section-divider {
+    height: 1px;
+    margin: 23px 0;
+    background: #edf0f4;
+}
+
+/* Timezone field */
+
+.datetime-field-group {
+    padding-left: 55px;
+}
+
+.datetime-field-group label {
+    display: block;
+    margin-bottom: 9px;
+    color: #405166;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.datetime-required {
+    color: #dc5b65;
+}
+
+.datetime-select {
+    display: block;
+    width: 100%;
+    min-height: 44px;
+    padding: 9px 13px;
+    color: #405166;
+    background-color: #fff;
+    border: 1px solid #dfe6ee;
+    border-radius: 8px;
+    font-size: 12px;
+    outline: none;
+    transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.datetime-select:focus {
+    border-color: #4789bc;
+    box-shadow: 0 0 0 3px rgba(71, 137, 188, .12);
+}
+
+.datetime-field-group small {
+    display: block;
+    margin-top: 9px;
+    color: #929eac;
+    font-size: 10px;
+}
+
+.datetime-field-group small i {
+    margin-right: 4px;
+    color: #4789bc;
+}
+
+/* Date and time format options */
+
+.datetime-format-options > div {
+    margin-bottom: 12px;
+}
+
+.datetime-format-option {
+    display: block;
+    position: relative;
+    height: 100%;
+    margin: 0;
+    cursor: pointer;
+}
+
+.datetime-format-option input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+.datetime-format-option-content {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 91px;
+    padding: 17px 48px 17px 17px;
+    background: #fafbfd;
+    border: 1px solid #e7ecf2;
+    border-radius: 10px;
+    transition: all .25s ease;
+}
+
+.datetime-format-option:hover .datetime-format-option-content {
+    background: #f6f9fd;
+    border-color: #a9c5df;
+    transform: translateY(-2px);
+}
+
+.datetime-format-option input:checked + .datetime-format-option-content {
+    background: #f2f7fd;
+    border: 1.5px solid #4385bd;
+    box-shadow: 0 4px 12px rgba(67, 133, 189, .08);
+}
+
+.datetime-format-option input:focus-visible + .datetime-format-option-content {
+    outline: 3px solid rgba(67, 133, 189, .2);
+    outline-offset: 3px;
+}
+
+.datetime-format-check {
+    position: absolute;
+    top: 50%;
+    right: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    color: transparent;
+    background: #edf1f5;
+    border-radius: 50%;
+    font-size: 10px;
+    transform: translateY(-50%);
+    transition: all .2s ease;
+}
+
+.datetime-format-option input:checked + .datetime-format-option-content .datetime-format-check {
+    color: #fff;
+    background: #4385bd;
+}
+
+.datetime-format-preview {
+    display: block;
+    margin-bottom: 7px;
+    color: #34465a;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.datetime-format-code {
+    color: #929eac;
+    font-size: 10px;
+}
+
+/* Notice */
+
+.datetime-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    padding: 17px 19px;
+    margin-top: 24px;
+    background: #f0f6fc;
+    border: 1px solid #dce9f5;
+    border-left: 4px solid #4789bc;
+    border-radius: 9px;
+}
+
+.datetime-notice-icon {
+    padding-top: 2px;
+    color: #4789bc;
+    font-size: 19px;
+}
+
+.datetime-notice h6 {
+    margin: 0 0 6px;
+    color: #355b7d;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.datetime-notice p {
+    margin: 0;
+    color: #71869a;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+/* Footer */
+
+.datetime-form-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding-top: 23px;
+}
+
+.datetime-footer-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #929eac;
+    font-size: 10px;
+}
+
+.datetime-footer-info i {
+    color: #4789bc;
+    font-size: 13px;
+}
+
+.datetime-save-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 11px 21px;
+    color: #fff;
+    background: linear-gradient(135deg, #21875f, #269e70);
+    border: none;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all .25s ease;
+}
+
+.datetime-save-btn:hover {
+    color: #fff;
+    background: linear-gradient(135deg, #176e4b, #21875f);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 13px rgba(33, 135, 95, .2);
+}

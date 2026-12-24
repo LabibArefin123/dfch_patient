@@ -1,0 +1,105 @@
+
+/* =========================================
+   THEME PAGE HEADER
+========================================= */
+
+.theme-page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-bottom: 22px;
+    padding: 21px 24px;
+    background: #ffffff;
+    border: 1px solid #e8edf3;
+    border-radius: 14px;
+    box-shadow: 0 4px 18px rgba(30, 50, 80, 0.045);
+}
+
+.theme-header-left {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.theme-header-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+    flex-shrink: 0;
+    color: #ffffff;
+    font-size: 20px;
+    background: linear-gradient(135deg, #6558d3, #8976ed);
+    border-radius: 14px;
+    box-shadow: 0 5px 13px rgba(101, 88, 211, 0.2);
+}
+
+.theme-header-left h3 {
+    margin: 0 0 5px;
+    color: #26364b;
+    font-size: 21px;
+    font-weight: 750;
+}
+
+.theme-header-left p {
+    margin: 0;
+    color: #8793a4;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.theme-back-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 9px 15px;
+    color: #566579;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none !important;
+    background: #f5f7fa;
+    border: 1px solid #e7ebf1;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+}
+
+.theme-back-btn:hover {
+    color: #ffffff;
+    background: #6558d3;
+    border-color: #6558d3;
+    transform: translateY(-1px);
+}
+
+.theme-alert {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 17px;
+    padding: 13px 16px;
+    border-radius: 10px;
+    font-size: 13px;
+}
+
+.theme-alert-success {
+    color: #176b45;
+    background: #eaf8f0;
+    border: 1px solid #ccebd9;
+}
+
+.theme-alert-danger {
+    color: #a52b38;
+    background: #fff0f1;
+    border: 1px solid #f5d1d5;
+}
+
+.theme-alert > i {
+    margin-top: 2px;
+}
+
+.theme-alert ul {
+    padding-left: 18px;
+}

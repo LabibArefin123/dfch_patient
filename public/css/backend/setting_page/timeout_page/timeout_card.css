@@ -1,0 +1,219 @@
+.timeout-settings-card,
+.timeout-info-card,
+.timeout-tip-card {
+    border: 1px solid #e7edf3;
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 5px 18px rgba(36, 54, 75, 0.045);
+}
+
+.timeout-settings-card {
+    overflow: hidden;
+}
+
+.timeout-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 22px 25px;
+    border-bottom: 1px solid #edf1f5;
+}
+
+.timeout-card-heading {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.timeout-card-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+    color: #3e7298;
+    font-size: 17px;
+    border-radius: 12px;
+    background: #edf5fa;
+}
+
+.timeout-card-heading h3 {
+    margin: 0;
+    color: #2b3d51;
+    font-size: 15px;
+    font-weight: 750;
+}
+
+.timeout-card-heading p {
+    margin: 5px 0 0;
+    color: #91a0af;
+    font-size: 11px;
+}
+
+.timeout-config-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 10px;
+    color: #58748f;
+    font-size: 10px;
+    font-weight: 700;
+    border-radius: 7px;
+    background: #f0f5f9;
+    white-space: nowrap;
+}
+
+.timeout-card-body {
+    padding: 28px 25px 30px;
+}
+
+.timeout-card-footer {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 17px 25px;
+    border-top: 1px solid #edf1f5;
+    background: #f9fbfd;
+}
+
+.timeout-footer-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+    color: #299778;
+    font-size: 16px;
+}
+
+.timeout-card-footer strong {
+    display: block;
+    margin: 1px 0 4px;
+    color: #43576b;
+    font-size: 11px;
+    font-weight: 750;
+}
+
+.timeout-card-footer p {
+    margin: 0;
+    color: #94a0ad;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.timeout-info-card {
+    padding: 23px;
+}
+
+.timeout-info-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 43px;
+    height: 43px;
+    margin-bottom: 15px;
+    color: #fff;
+    font-size: 18px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #287e83, #45a99a);
+    box-shadow: 0 5px 12px rgba(40, 126, 131, 0.16);
+}
+
+.timeout-info-card h3 {
+    margin: 0 0 8px;
+    color: #304357;
+    font-size: 15px;
+    font-weight: 750;
+}
+
+.timeout-info-card > p {
+    margin: 0;
+    color: #8291a1;
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+.timeout-info-divider {
+    height: 1px;
+    margin: 20px 0;
+    background: #edf1f4;
+}
+
+.timeout-benefit {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    margin-bottom: 17px;
+}
+
+.timeout-benefit:last-child {
+    margin-bottom: 0;
+}
+
+.timeout-benefit-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    color: #428b8a;
+    font-size: 12px;
+    border-radius: 9px;
+    background: #edf7f5;
+}
+
+.timeout-benefit strong {
+    display: block;
+    margin: 1px 0 4px;
+    color: #506176;
+    font-size: 11px;
+    font-weight: 750;
+}
+
+.timeout-benefit small {
+    display: block;
+    color: #98a4b1;
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+.timeout-tip-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-top: 16px;
+    padding: 17px;
+    border-color: #f1e8d6;
+    background: #fffcf6;
+}
+
+.timeout-tip-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 33px;
+    height: 33px;
+    flex-shrink: 0;
+    color: #b98a39;
+    font-size: 14px;
+    border-radius: 9px;
+    background: #f8efd9;
+}
+
+.timeout-tip-card h4 {
+    margin: 1px 0 6px;
+    color: #7e6539;
+    font-size: 11px;
+    font-weight: 750;
+}
+
+.timeout-tip-card p {
+    margin: 0;
+    color: #a08d6c;
+    font-size: 10px;
+    line-height: 1.7;
+}

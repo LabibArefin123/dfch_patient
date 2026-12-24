@@ -1,0 +1,337 @@
+
+/* =========================================
+   HERO STATUS ILLUSTRATION
+========================================= */
+
+.maintenance-hero-visual {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 250px;
+    min-width: 250px;
+    height: 190px;
+}
+
+.maintenance-visual-orbit {
+    position: absolute;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 50%;
+}
+
+.maintenance-orbit-one {
+    width: 165px;
+    height: 165px;
+}
+
+.maintenance-orbit-two {
+    width: 225px;
+    height: 125px;
+    transform: rotate(-35deg);
+}
+
+.maintenance-visual-center {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 85px;
+    height: 85px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 25px;
+    background: rgba(255, 255, 255, 0.13);
+    color: #fff;
+    font-size: 35px;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.12);
+}
+
+.maintenance-visual-node {
+    position: absolute;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 11px;
+    background: rgba(255, 255, 255, 0.17);
+    color: #fff;
+    font-size: 13px;
+    backdrop-filter: blur(5px);
+}
+
+.maintenance-visual-node.node-one {
+    top: 7px;
+    right: 35px;
+}
+
+.maintenance-visual-node.node-two {
+    bottom: 15px;
+    right: 20px;
+}
+
+.maintenance-visual-node.node-three {
+    bottom: 25px;
+    left: 20px;
+}
+
+/* =========================================
+   SIDEBAR STATUS CARD
+========================================= */
+
+.maintenance-status-card {
+    overflow: hidden;
+    padding: 19px;
+    border: 1px solid #e8edf1;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 3px 13px rgba(29, 45, 65, 0.035);
+}
+
+.maintenance-status-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+}
+
+.maintenance-status-card-top > span {
+    color: #9aa3b0;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.maintenance-status-card-top > i {
+    color: #b6a18b;
+    font-size: 15px;
+}
+
+.maintenance-status-display {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    padding: 22px 12px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    text-align: center;
+    transition: 0.25s ease;
+}
+
+.status-display-live {
+    border-color: #dcefe5;
+    background: linear-gradient(145deg, #f1faf5, #f8fcf9);
+}
+
+.status-display-active {
+    border-color: #f0e1d2;
+    background: linear-gradient(145deg, #fff7ee, #fffaf5);
+}
+
+.maintenance-status-symbol {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 49px;
+    height: 49px;
+    margin-bottom: 13px;
+    border-radius: 15px;
+    font-size: 20px;
+}
+
+.status-display-live .maintenance-status-symbol {
+    background: #dff3e7;
+    color: #25945d;
+}
+
+.status-display-active .maintenance-status-symbol {
+    background: #f9e9d8;
+    color: #c17a3d;
+}
+
+.maintenance-status-display > span {
+    margin-bottom: 7px;
+    color: #929baa;
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.maintenance-status-display h4 {
+    margin: 0 0 7px;
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.status-display-live h4 {
+    color: #268456;
+}
+
+.status-display-active h4 {
+    color: #bd783e;
+}
+
+.maintenance-status-display p {
+    max-width: 220px;
+    margin: 0;
+    color: #929baa;
+    font-size: 10px;
+    line-height: 1.7;
+}
+
+/* =========================================
+   STATUS DETAILS
+========================================= */
+
+.maintenance-status-details {
+    padding-top: 12px;
+}
+
+.maintenance-status-details > div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 11px 0;
+    border-bottom: 1px solid #f0f2f5;
+}
+
+.maintenance-status-details > div:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+}
+
+.maintenance-status-details span {
+    color: #929baa;
+    font-size: 10px;
+}
+
+.maintenance-status-details strong {
+    color: #465468;
+    font-size: 10px;
+    font-weight: 750;
+    text-align: right;
+}
+
+/* =========================================
+   GUIDELINES
+========================================= */
+
+.maintenance-guidelines-card {
+    padding: 19px;
+    border: 1px solid #e9edf1;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 3px 13px rgba(29, 45, 65, 0.035);
+}
+
+.maintenance-guidelines-heading {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #edf0f3;
+}
+
+.maintenance-guidelines-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 39px;
+    height: 39px;
+    min-width: 39px;
+    border-radius: 10px;
+    background: #f4efff;
+    color: #8666be;
+    font-size: 15px;
+}
+
+.maintenance-guidelines-heading h5 {
+    margin: 0 0 4px;
+    color: #344054;
+    font-size: 12px;
+    font-weight: 750;
+}
+
+.maintenance-guidelines-heading p {
+    margin: 0;
+    color: #9aa3b0;
+    font-size: 10px;
+}
+
+.maintenance-guidelines-list {
+    padding-top: 8px;
+}
+
+.maintenance-guideline {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    padding: 10px 0;
+}
+
+.maintenance-guideline > span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 27px;
+    height: 25px;
+    min-width: 27px;
+    border-radius: 6px;
+    background: #f4f1fc;
+    color: #866bb8;
+    font-size: 9px;
+    font-weight: 800;
+}
+
+.maintenance-guideline p {
+    margin: 3px 0 0;
+    color: #758193;
+    font-size: 10px;
+    line-height: 1.7;
+}
+
+/* =========================================
+   SECURITY NOTE
+========================================= */
+
+.maintenance-security-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    padding: 16px;
+    border: 1px solid #f0e5d7;
+    border-radius: 10px;
+    background: #fffbf5;
+}
+
+.maintenance-security-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+    border-radius: 10px;
+    background: #f8eddd;
+    color: #b98348;
+    font-size: 14px;
+}
+
+.maintenance-security-note h6 {
+    margin: 2px 0 6px;
+    color: #9c7041;
+    font-size: 10px;
+    font-weight: 750;
+}
+
+.maintenance-security-note p {
+    margin: 0;
+    color: #998875;
+    font-size: 9px;
+    line-height: 1.8;
+}

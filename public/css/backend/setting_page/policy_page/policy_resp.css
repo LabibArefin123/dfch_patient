@@ -1,0 +1,119 @@
+@media (max-width: 991.98px) {
+    .policy-intro {
+        flex-wrap: wrap;
+    }
+
+    .policy-intro-status {
+        margin-left: 82px;
+    }
+
+    .policy-overview-card {
+        min-height: 100px;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .policy-page-header {
+        align-items: flex-start;
+        padding: 17px;
+    }
+
+    .policy-header-left {
+        gap: 11px;
+    }
+
+    .policy-header-left > .policy-header-icon {
+        width: 43px;
+        height: 43px;
+        font-size: 18px;
+    }
+
+    .policy-header-left h3 {
+        font-size: 17px;
+    }
+
+    .policy-header-left p {
+        font-size: 10px;
+        line-height: 1.5;
+    }
+
+    .policy-back-btn {
+        padding: 9px 11px;
+        font-size: 11px;
+    }
+
+    .policy-intro {
+        gap: 13px;
+        padding: 20px;
+    }
+
+    .policy-intro-icon {
+        width: 49px;
+        height: 49px;
+        font-size: 21px;
+    }
+
+    .policy-intro-content {
+        flex: 1;
+        min-width: 180px;
+    }
+
+    .policy-intro-content h4 {
+        font-size: 16px;
+    }
+
+    .policy-intro-status {
+        margin-left: 62px;
+    }
+
+    .policy-section-header {
+        padding: 18px;
+    }
+
+    .policy-list {
+        padding: 4px 17px;
+    }
+
+    .policy-item {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .policy-item-content {
+        flex-basis: calc(100% - 60px);
+    }
+
+    .policy-item-value {
+        margin-left: 55px;
+    }
+
+    .policy-security-note {
+        padding: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .policy-page-header {
+        flex-wrap: wrap;
+    }
+
+    .policy-back-btn {
+        margin-left: auto;
+    }
+
+    .policy-intro-status {
+        margin-left: 0;
+    }
+
+    .policy-overview-card {
+        padding: 15px;
+    }
+
+    .policy-item-content p {
+        font-size: 10px;
+    }
+
+    .policy-item-value {
+        margin-left: 0;
+    }
+}

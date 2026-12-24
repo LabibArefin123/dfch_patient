@@ -1,60 +1,85 @@
 @extends('adminlte::page')
 
-@section('title', 'Database Backup & Download')
+@section('title', 'Database Backup Center')
 
-@section('content_header')
-    <div class="d-flex justify-content-between align-items-center">
-        <h3>Database Backup & Download</h3>
-        <a href="{{ route('settings.index') }}" class="btn btn-sm btn-warning d-flex align-items-center gap-1 back-btn">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-arrow-left"
-                viewBox="0 0 16 16">
-                <path fill-rule="evenodd" d="M15 8a.5.5 0 0 1-.5.5H2.707l4.147
-                            4.146a.5.5 0 0 1-.708.708l-5-5a.5.5
-                            0 0 1 0-.708l5-5a.5.5 0 0 1
-                            .708.708L2.707 7.5H14.5A.5.5
-                            0 0 1 15 8z" />
-            </svg>
-            Go Back
-        </a>
-    </div>
+@section('adminlte_css')
+    <link rel="stylesheet" href="{{ asset('css/backend/setting_page/backup_page/backup_header.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/backend/setting_page/backup_page/backup_layout.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/backend/setting_page/backup_page/backup_panel.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/backend/setting_page/backup_page/backup_resp.css') }}">
 @stop
 
 @section('content')
+    <div class="backup-page">
+        {{-- Page Header --}}
+        @include('backend.setting_management.setting_menu.partial_pages.backup_page.header_part')
+        {{-- Backup Hero --}}
+        @include('backend.setting_management.setting_menu.partial_pages.backup_page.part_1')
+        {{-- Main Content --}}
+        <div class="backup-content-grid">
+            {{-- Backup Generation --}}
+            <div class="backup-main-column">
+                @include('backend.setting_management.setting_menu.partial_pages.backup_page.part_2_a')
 
-    <div class="row justify-content-center">
-        <div class="col-md-12">
-            <div class="card shadow">
-                <div class="card-body">
+                {{-- Flash Messages --}}
+                @if (session('success'))
+                    <div class="backup-alert backup-alert-success">
+                        <span class="backup-alert-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </span>
 
-                    <p class="mb-3">
-                        Click the button below to generate a full backup of your database.
-                        The system will export a downloadable <strong>.sql</strong> file.
-                    </p>
+                        <div>
+                            <strong>Operation Successful</strong>
+                            <p>{{ session('success') }}</p>
+                        </div>
+                    </div>
+                @endif
 
-                    {{-- Success/Error Messages --}}
-                    @if (session('success'))
-                        <div class="alert alert-success">{{ session('success') }}</div>
-                    @endif
-                    @if (session('error'))
-                        <div class="alert alert-danger">{{ session('error') }}</div>
-                    @endif
+                @if (session('error'))
+                    <div class="backup-alert backup-alert-danger">
+                        <span class="backup-alert-icon">
+                            <i class="fas fa-exclamation-circle"></i>
+                        </span>
 
-                    <form action="{{ route('settings.database.backup.download') }}" method="POST">
-                        @csrf
+                        <div>
+                            <strong>Backup Operation Failed</strong>
+                            <p>{{ session('error') }}</p>
+                        </div>
+                    </div>
+                @endif
 
-                        <button type="submit" class="btn btn-primary btn-lg d-flex gap-2 align-items-center">
-                            <i class="fas fa-download"></i> Download Database Backup
-                        </button>
-                    </form>
+                @if ($errors->any())
+                    <div class="backup-alert backup-alert-danger">
+                        <span class="backup-alert-icon">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </span>
 
-                    <small class="text-muted d-block mt-3">
-                        Backup file name includes date & time for easy identification.<br>
-                        Format: <strong>your_dbname_backup_YYYY-MM-DD_HH-MM-SS.sql</strong>
-                    </small>
+                        <div>
+                            <strong>Please Check Your Request</strong>
 
-                </div>
+                            @foreach ($errors->all() as $error)
+                                <p>{{ $error }}</p>
+                            @endforeach
+                        </div>
+                    </div>
+                @endif
+                @include('backend.setting_management.setting_menu.partial_pages.backup_page.part_2_b')
+                {{-- File Naming --}}
+                @include('backend.setting_management.setting_menu.partial_pages.backup_page.part_2_c')
+            </div>
+
+            {{-- Sidebar --}}
+            <div class="backup-sidebar">
+                {{-- Backup Information --}}
+                @include('backend.setting_management.setting_menu.partial_pages.backup_page.part_3_a')
+                {{-- Preparation Checklist --}}
+                @include('backend.setting_management.setting_menu.partial_pages.backup_page.part_3_b')
+                {{-- Security Notice --}}
+                @include('backend.setting_management.setting_menu.partial_pages.backup_page.part_3_c')
             </div>
         </div>
-    </div>
 
+        {{-- Footer Note --}}
+        @include('backend.setting_management.setting_menu.partial_pages.backup_page.part_4')
+    </div>
 @stop

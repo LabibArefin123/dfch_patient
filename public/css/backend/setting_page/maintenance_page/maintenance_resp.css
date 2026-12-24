@@ -1,0 +1,266 @@
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1100px) {
+    .maintenance-content-grid {
+        grid-template-columns: minmax(0, 1.4fr) minmax(260px, 0.9fr);
+        gap: 16px;
+    }
+
+    .maintenance-hero {
+        padding: 30px;
+    }
+
+    .maintenance-hero-visual {
+        transform: scale(0.85);
+        transform-origin: center right;
+    }
+
+    .maintenance-hero-content {
+        max-width: 470px;
+    }
+}
+
+/* =========================================
+   SMALL DESKTOP / TABLET
+========================================= */
+
+@media (max-width: 900px) {
+    .maintenance-content-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .maintenance-sidebar {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: start;
+    }
+
+    .maintenance-security-note {
+        grid-column: 1 / -1;
+    }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 767px) {
+    .maintenance-page-header {
+        align-items: flex-start;
+    }
+
+    .maintenance-header-actions {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .maintenance-title-area h3 {
+        font-size: 20px;
+    }
+
+    .maintenance-hero {
+        min-height: auto;
+        padding: 27px 23px;
+    }
+
+    .maintenance-hero-content {
+        max-width: 100%;
+    }
+
+    .maintenance-hero-content h2 {
+        font-size: 23px;
+    }
+
+    .maintenance-hero-visual {
+        display: none;
+    }
+
+    .maintenance-hero-content > p {
+        font-size: 10px;
+    }
+
+    .maintenance-sidebar {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 575px) {
+    .maintenance-page-header {
+        gap: 15px;
+        padding-bottom: 18px;
+    }
+
+    .maintenance-title-area {
+        gap: 10px;
+    }
+
+    .maintenance-title-icon {
+        width: 45px;
+        height: 45px;
+        min-width: 45px;
+        font-size: 18px;
+    }
+
+    .maintenance-title-area h3 {
+        font-size: 17px;
+    }
+
+    .maintenance-title-area p {
+        font-size: 10px;
+        line-height: 1.6;
+    }
+
+    .maintenance-header-actions {
+        gap: 7px;
+    }
+
+    .maintenance-header-badge,
+    .maintenance-back-btn {
+        padding: 8px 9px;
+        font-size: 9px;
+    }
+
+    .maintenance-hero {
+        padding: 23px 19px;
+        border-radius: 12px;
+    }
+
+    .maintenance-hero-content h2 {
+        font-size: 21px;
+    }
+
+    .maintenance-hero-meta {
+        gap: 8px;
+        font-size: 9px;
+    }
+
+    .maintenance-section-heading h4 {
+        font-size: 15px;
+    }
+
+    .maintenance-section-heading p {
+        font-size: 9px;
+        line-height: 1.6;
+    }
+
+    .maintenance-control-card,
+    .maintenance-message-card {
+        padding: 17px;
+    }
+
+    .maintenance-control-header {
+        align-items: flex-start;
+    }
+
+    .maintenance-config-label {
+        font-size: 7px;
+    }
+
+    .maintenance-toggle-area {
+        gap: 9px;
+    }
+
+    .maintenance-toggle-information p {
+        max-width: 230px;
+    }
+
+    .maintenance-switch {
+        transform: scale(0.92);
+        transform-origin: center right;
+    }
+
+    .maintenance-current-state {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .maintenance-save-panel {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .maintenance-save-information {
+        max-width: 100%;
+    }
+
+    .maintenance-save-btn {
+        width: 100%;
+    }
+
+    .maintenance-sidebar {
+        grid-template-columns: 1fr;
+    }
+
+    .maintenance-security-note {
+        grid-column: auto;
+    }
+
+    .maintenance-page-footer {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+/* =========================================
+   EXTRA SMALL DEVICES
+========================================= */
+
+@media (max-width: 380px) {
+    .maintenance-header-actions {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .maintenance-header-badge,
+    .maintenance-back-btn {
+        justify-content: center;
+    }
+
+    .maintenance-control-heading h5,
+    .maintenance-card-heading h5 {
+        font-size: 11px;
+    }
+
+    .maintenance-control-heading p,
+    .maintenance-card-heading p {
+        font-size: 9px;
+    }
+
+    .maintenance-config-label {
+        padding: 5px;
+        letter-spacing: 0;
+    }
+
+    .maintenance-status-details > div {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .maintenance-status-details strong {
+        text-align: left;
+    }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .maintenance-hero,
+    .maintenance-switch-track,
+    .maintenance-switch-thumb,
+    .maintenance-save-btn {
+        transition: none !important;
+    }
+
+    .maintenance-save-btn:hover {
+        transform: none;
+    }
+}

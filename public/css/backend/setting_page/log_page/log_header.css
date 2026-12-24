@@ -1,0 +1,114 @@
+.log-page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    padding: 8px 2px 22px;
+}
+
+.log-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+    color: #929baa;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.log-breadcrumb i {
+    font-size: 9px;
+    color: #c2c8d0;
+}
+
+.log-breadcrumb strong {
+    color: #344054;
+}
+
+.log-title-area {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.log-title-icon {
+    width: 52px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #eaf1ff, #dce8ff);
+    color: #3567c8;
+    font-size: 21px;
+}
+
+.log-title-area h3 {
+    margin: 0 0 5px;
+    font-size: 23px;
+    font-weight: 750;
+    color: #202b3c;
+    letter-spacing: -0.5px;
+}
+
+.log-title-area p {
+    margin: 0;
+    color: #8993a2;
+    font-size: 12px;
+}
+
+.log-header-right {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.log-secure-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 13px;
+    border: 1px solid #dcefe5;
+    border-radius: 8px;
+    background: #f1faf5;
+    color: #238354;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.log-back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 15px;
+    border: 1px solid #e3e7ed;
+    border-radius: 8px;
+    background: #fff;
+    color: #475467;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none !important;
+    transition: 0.2s ease;
+}
+
+.log-back-btn:hover {
+    color: #3567c8;
+    border-color: #b9cdf6;
+    background: #f6f9ff;
+}
+
+@media (max-width: 767px) {
+    .log-page-header {
+        align-items: flex-start;
+    }
+
+    .log-header-right {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .log-title-area h3 {
+        font-size: 20px;
+    }
+}

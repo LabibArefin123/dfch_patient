@@ -1,0 +1,92 @@
+.policy-overview-row {
+    margin-bottom: 8px;
+}
+
+.policy-overview-row > div {
+    margin-bottom: 14px;
+}
+
+.policy-overview-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    height: 100%;
+    min-height: 112px;
+    padding: 19px;
+    background: #ffffff;
+    border: 1px solid #e9edf3;
+    border-radius: 12px;
+    box-shadow: 0 3px 13px rgba(31, 45, 61, 0.035);
+    transition: all 0.25s ease;
+}
+
+.policy-overview-card:hover {
+    transform: translateY(-3px);
+    border-color: #cbdbea;
+    box-shadow: 0 8px 20px rgba(31, 45, 61, 0.07);
+}
+
+.policy-overview-icon,
+.policy-item-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border-radius: 11px;
+}
+
+.policy-overview-icon {
+    width: 49px;
+    height: 49px;
+    font-size: 20px;
+}
+
+.policy-overview-card span {
+    display: block;
+    margin-bottom: 5px;
+    color: #8793a3;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.policy-overview-card h3 {
+    margin: 0 0 4px;
+    color: #28394d;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.policy-overview-card small {
+    color: #a0aab7;
+    font-size: 10px;
+}
+
+.icon-blue {
+    color: #397bc0;
+    background: #eaf3fc;
+}
+
+.icon-purple {
+    color: #8664c5;
+    background: #f1edfb;
+}
+
+.icon-orange {
+    color: #dc9840;
+    background: #fff4e6;
+}
+
+.icon-green {
+    color: #299d70;
+    background: #e8f7f0;
+}
+
+.icon-teal {
+    color: #239e9b;
+    background: #e7f7f6;
+}
+
+.icon-red {
+    color: #d65e67;
+    background: #fcecee;
+}

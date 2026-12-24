@@ -2,8 +2,7 @@
 
     <div class="card-header">
         <button class="setting-section-header w-100 border-0 bg-transparent" type="button" data-bs-toggle="collapse"
-            data-bs-toggle="collapse" data-bs-target="#logSettings" role="button" aria-expanded="false"
-            aria-controls="logSettings">
+            data-bs-target="#logSettings" role="button" aria-expanded="false" aria-controls="logSettings">
 
             <div class="setting-section-title">
                 <span class="setting-section-label">MONITORING & DIAGNOSTICS</span>
@@ -23,6 +22,7 @@
 
             <ul class="list-group setting-list">
 
+                {{-- Error Log Viewer --}}
                 <li class="list-group-item">
                     <a href="{{ route('settings.logs') }}" class="setting-item-link">
 
@@ -41,8 +41,8 @@
                     </a>
                 </li>
 
+                
             </ul>
-
         </div>
     </div>
 </div>

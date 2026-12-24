@@ -1,0 +1,263 @@
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1100px) {
+
+    .backup-content-grid {
+        grid-template-columns: minmax(0, 1.4fr) minmax(260px, 0.9fr);
+        gap: 16px;
+    }
+
+    .backup-hero {
+        padding: 30px;
+    }
+
+    .backup-hero-content {
+        max-width: 480px;
+    }
+
+    .backup-hero-content h2 {
+        font-size: 25px;
+    }
+
+    .backup-hero-visual {
+        transform: scale(0.85);
+        transform-origin: center right;
+    }
+}
+
+/* =========================================
+   MOBILE / SMALL TABLET
+========================================= */
+
+@media (max-width: 767px) {
+
+    .backup-page-header {
+        align-items: flex-start;
+    }
+
+    .backup-header-actions {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .backup-title-area h3 {
+        font-size: 20px;
+    }
+
+    .backup-hero {
+        min-height: auto;
+        padding: 27px 23px;
+    }
+
+    .backup-hero-content {
+        max-width: 100%;
+    }
+
+    .backup-hero-content h2 {
+        font-size: 24px;
+    }
+
+    .backup-hero-visual {
+        display: none;
+    }
+
+    .backup-hero-features {
+        gap: 12px;
+    }
+
+    .backup-content-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .backup-sidebar {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: start;
+    }
+
+    .backup-security-card {
+        grid-column: 1 / -1;
+    }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 575px) {
+
+    .backup-page-header {
+        gap: 15px;
+        padding-bottom: 18px;
+    }
+
+    .backup-title-icon {
+        width: 45px;
+        height: 45px;
+        min-width: 45px;
+        border-radius: 12px;
+        font-size: 18px;
+    }
+
+    .backup-title-area {
+        gap: 10px;
+    }
+
+    .backup-title-area h3 {
+        font-size: 18px;
+    }
+
+    .backup-title-area p {
+        font-size: 10px;
+        line-height: 1.6;
+    }
+
+    .backup-header-actions {
+        gap: 7px;
+    }
+
+    .backup-header-badge,
+    .backup-back-btn {
+        padding: 8px 9px;
+        font-size: 9px;
+    }
+
+    .backup-hero {
+        padding: 24px 19px;
+        border-radius: 12px;
+    }
+
+    .backup-hero-content h2 {
+        font-size: 22px;
+    }
+
+    .backup-hero-content > p {
+        font-size: 11px;
+    }
+
+    .backup-hero-features {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .backup-section-heading h4 {
+        font-size: 16px;
+    }
+
+    .backup-section-heading p {
+        max-width: 270px;
+        line-height: 1.6;
+    }
+
+    .backup-generation-card {
+        padding: 19px 16px;
+    }
+
+    .backup-generation-card h5 {
+        font-size: 15px;
+    }
+
+    .backup-generation-description {
+        font-size: 10px;
+    }
+
+    .backup-file-preview {
+        padding: 11px;
+        gap: 9px;
+    }
+
+    .backup-file-icon {
+        width: 36px;
+        height: 36px;
+        min-width: 36px;
+    }
+
+    .backup-file-information strong {
+        font-size: 10px;
+    }
+
+    .backup-file-information span {
+        font-size: 9px;
+    }
+
+    .backup-download-btn {
+        min-height: 46px;
+        padding: 10px;
+        font-size: 10px;
+    }
+
+    .backup-filename-card {
+        padding: 15px;
+    }
+
+    .backup-sidebar {
+        grid-template-columns: 1fr;
+    }
+
+    .backup-security-card {
+        grid-column: auto;
+    }
+
+    .backup-page-footer {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+/* =========================================
+   EXTRA SMALL DEVICES
+========================================= */
+
+@media (max-width: 380px) {
+
+    .backup-header-actions {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .backup-header-badge,
+    .backup-back-btn {
+        justify-content: center;
+    }
+
+    .backup-generation-top {
+        align-items: flex-start;
+    }
+
+    .backup-ready-status {
+        font-size: 8px;
+    }
+
+    .backup-file-extension {
+        font-size: 8px;
+        padding: 5px;
+    }
+
+    .backup-filename-code {
+        padding: 8px;
+    }
+
+    .backup-filename-code code {
+        font-size: 9px;
+    }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .backup-download-btn,
+    .backup-back-btn {
+        transition: none;
+    }
+
+    .backup-download-btn:hover {
+        transform: none;
+    }
+}

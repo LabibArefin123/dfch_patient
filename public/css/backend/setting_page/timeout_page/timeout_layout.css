@@ -1,0 +1,137 @@
+.timeout-page {
+    padding-bottom: 28px;
+    color: #344256;
+}
+
+.timeout-hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 225px;
+    overflow: hidden;
+    padding: 34px 42px;
+    margin-bottom: 24px;
+    color: #fff;
+    border-radius: 16px;
+    background: linear-gradient(115deg, #1d3048 0%, #294d6d 58%, #386c8d 100%);
+    box-shadow: 0 10px 25px rgba(32, 57, 81, 0.14);
+}
+
+.timeout-hero::before,
+.timeout-hero::after {
+    position: absolute;
+    content: "";
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.timeout-hero::before {
+    width: 340px;
+    height: 340px;
+    top: -210px;
+    right: 80px;
+}
+
+.timeout-hero::after {
+    width: 430px;
+    height: 430px;
+    right: -150px;
+    bottom: -300px;
+}
+
+.timeout-hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 680px;
+}
+
+.timeout-hero-label {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 15px;
+    color: #c4d8e8;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.6px;
+}
+
+.timeout-live-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #70d9b2;
+    box-shadow: 0 0 0 4px rgba(112, 217, 178, 0.13);
+}
+
+.timeout-hero h2 {
+    margin: 0 0 11px;
+    color: #fff;
+    font-size: 27px;
+    font-weight: 750;
+    letter-spacing: -0.5px;
+}
+
+.timeout-hero-content > p {
+    max-width: 590px;
+    margin: 0;
+    color: #c6d4e1;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.timeout-hero-features {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-top: 22px;
+}
+
+.timeout-hero-features span {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: #e0eaf2;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.timeout-hero-features i {
+    color: #83d7c0;
+}
+
+.timeout-content-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.65fr) minmax(270px, 0.85fr);
+    align-items: start;
+    gap: 22px;
+}
+
+.timeout-main-column,
+.timeout-sidebar {
+    min-width: 0;
+}
+
+.timeout-page-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 23px;
+    padding: 15px 4px 0;
+    color: #91a0b0;
+    font-size: 11px;
+    border-top: 1px solid #e8edf2;
+}
+
+.timeout-page-footer span:first-child {
+    color: #64778c;
+    font-weight: 700;
+}
+
+.timeout-page-footer i {
+    margin-right: 6px;
+    color: #3e9b83;
+}

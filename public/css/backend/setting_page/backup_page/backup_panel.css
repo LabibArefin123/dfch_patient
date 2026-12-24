@@ -1,0 +1,305 @@
+/* =========================================
+   GENERATION CARD
+========================================= */
+
+.backup-generation-card {
+    padding: 25px;
+    border: 1px solid #e7ecef;
+    border-radius: 13px;
+    background: #fff;
+    box-shadow: 0 4px 17px rgba(29, 45, 65, 0.04);
+}
+
+.backup-generation-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.backup-generation-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 49px;
+    height: 49px;
+    border: 1px solid #d9efea;
+    border-radius: 13px;
+    background: linear-gradient(135deg, #eaf8f4, #dff2eb);
+    color: #218a75;
+    font-size: 20px;
+}
+
+.backup-ready-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 10px;
+    border: 1px solid #dcefe4;
+    border-radius: 20px;
+    background: #f0faf4;
+    color: #27865a;
+    font-size: 9px;
+    font-weight: 750;
+}
+
+.backup-ready-status span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #36ae76;
+}
+
+.backup-generation-card h5 {
+    margin: 0 0 9px;
+    color: #29394d;
+    font-size: 17px;
+    font-weight: 750;
+}
+
+.backup-generation-description {
+    max-width: 520px;
+    margin: 0;
+    color: #8590a0;
+    font-size: 11px;
+    line-height: 1.9;
+}
+
+/* =========================================
+   FILE PREVIEW
+========================================= */
+
+.backup-file-preview {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px;
+    margin-top: 23px;
+    border: 1px solid #e9edf2;
+    border-radius: 9px;
+    background: #fafbfd;
+}
+
+.backup-file-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    border-radius: 10px;
+    background: #edf2ff;
+    color: #5276c5;
+    font-size: 18px;
+}
+
+.backup-file-information {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.backup-file-information strong {
+    color: #3c4b5f;
+    font-size: 11px;
+    font-weight: 750;
+}
+
+.backup-file-information span {
+    color: #929baa;
+    font-size: 10px;
+}
+
+.backup-file-extension {
+    padding: 6px 9px;
+    border-radius: 5px;
+    background: #eaf0ff;
+    color: #506fbd;
+    font-size: 9px;
+    font-weight: 800;
+}
+
+/* =========================================
+   GENERATION DIVIDER
+========================================= */
+
+.backup-generation-divider {
+    height: 1px;
+    margin: 21px 0;
+    background: #edf0f3;
+}
+
+/* =========================================
+   DOWNLOAD BUTTON
+========================================= */
+
+.backup-download-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 49px;
+    padding: 12px 17px;
+    border: 0;
+    border-radius: 8px;
+    background: linear-gradient(105deg, #167e70, #219a7d);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 750;
+    box-shadow: 0 5px 12px rgba(28, 139, 113, 0.16);
+    transition: 0.22s ease;
+    cursor: pointer;
+}
+
+.backup-download-btn:hover {
+    background: linear-gradient(105deg, #116b60, #187e6b);
+    color: #fff;
+    box-shadow: 0 7px 17px rgba(28, 139, 113, 0.24);
+    transform: translateY(-2px);
+}
+
+.backup-download-btn:active {
+    transform: translateY(0);
+}
+
+.backup-download-btn > i:first-child {
+    font-size: 14px;
+}
+
+.backup-button-arrow {
+    margin-left: auto;
+    font-size: 11px;
+    opacity: 0.8;
+}
+
+.backup-generation-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+    margin-top: 13px;
+    color: #929baa;
+    font-size: 9px;
+    line-height: 1.6;
+}
+
+.backup-generation-note i {
+    margin-top: 2px;
+    color: #398eaa;
+}
+
+/* =========================================
+   FILE NAME CARD
+========================================= */
+
+.backup-filename-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    padding: 19px;
+    margin-top: 17px;
+    border: 1px solid #e9e7f3;
+    border-radius: 11px;
+    background: linear-gradient(135deg, #fbfaff, #fff);
+}
+
+.backup-filename-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 39px;
+    height: 39px;
+    min-width: 39px;
+    border-radius: 10px;
+    background: #f0edff;
+    color: #8168bd;
+    font-size: 15px;
+}
+
+.backup-filename-content {
+    min-width: 0;
+    flex: 1;
+}
+
+.backup-filename-content h6 {
+    margin: 2px 0 6px;
+    color: #46516a;
+    font-size: 11px;
+    font-weight: 750;
+}
+
+.backup-filename-content > p {
+    margin: 0 0 12px;
+    color: #8b94a5;
+    font-size: 10px;
+    line-height: 1.7;
+}
+
+.backup-filename-code {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 10px;
+    border: 1px solid #ebe9f4;
+    border-radius: 6px;
+    background: #f7f6fb;
+}
+
+.backup-filename-code i {
+    margin-top: 2px;
+    color: #8a77bd;
+    font-size: 10px;
+}
+
+.backup-filename-code code {
+    overflow-wrap: anywhere;
+    color: #71618f;
+    font-size: 10px;
+}
+
+/* =========================================
+   ALERT MESSAGES
+========================================= */
+
+.backup-alert {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    padding: 13px 15px;
+    margin-bottom: 16px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+}
+
+.backup-alert-icon {
+    margin-top: 2px;
+    font-size: 15px;
+}
+
+.backup-alert strong {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 11px;
+    font-weight: 750;
+}
+
+.backup-alert p {
+    margin: 0;
+    font-size: 10px;
+    line-height: 1.7;
+}
+
+.backup-alert-success {
+    border-color: #d5ebdf;
+    background: #f0faf4;
+    color: #287d51;
+}
+
+.backup-alert-danger {
+    border-color: #f1d9d9;
+    background: #fff5f5;
+    color: #b94750;
+}

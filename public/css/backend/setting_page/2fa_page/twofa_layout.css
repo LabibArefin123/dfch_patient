@@ -1,0 +1,207 @@
+.twofa-page {
+    padding-bottom: 25px;
+}
+
+.twofa-overview {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.twofa-overview-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+    padding: 19px 17px;
+    border: 1px solid #edf0f4;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 3px 12px rgba(25, 42, 70, 0.035);
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.twofa-overview-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px rgba(25, 42, 70, 0.07);
+}
+
+.twofa-overview-icon {
+    width: 45px;
+    height: 45px;
+    min-width: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 11px;
+    font-size: 18px;
+}
+
+.twofa-icon-blue {
+    color: #3567c8;
+    background: #edf3ff;
+}
+
+.twofa-icon-green {
+    color: #249765;
+    background: #eaf8f0;
+}
+
+.twofa-icon-orange {
+    color: #d58b28;
+    background: #fff7e9;
+}
+
+.twofa-icon-purple {
+    color: #8263c6;
+    background: #f3efff;
+}
+
+.twofa-overview-card span {
+    display: block;
+    margin-bottom: 5px;
+    color: #8a94a4;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.twofa-overview-card h4 {
+    margin: 0 0 4px;
+    color: #263449;
+    font-size: 17px;
+    font-weight: 750;
+}
+
+.twofa-overview-card small {
+    color: #a0a8b4;
+    font-size: 10px;
+}
+
+.twofa-main-card {
+    overflow: hidden;
+    border: 1px solid #e9edf2;
+    border-radius: 13px;
+    background: #fff;
+    box-shadow: 0 4px 18px rgba(30, 45, 70, 0.045);
+}
+
+.twofa-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 20px 23px;
+    border-bottom: 1px solid #edf0f4;
+}
+
+.twofa-card-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.twofa-card-heading-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 41px;
+    height: 41px;
+    border-radius: 10px;
+    background: #f0f4ff;
+    color: #456bc3;
+    font-size: 17px;
+}
+
+.twofa-card-heading h5 {
+    margin: 0 0 5px;
+    color: #263449;
+    font-size: 15px;
+    font-weight: 750;
+}
+
+.twofa-card-heading p {
+    margin: 0;
+    color: #929baa;
+    font-size: 11px;
+}
+
+.twofa-header-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 11px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 750;
+}
+
+.twofa-header-status > span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+}
+
+.status-enabled {
+    background: #eaf8f0;
+    color: #238354;
+}
+
+.status-enabled > span {
+    background: #249765;
+}
+
+.status-disabled {
+    background: #fff5e8;
+    color: #b97b26;
+}
+
+.status-disabled > span {
+    background: #d58b28;
+}
+
+.twofa-card-body {
+    padding: 23px;
+}
+
+.twofa-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 13px 22px;
+    border-top: 1px solid #edf0f4;
+    background: #fafbfd;
+    color: #929baa;
+    font-size: 10px;
+}
+
+.twofa-card-footer i {
+    margin-right: 5px;
+    color: #5c80c9;
+}
+
+@media (max-width: 1100px) {
+    .twofa-overview {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 575px) {
+    .twofa-overview {
+        grid-template-columns: 1fr;
+    }
+
+    .twofa-card-body {
+        padding: 16px;
+    }
+
+    .twofa-card-footer {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}

@@ -1,0 +1,138 @@
+@media (max-width: 991.98px) {
+    .datetime-intro {
+        flex-wrap: wrap;
+    }
+
+    .datetime-intro-label {
+        margin-left: 82px;
+    }
+
+    .datetime-overview-card {
+        min-height: 100px;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .datetime-page-header {
+        align-items: flex-start;
+        padding: 17px;
+    }
+
+    .datetime-header-left {
+        gap: 11px;
+    }
+
+    .datetime-header-icon {
+        width: 43px;
+        height: 43px;
+        font-size: 18px;
+    }
+
+    .datetime-header-left h3 {
+        font-size: 17px;
+    }
+
+    .datetime-header-left p {
+        font-size: 10px;
+        line-height: 1.5;
+    }
+
+    .datetime-back-btn {
+        padding: 9px 11px;
+        font-size: 11px;
+    }
+
+    .datetime-intro {
+        gap: 13px;
+        padding: 20px;
+    }
+
+    .datetime-intro-icon {
+        width: 49px;
+        height: 49px;
+        font-size: 21px;
+    }
+
+    .datetime-intro-content {
+        flex: 1;
+        min-width: 180px;
+    }
+
+    .datetime-intro-content h4 {
+        font-size: 16px;
+    }
+
+    .datetime-intro-label {
+        margin-left: 62px;
+    }
+
+    .datetime-settings-header {
+        padding: 18px;
+    }
+
+    .datetime-settings-body {
+        padding: 17px;
+    }
+
+    .datetime-field-group {
+        padding-left: 0;
+    }
+
+    .datetime-format-preview {
+        font-size: 12px;
+    }
+
+    .datetime-form-footer {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .datetime-save-btn {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .datetime-page-header {
+        flex-wrap: wrap;
+    }
+
+    .datetime-back-btn {
+        margin-left: auto;
+    }
+
+    .datetime-intro-label {
+        margin-left: 0;
+    }
+
+    .datetime-overview-card {
+        min-height: 95px;
+        padding: 15px;
+    }
+
+    .datetime-section-heading {
+        align-items: flex-start;
+    }
+
+    .datetime-section-heading p {
+        line-height: 1.6;
+    }
+
+    .datetime-format-option-content {
+        min-height: 80px;
+        padding: 14px 42px 14px 13px;
+    }
+
+    .datetime-format-preview {
+        font-size: 11px;
+        overflow-wrap: anywhere;
+    }
+
+    .datetime-format-check {
+        right: 11px;
+    }
+
+    .datetime-notice {
+        padding: 14px;
+    }
+}

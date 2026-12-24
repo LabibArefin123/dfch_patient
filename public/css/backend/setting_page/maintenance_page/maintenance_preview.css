@@ -1,0 +1,50 @@
+/* =========================================
+   PREVIEW STATUS TRANSITIONS
+========================================= */
+
+.maintenance-status-display,
+.maintenance-status-symbol,
+.maintenance-status-display h4 {
+    transition:
+        background 0.25s ease,
+        color 0.25s ease;
+}
+
+.maintenance-hero-content h2 {
+    transition: 0.2s ease;
+}
+
+/* =========================================
+   ACTIVE / LIVE PREVIEW
+========================================= */
+
+.maintenance-preview-active {
+    border-color: #f0e1d2;
+    background: linear-gradient(145deg, #fff7ee, #fffaf5);
+}
+
+.maintenance-preview-live {
+    border-color: #dcefe5;
+    background: linear-gradient(145deg, #f1faf5, #f8fcf9);
+}
+
+/* =========================================
+   PREVIEW TEXT
+========================================= */
+
+.maintenance-preview-message {
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+/* =========================================
+   VISUAL ACCESSIBILITY
+========================================= */
+
+.maintenance-switch input:checked:focus-visible + .maintenance-switch-track {
+    outline-color: rgba(194, 124, 67, 0.3);
+}
+
+.maintenance-switch:hover .maintenance-switch-track {
+    filter: brightness(0.98);
+}

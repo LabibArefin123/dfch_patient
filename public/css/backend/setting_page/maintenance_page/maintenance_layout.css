@@ -1,0 +1,133 @@
+/* =========================================
+   CONTENT GRID
+========================================= */
+
+.maintenance-content-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.65fr) minmax(285px, 0.85fr);
+    align-items: start;
+    gap: 22px;
+}
+
+.maintenance-main-column,
+.maintenance-sidebar {
+    min-width: 0;
+}
+
+.maintenance-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+}
+
+/* =========================================
+   SECTION HEADING
+========================================= */
+
+.maintenance-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 17px;
+}
+
+.maintenance-section-heading > div:first-child > span {
+    display: block;
+    margin-bottom: 7px;
+    color: #c17b42;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.3px;
+}
+
+.maintenance-section-heading h4 {
+    margin: 0 0 5px;
+    color: #2c394d;
+    font-size: 17px;
+    font-weight: 750;
+}
+
+.maintenance-section-heading p {
+    margin: 0;
+    color: #929baa;
+    font-size: 10px;
+}
+
+.maintenance-section-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 43px;
+    height: 43px;
+    border-radius: 11px;
+    background: #fff2e6;
+    color: #bd7a40;
+    font-size: 17px;
+}
+
+/* =========================================
+   ALERTS
+========================================= */
+
+.maintenance-alert {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    padding: 13px 15px;
+    margin-bottom: 16px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+}
+
+.maintenance-alert > i {
+    margin-top: 2px;
+    font-size: 15px;
+}
+
+.maintenance-alert strong {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 11px;
+    font-weight: 750;
+}
+
+.maintenance-alert p {
+    margin: 0;
+    font-size: 10px;
+    line-height: 1.7;
+}
+
+.maintenance-alert-success {
+    border-color: #d5ebdf;
+    background: #f0faf4;
+    color: #287d51;
+}
+
+.maintenance-alert-danger {
+    border-color: #f1d9d9;
+    background: #fff5f5;
+    color: #b94750;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.maintenance-page-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 16px 3px 0;
+    margin-top: 24px;
+    border-top: 1px solid #e9edf1;
+    color: #929baa;
+    font-size: 10px;
+}
+
+.maintenance-page-footer i {
+    margin-right: 5px;
+    color: #bf7b42;
+}
