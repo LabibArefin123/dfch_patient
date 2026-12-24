@@ -20,7 +20,7 @@
         }
 
         const table = tableElement.DataTable({
-            processing: true,
+            processing: false,
             serverSide: true,
             searching: true,
             ordering: true,

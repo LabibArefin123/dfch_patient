@@ -11,8 +11,12 @@ class PermissionController extends Controller
 {
     public function index()
     {
-        $permissions = Permission::all();
-        return view('backend.setting_management.roles_and_permission.permission.index', compact('permissions'));
+        $permissions = Permission::latest()->get();
+
+        return view(
+            'backend.setting_management.roles_and_permission.permission.index',
+            compact('permissions')
+        );
     }
 
     public function store(Request $request)
