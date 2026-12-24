@@ -2,7 +2,15 @@
 
 @section('title', 'Referred Patients')
 
-@section('content_header')
+@section('adminlte_css')
+    {{-- Filter Part CSS --}}
+    <link rel="stylesheet" href="{{ asset('css/backend/patient_page/filter_part/filter_base.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/backend/patient_page/filter_part/filter_header.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/backend/patient_page/filter_part/filter_fields.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/backend/patient_page/filter_part/filter_resp.css') }}">
+@stop
+
+@section('content')
     <div class="d-flex justify-content-between align-items-center flex-wrap">
         <div>
             <h1 class="mb-0 text-success">
@@ -29,29 +37,10 @@
             </button>
         </div>
     </div>
-@stop
-
-@section('content')
-
     {{-- Filter --}}
     @include('backend.patient_management.filter.filter')
     <link rel="stylesheet" href="{{ asset('css/backend/patient_page/index_page/patient_age.css') }}">
-    <style>
-        .patient-img {
-            width: 45px;
-            height: 45px;
-            object-fit: cover;
-            border-radius: 8px;
-            /* change to 50% if you want circle */
-            border: 2px solid #dee2e6;
-            transition: 0.3s;
-        }
-
-        .patient-img:hover {
-            transform: scale(1.2);
-            border-color: #007bff;
-        }
-    </style>
+ 
     {{-- Table --}}
     <div class="card shadow-sm border-success">
         <div class="card-header bg-success text-white">

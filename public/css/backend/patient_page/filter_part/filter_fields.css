@@ -1,0 +1,104 @@
+
+/* =========================================================
+   PATIENT FILTER CENTER - FORM FIELDS
+========================================================= */
+
+#patientFilterForm {
+    color: #34445a;
+}
+
+#patientFilterForm .form-group {
+    margin-bottom: 0;
+}
+
+#patientFilterForm label {
+    display: block;
+    margin-bottom: 8px;
+    color: #46566b;
+    font-size: 12px;
+    font-weight: 650;
+    letter-spacing: 0.1px;
+}
+
+#patientFilterForm label i {
+    font-size: 12px;
+    width: 15px;
+    text-align: center;
+}
+
+/* Input Controls */
+
+#patientFilterForm .form-control {
+    height: 41px;
+    padding: 8px 12px;
+    border: 1px solid #dfe6ee;
+    border-radius: 7px;
+    background-color: #fff;
+    color: #35465b;
+    font-size: 12.5px;
+    font-weight: 500;
+    box-shadow: none;
+    transition: border-color 0.2s ease,
+                box-shadow 0.2s ease,
+                background-color 0.2s ease;
+}
+
+#patientFilterForm .form-control:hover {
+    border-color: #b8cce1;
+}
+
+#patientFilterForm .form-control:focus {
+    border-color: #4593d9;
+    background-color: #fff;
+    box-shadow: 0 0 0 3px rgba(40, 120, 199, 0.11);
+    outline: none;
+}
+
+/* Select Options */
+
+#patientFilterForm select.form-control {
+    cursor: pointer;
+}
+
+#patientFilterForm select.form-control option {
+    padding: 8px;
+    color: #35465b;
+    background: #fff;
+}
+
+/* Date Controls */
+
+#patientFilterForm input[type="date"] {
+    color: #46566b;
+    cursor: pointer;
+}
+
+#patientFilterForm input[type="date"]::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+    opacity: 0.65;
+    transition: opacity 0.2s ease;
+}
+
+#patientFilterForm input[type="date"]::-webkit-calendar-picker-indicator:hover {
+    opacity: 1;
+}
+
+/* Helper Text */
+
+#patientFilterForm + hr {
+    margin-top: 12px;
+}
+
+.patient-filter-card .filter-helper {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #778496;
+    font-size: 11.5px;
+    font-weight: 500;
+}
+
+.patient-filter-card .filter-helper i {
+    color: #2878c7;
+    font-size: 13px;
+}

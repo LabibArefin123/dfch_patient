@@ -1,0 +1,54 @@
+
+/* =========================================================
+   PATIENT FILTER CENTER - BASE
+========================================================= */
+
+.patient-filter-card {
+    --filter-primary: #2878c7;
+    --filter-primary-dark: #1c5f9e;
+    --filter-border: #e8edf3;
+    --filter-muted: #778496;
+    --filter-surface: #ffffff;
+
+    border: 1px solid var(--filter-border) !important;
+    border-top: 3px solid var(--filter-primary) !important;
+    border-radius: 12px !important;
+    background: var(--filter-surface);
+    overflow: hidden;
+    box-shadow: 0 4px 18px rgba(28, 52, 84, 0.055) !important;
+    transition: box-shadow 0.25s ease;
+}
+
+.patient-filter-card:hover {
+    box-shadow: 0 7px 24px rgba(28, 52, 84, 0.085) !important;
+}
+
+.patient-filter-card .card-header {
+    padding: 20px 22px;
+    background: linear-gradient(120deg, #ffffff 0%, #f8fbff 100%);
+    border-bottom: 1px solid #edf1f6 !important;
+}
+
+.patient-filter-card .card-body {
+    padding: 24px 22px;
+}
+
+.patient-filter-card hr {
+    border: 0;
+    border-top: 1px solid #edf1f6;
+    margin: 8px 0 16px;
+}
+
+.patient-filter-card .text-muted {
+    color: var(--filter-muted) !important;
+}
+
+.patient-filter-card .font-weight-semibold {
+    font-weight: 600;
+}
+
+.patient-filter-card .card-header h5 {
+    color: #25364a;
+    font-size: 17px;
+    letter-spacing: -0.35px;
+}

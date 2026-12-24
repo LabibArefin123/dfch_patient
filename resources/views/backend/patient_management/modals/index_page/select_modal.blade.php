@@ -2,7 +2,6 @@
 <div class="modal fade" id="selectPatientsModal" tabindex="-1" role="dialog">
     <div class="modal-dialog modal-dialog-centered" role="document">
         <div class="modal-content shadow">
-
             <div class="modal-header bg-danger text-white">
                 <h5 class="modal-title">
                     <i class="fas fa-trash"></i> Delete Selected Patients
@@ -13,17 +12,13 @@
             </div>
 
             <div class="modal-body text-center">
-
                 <h4 class="mb-3">
                     You selected
                     <span id="selectedCount" class="text-danger font-weight-bold">0</span>
                     patients
                 </h4>
 
-                <p class="text-muted">
-                    This action cannot be undone.
-                </p>
-
+                <p class="text-muted">  This action cannot be undone.  </p>
             </div>
 
             <div class="modal-footer justify-content-center">
@@ -35,7 +30,6 @@
                     <i class="fas fa-trash"></i> Confirm Delete
                 </button>
             </div>
-
         </div>
     </div>
 </div>

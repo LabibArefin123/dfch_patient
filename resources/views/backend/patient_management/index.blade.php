@@ -8,6 +8,11 @@
     <link rel="stylesheet" href="{{ asset('css/backend/patient_page/index_page/patient_table.css') }}">
     <link rel="stylesheet" href="{{ asset('css/backend/patient_page/index_page/patient_search.css') }}">
     <link rel="stylesheet" href="{{ asset('css/backend/patient_page/index_page/patient_age.css') }}">
+    {{-- Filter Part CSS --}}
+    <link rel="stylesheet" href="{{ asset('css/backend/patient_page/filter_part/filter_base.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/backend/patient_page/filter_part/filter_header.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/backend/patient_page/filter_part/filter_fields.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/backend/patient_page/filter_part/filter_resp.css') }}">
 @stop
 
 @section('content')
@@ -73,5 +78,5 @@
 @stop
 
 @section('js')
-   @include('backend.asset_management.js_part.patient_page.index_page.index')
+    @include('backend.asset_management.js_part.patient_page.index_page.index')
 @endsection

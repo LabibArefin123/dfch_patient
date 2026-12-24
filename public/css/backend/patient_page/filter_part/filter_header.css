@@ -1,0 +1,80 @@
+
+/* =========================================================
+   PATIENT FILTER CENTER - HEADER
+========================================================= */
+
+.patient-filter-card .filter-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.patient-filter-card .filter-heading i {
+    color: #2878c7;
+    font-size: 17px;
+}
+
+.patient-filter-card .card-header h5 {
+    margin-bottom: 5px;
+    font-weight: 700;
+}
+
+.patient-filter-card .card-header small {
+    display: block;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* Age Counter Group */
+
+.patient-filter-card .age-filter-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 9px 13px !important;
+    min-height: 36px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 500;
+    margin-bottom: 5px;
+    transition: all 0.2s ease;
+}
+
+.patient-filter-card .age-filter-count strong {
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.patient-filter-card .age-filter-label {
+    white-space: nowrap;
+}
+
+/* Child */
+
+.patient-filter-card .age-filter-child {
+    color: #2878c7;
+    background: #edf6ff !important;
+    border-color: #d8eaff !important;
+}
+
+/* Adult */
+
+.patient-filter-card .age-filter-adult {
+    color: #16865b;
+    background: #edfaf3 !important;
+    border-color: #d3f0df !important;
+}
+
+/* Senior */
+
+.patient-filter-card .age-filter-senior {
+    color: #cf5555;
+    background: #fff2f1 !important;
+    border-color: #f7dedd !important;
+}
+
+.patient-filter-card .age-filter-count:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(30, 60, 90, 0.08);
+}

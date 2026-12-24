@@ -1,0 +1,87 @@
+
+/* =========================================================
+   PATIENT FILTER CENTER - RESPONSIVE
+========================================================= */
+
+@media (max-width: 991.98px) {
+    .patient-filter-card .card-header {
+        padding: 18px;
+    }
+
+    .patient-filter-card .card-body {
+        padding: 20px 18px;
+    }
+
+    .patient-filter-card .card-header > div {
+        gap: 14px;
+    }
+
+    .patient-filter-card .age-filter-count {
+        padding: 8px 10px !important;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .patient-filter-card .card-header > .d-flex {
+        align-items: flex-start !important;
+        flex-direction: column;
+    }
+
+    .patient-filter-card .card-header > .d-flex > div:last-child {
+        width: 100%;
+        gap: 7px;
+    }
+
+    .patient-filter-card .age-filter-count {
+        flex: 1;
+        margin-right: 0 !important;
+        padding: 8px 6px !important;
+    }
+
+    .patient-filter-card .age-filter-label {
+        font-size: 10px;
+    }
+
+    .patient-filter-card .card-body {
+        padding: 17px 14px;
+    }
+
+    #patientFilterForm .form-control {
+        height: 40px;
+    }
+}
+
+@media (max-width: 480px) {
+    .patient-filter-card .card-header {
+        padding: 15px 13px;
+    }
+
+    .patient-filter-card .card-header h5 {
+        font-size: 15px;
+    }
+
+    .patient-filter-card .card-header small {
+        font-size: 11px;
+    }
+
+    .patient-filter-card .age-filter-count {
+        flex-direction: column;
+        gap: 2px;
+        min-width: 0;
+        padding: 7px 4px !important;
+    }
+
+    .patient-filter-card .age-filter-count strong {
+        margin-left: 0 !important;
+    }
+
+    .patient-filter-card .age-filter-label {
+        white-space: normal;
+        text-align: center;
+        font-size: 9px;
+    }
+
+    .patient-filter-card .card-body {
+        padding: 15px 12px;
+    }
+}
