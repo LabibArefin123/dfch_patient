@@ -11,11 +11,8 @@
     <link rel="stylesheet" href="{{ asset('css/backend/patient_page/patient_cancer/index_page/cancer_responsive.css') }}">
 @stop
 
-@section('content_header')
-    @include('backend.patient_management.patient_cancer.partial_page.index_page.header_part')
-@stop
-
 @section('content')
+@include('backend.patient_management.patient_cancer.partial_page.index_page.header_part')
 
     @include('backend.patient_management.modals.patient_cancer.index_page.patient_sync_modal')
     @include('backend.patient_management.modals.patient_cancer.index_page.full_description_modal')

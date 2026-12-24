@@ -1,7 +1,4 @@
-{{-- ===========================================================
-| Premium Patient Document Viewer
-=========================================================== --}}
-
+{{-- Premium Patient Document Viewer --}}
 <div id="documentImageOverlay" class="position-absolute w-100 h-100 d-none"
     style="
         top:0;
@@ -26,21 +23,12 @@
         ">
 
         <div class="text-white">
-
             <h5 class="mb-1 font-weight-bold">
-
                 <i class="fas fa-file-medical text-primary mr-2"></i>
-
                 Recommendation Document
-
             </h5>
 
-            <small class="text-light">
-
-                Click the image to zoom.
-
-            </small>
-
+            <small class="text-light"> Click the image to zoom. </small>
         </div>
 
         <button id="closeDocumentImageOverlay" type="button"
@@ -54,16 +42,12 @@
             ">
 
             <i class="fas fa-times mr-2"></i>
-
             Close
-
         </button>
-
     </div>
 
     {{-- Image Area --}}
     <div class="d-flex align-items-center justify-content-center h-100 px-5 py-4">
-
         <div class="position-relative rounded-4 overflow-hidden shadow-lg"
             style="
                 background:#fff;
@@ -83,9 +67,7 @@
                     user-select:none;
                     display:block;
                 ">
-
         </div>
-
     </div>
 
     {{-- Bottom Hint --}}
@@ -105,11 +87,7 @@
             ">
 
             <i class="fas fa-search-plus mr-2"></i>
-
             Click image to Zoom • Press ESC to Close
-
         </span>
-
     </div>
-
 </div>

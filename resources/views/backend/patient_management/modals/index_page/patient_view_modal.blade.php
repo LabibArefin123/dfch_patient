@@ -2,7 +2,6 @@
 <div class="modal fade" id="patientViewModal" tabindex="-1" aria-labelledby="patientViewModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-xl">
         <div class="modal-content border-0 shadow-lg" style="border-radius: 16px;">
-
             {{-- Header --}}
             <div class="modal-header bg-primary text-white border-0 py-3"
                 style="border-top-left-radius: 16px; border-top-right-radius: 16px;">
@@ -16,10 +15,8 @@
             {{-- Body --}}
             {{-- ========================= Modal Body ========================= --}}
             <div class="modal-body p-4" style="background-color:#f8fafc; max-height:80vh; overflow-y:auto;">
-
                 {{-- ========================= Patient Information ========================= --}}
                 <div class="card border-0 shadow-sm mb-4" style="border-radius:12px; overflow:hidden;">
-
                     <div class="card-header bg-white border-0 py-3">
                         <h6 class="mb-0 text-primary font-weight-bold">
                             <i class="fas fa-user-injured mr-2"></i>
@@ -28,11 +25,8 @@
                     </div>
 
                     <div class="card-body bg-white">
-
                         <div class="row align-items-start">
-
                             <div class="col-lg-3 text-center mb-3">
-
                                 <img id="viewModalPhoto" src="/uploads/images/default.jpg"
                                     class="img-fluid rounded-circle border shadow-sm"
                                     style="width:160px;
@@ -43,17 +37,12 @@
                             </div>
 
                             <div class="col-lg-9">
-
                                 <div class="row" id="viewPatientInfoContainer">
                                     {{-- Loaded by patient_summary_info.js --}}
                                 </div>
-
                             </div>
-
                         </div>
-
                     </div>
-
                 </div>
 
                 {{-- ========================= Emergency ========================= --}}
@@ -71,7 +60,6 @@
                     </div>
 
                     <div class="card-body bg-white">
-
                         <div class="row" id="viewPatientTreatmentContainer">
                             {{-- Loaded by patient_summary_treatment.js --}}
                         </div>
@@ -80,8 +68,6 @@
 
 
                 {{-- ========================= Investigation ========================= --}}
-
-
                 <div class="card border-0 shadow-sm mb-4" style="border-radius:12px; overflow:hidden;">
                     <div class="card-header bg-white border-0 py-3">
                         <h6 class="mb-0 text-success font-weight-bold">
@@ -91,11 +77,9 @@
                     </div>
 
                     <div class="card-body bg-white">
-
                         <div id="viewPatientInvestigationContainer">
                             {{-- Loaded by patient_summary_investigation.js --}}
                         </div>
-
                     </div>
                 </div>
                 {{-- ========================= Referred Documents ========================= --}}
@@ -128,7 +112,6 @@
                         </div>
                     </div>
                 </div>
-
             </div>
 
             {{-- Footer --}}
@@ -137,7 +120,6 @@
                 <button type="button" class="btn btn-secondary px-4 shadow-sm" data-bs-dismiss="modal"
                     style="border-radius: 8px;">Close</button>
             </div>
-
         </div>
     </div>
 </div>

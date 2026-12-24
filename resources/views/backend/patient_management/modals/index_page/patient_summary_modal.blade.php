@@ -90,9 +90,7 @@
                         </div>
                     </div>
 
-                    {{-- =========================
-                    RIGHT PANEL WITH NAV TABS
-                    ========================== --}}
+                    {{--  RIGHT PANEL WITH NAV TABS--}}
                     <div class="col-lg-7 d-flex flex-column" style="height: 694px;">
 
                         <!-- Tabs Header (Top Left Navigation) -->
@@ -115,31 +113,22 @@
                                 </a>
                             </li>
                             <li class="nav-item d-none" id="documents-tab-item">
-
                                 <a class="nav-link" id="documents-tab" data-toggle="tab" href="#documents-tab-pane"
                                     role="tab" title="Patient Documents">
-
                                     <i class="fas fa-file-medical text-primary"></i>
-
                                 </a>
-
                             </li>
 
                             <li class="nav-item d-none" id="cancer-tab-item">
-
                                 <a class="nav-link" id="cancer-tab" data-toggle="tab" href="#cancer-tab-pane"
                                     role="tab" title="Patient Cancer Photos">
-
                                     <i class="fas fa-images text-danger"></i>
-
                                 </a>
-
                             </li>
                         </ul>
 
                         <!-- Tabs Content Container -->
                         <div class="tab-content flex-grow-1 overflow-auto bg-white">
-
                             <!-- Tab Pane 1: Default UI Search Results -->
                             <div class="tab-pane fade show active p-3" id="results-tab-pane" role="tabpanel"
                                 aria-labelledby="results-tab">
@@ -167,33 +156,22 @@
                             </div>
 
                             <div class="tab-pane fade p-3" id="documents-tab-pane">
-
                                 <div id="patientDocumentContent">
                                     <div class="text-center text-muted mt-5">
-
                                         <i class="fas fa-file-medical fa-4x mb-3"></i>
-
                                         <h5>No Documents Loaded</h5>
-
                                     </div>
                                 </div>
-
                             </div>
 
                             <div class="tab-pane fade p-3" id="cancer-tab-pane">
-
                                 <div id="patientCancerContent">
                                     <div class="text-center text-muted mt-5">
-
                                         <i class="fas fa-images fa-4x mb-3"></i>
-
                                         <h5>No Cancer Photos Loaded</h5>
-
                                     </div>
                                 </div>
-
                             </div>
-
                         </div>
 
                         {{-- Yes / No Action Confirm Block --}}
@@ -208,12 +186,9 @@
                                 No
                             </button>
                         </div>
-
                     </div>
-
                 </div>
             </div>
-
         </div>
     </div>
 </div>

@@ -3,12 +3,9 @@
         <form id="importFileForm" method="POST" enctype="multipart/form-data" class="w-100">
             @csrf
             <div class="modal-content p-0 overflow-hidden">
-
                 <div class="row g-0">
-
                     <!-- LEFT SIDE -->
                     <div class="col-md-6 bg-light d-flex align-items-center justify-content-center p-4">
-
                         <label for="importFileInput"
                             class="w-100 border-2 border-primary rounded text-center p-5 cursor-pointer"
                             style="border-style: dashed; transition: 0.3s;">
@@ -25,18 +22,15 @@
                             <input type="file" name="file" id="importFileInput" class="d-none" accept=".xlsx,.xls"
                                 required>
                         </label>
-
                     </div>
 
                     <!-- RIGHT SIDE -->
                     <div class="col-md-6 d-flex flex-column justify-content-center p-5">
-
                         <h4 id="importModalTitle" class="mb-4">
                             Import Patients
                         </h4>
 
                         <div class="d-grid gap-3">
-
                             <button type="submit" class="btn btn-primary btn-lg">
                                 <i class="fas fa-upload me-2"></i> Upload
                             </button>
@@ -44,7 +38,6 @@
                             <button type="button" class="btn btn-secondary btn-lg" data-bs-dismiss="modal">
                                 Cancel
                             </button>
-
                         </div>
 
                         <!-- Progress -->
@@ -68,13 +61,9 @@
                             <p id="importProgressText" class="mt-3 text-muted fw-bold">
                                 Waiting for upload...
                             </p>
-
                         </div>
-
                     </div>
-
                 </div>
-
             </div>
         </form>
     </div>

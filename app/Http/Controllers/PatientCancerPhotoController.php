@@ -54,7 +54,7 @@ class PatientCancerPhotoController extends Controller
                                 <span>Patient unavailable</span>
                             </div>
                         ';
-                        }
+                    }
 
                     $name = e($patient->patient_name ?? 'Unknown Patient');
                     $code = e($patient->patient_code ?? 'N/A');
@@ -155,14 +155,16 @@ class PatientCancerPhotoController extends Controller
                 })
 
                 ->addColumn('remarks', function ($report) {
-                    $remarks = $report->cancer_remarks;
+                    $remarks = $this->normalizeCancerArray($report->cancer_remarks);
 
-                    if (is_array($remarks)) {
-                        $remarks = implode("\n", $remarks);
-                    }
+                    $remarks = collect($remarks)
+                        ->filter(fn($value) => is_string($value) && trim($value) !== '')
+                        ->map(fn($value) => $this->cleanCancerText($value))
+                        ->values()
+                        ->all();
 
                     return $this->cancerPreviewHtml(
-                        $this->cleanCancerText($remarks ?? ''),
+                        implode("\n\n", $remarks),
                         'remarks'
                     );
                 })

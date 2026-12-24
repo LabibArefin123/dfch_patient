@@ -15,7 +15,6 @@
                 <div class="text-center">
                     <i class="fas fa-comments-slash fa-4x text-warning mb-3"></i>
                     <h5>This AI chat session has been closed.</h5>
-
                     <p class="text-muted mb-0">
                         You can't send new messages while the chat is closed.
                         <br><br>
