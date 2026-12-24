@@ -360,8 +360,15 @@ class SettingController extends Controller
 
     public function maintenance()
     {
-        $user = User::first(); // assuming one main record to store settings
-        return view('backend.setting_management.setting_menu.backup_setting.maintenance', compact('user'));
+        $user = User::first();
+
+        $maintenanceEnabled = (bool) ($user->is_maintenance ?? false);
+        $maintenanceMessage = $user->maintenance_message ?? '';
+
+        return view(
+            'backend.setting_management.setting_menu.backup_setting.maintenance',
+            compact('user', 'maintenanceEnabled', 'maintenanceMessage')
+        );
     }
 
     // Update maintenance mode
@@ -380,7 +387,6 @@ class SettingController extends Controller
 
         return back()->with('success', 'Maintenance mode updated successfully.');
     }
-
 
     public function language()
     {
@@ -411,7 +417,24 @@ class SettingController extends Controller
 
     public function dateTime()
     {
-        return view('backend.setting_management.setting_menu.system_setting.date_time');
+        $currentTimezone = config('app.timezone', 'UTC');
+        $currentDateFormat = config('app.date_format', 'Y-m-d');
+        $currentTimeFormat = config('app.time_format', 'h:i A');
+        $dateFormats = [
+            'Y-m-d' => '2025-12-31',
+            'd-m-Y' => '31-12-2025',
+            'd M, Y' => '31 Dec, 2025',
+            'l, d F Y' => 'Wednesday, 31 December 2025',
+        ];
+
+        $timeFormats = [
+            'h:i A' => '07:30 PM',
+            'H:i' => '19:30',
+        ];
+        return view(
+            'backend.setting_management.setting_menu.system_setting.date_time',
+            compact('currentTimezone', 'currentDateFormat', 'currentTimeFormat', 'dateFormats', 'timeFormats')
+        );
     }
 
     public function updateDateTime(Request $request)
@@ -426,6 +449,7 @@ class SettingController extends Controller
 
         return back()->with('success', 'Date & Time settings updated successfully.');
     }
+
 
     public function theme()
     {
