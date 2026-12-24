@@ -1,0 +1,99 @@
+/* =========================================================
+   SECURITY LOGS - PAGE HEADER
+========================================================= */
+
+.security-logs-page {
+    --security-navy: #142b3c;
+    --security-deep: #0c1e2c;
+    --security-blue: #315d78;
+    --security-gold: #c8a66a;
+    --security-bg: #f4f6f9;
+    --security-border: #e5eaf0;
+    --security-muted: #718096;
+    --security-text: #263445;
+
+    color: var(--security-text);
+    padding-bottom: 20px;
+}
+
+.security-page-header {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 24px 28px;
+    margin-bottom: 22px;
+    overflow: hidden;
+    border-radius: 12px;
+    background: linear-gradient(
+        120deg,
+        var(--security-deep),
+        var(--security-navy) 65%,
+        var(--security-blue)
+    );
+    color: #fff;
+    box-shadow: 0 8px 24px rgba(12, 30, 44, 0.14);
+}
+
+.security-page-header::after {
+    content: "";
+    position: absolute;
+    width: 190px;
+    height: 190px;
+    right: 55px;
+    top: -105px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 50%;
+    box-shadow:
+        0 0 0 20px rgba(255, 255, 255, 0.025),
+        0 0 0 42px rgba(255, 255, 255, 0.025);
+    pointer-events: none;
+}
+
+.security-header-content {
+    position: relative;
+    z-index: 1;
+}
+
+.security-header-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0 0 7px;
+    font-size: 23px;
+    font-weight: 700;
+    letter-spacing: -0.4px;
+}
+
+.security-header-title i {
+    color: var(--security-gold);
+    font-size: 24px;
+}
+
+.security-header-subtitle {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.72);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.security-header-status {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.17);
+    border-radius: 30px;
+    background: rgba(255, 255, 255, 0.08);
+    color: #eaf5f0;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.security-header-status i {
+    color: #5ee0a0;
+    font-size: 9px;
+}

@@ -1,0 +1,88 @@
+/* =========================================================
+   SECURITY LOGS - FILTER SECTION
+========================================================= */
+
+.security-filter-card {
+    margin-bottom: 18px;
+    overflow: hidden;
+    border: 1px solid var(--security-border);
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: 0 3px 12px rgba(22, 34, 51, 0.035);
+}
+
+.security-filter-header {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 15px 20px;
+    border-bottom: 1px solid var(--security-border);
+    color: var(--security-navy);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.security-filter-header i {
+    color: var(--security-blue);
+}
+
+.security-filter-form {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 17px 20px;
+}
+
+.security-filter-form .form-control {
+    min-width: 180px;
+    height: 36px;
+    border: 1px solid #dce3eb;
+    border-radius: 6px;
+    color: var(--security-text);
+    font-size: 12px;
+    box-shadow: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.security-filter-form .form-control:focus {
+    border-color: var(--security-blue);
+    box-shadow: 0 0 0 3px rgba(49, 93, 120, 0.1);
+}
+
+.security-filter-form select.form-control {
+    min-width: 175px;
+}
+
+.security-filter-form .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 36px;
+    padding: 7px 16px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.security-filter-form .btn-primary {
+    border-color: var(--security-navy);
+    background: var(--security-navy);
+}
+
+.security-filter-form .btn-primary:hover {
+    border-color: var(--security-blue);
+    background: var(--security-blue);
+    transform: translateY(-1px);
+}
+
+.security-filter-form .btn-outline-secondary {
+    border-color: #dce3eb;
+    color: #5c6b7a;
+}
+
+.security-filter-form .btn-outline-secondary:hover {
+    background: #f3f6f9;
+}

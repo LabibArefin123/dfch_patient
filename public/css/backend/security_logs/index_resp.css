@@ -1,0 +1,89 @@
+/* =========================================================
+   SECURITY LOGS - RESPONSIVE
+========================================================= */
+
+@media (max-width: 991.98px) {
+    .security-page-header {
+        padding: 20px;
+    }
+
+    .security-filter-form {
+        align-items: stretch;
+    }
+
+    .security-filter-form .form-control,
+    .security-filter-form select.form-control {
+        flex: 1 1 180px;
+    }
+
+    .security-log-table {
+        min-width: 950px;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .security-page-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 15px;
+        padding: 19px;
+    }
+
+    .security-header-title {
+        font-size: 20px;
+    }
+
+    .security-header-status {
+        font-size: 11px;
+    }
+
+    .security-filter-form {
+        flex-direction: column;
+        padding: 15px;
+    }
+
+    .security-filter-form .form-control,
+    .security-filter-form select.form-control {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .security-filter-form .btn {
+        width: 100%;
+    }
+
+    .security-log-card .card-header {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 14px 15px;
+    }
+
+    .security-log-card .card-footer {
+        padding: 12px;
+    }
+
+    .security-log-card .pagination {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 480px) {
+    .security-header-title {
+        font-size: 18px;
+    }
+
+    .security-header-subtitle {
+        font-size: 11px;
+    }
+
+    .security-log-table thead th,
+    .security-log-table tbody td {
+        padding: 11px 10px;
+    }
+
+    .security-log-card .page-link {
+        padding: 5px 9px;
+        font-size: 10px;
+    }
+}

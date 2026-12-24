@@ -1,0 +1,59 @@
+/* =========================================================
+   SECURITY LOGS - ATTACK TYPE BADGES
+========================================================= */
+
+.security-attack-badge,
+.security-blocked-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 8px;
+    border: 1px solid transparent;
+    border-radius: 5px;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.25px;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+.security-attack-sql {
+    border-color: #f3c9cd;
+    background: #fff0f1;
+    color: #c0394b;
+}
+
+.security-attack-xss {
+    border-color: #f5dfad;
+    background: #fff8e8;
+    color: #a56b08;
+}
+
+.security-attack-path {
+    border-color: #b9e1ed;
+    background: #edfaff;
+    color: #19728d;
+}
+
+.security-attack-command {
+    border-color: #d8dce3;
+    background: #f0f2f5;
+    color: #596579;
+}
+
+.security-attack-default {
+    border-color: #dce3eb;
+    background: #f5f7fa;
+    color: #64748b;
+}
+
+.security-blocked-badge {
+    margin-top: 5px;
+    border-color: #e4c5c9;
+    background: #fff0f1;
+    color: #a52a3b;
+}
+
+.security-blocked-badge i {
+    font-size: 9px;
+}
