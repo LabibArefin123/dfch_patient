@@ -1,0 +1,77 @@
+/* Page heading and navigation */
+.emergency-page .emergency-page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin: .25rem 0 1.35rem;
+    padding: 1.1rem 1.25rem;
+    border: 1px solid #e7edf5;
+    border-radius: 14px;
+    background: linear-gradient(115deg, #fff 0%, #f7faff 100%);
+    box-shadow: 0 5px 18px rgba(31, 55, 90, .04);
+}
+.emergency-page .emergency-heading {
+    display: flex;
+    align-items: center;
+    gap: .9rem;
+    min-width: 0;
+}
+.emergency-page .emergency-heading-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 46px;
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    color: #1d4ed8;
+    background: #eaf2ff;
+}
+.emergency-page .emergency-heading-icon svg {
+    width: 23px;
+    height: 23px;
+}
+.emergency-page .emergency-page-title {
+    margin: 0;
+    color: #172033;
+    font-size: 1.22rem;
+    font-weight: 700;
+    letter-spacing: -.025em;
+}
+.emergency-page .emergency-page-subtitle {
+    margin: .22rem 0 0;
+    color: #7b8798;
+    font-size: .83rem;
+}
+.emergency-page .emergency-back-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+    min-height: 38px;
+    padding: .5rem .85rem;
+    border: 1px solid #dce4ee;
+    border-radius: 9px;
+    color: #475569;
+    background: #fff;
+    font-size: .83rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: .2s ease;
+}
+.emergency-page .emergency-back-btn:hover {
+    color: #1d4ed8;
+    border-color: #b9d0f8;
+    background: #f5f8ff;
+    transform: translateY(-1px);
+}
+.emergency-page .emergency-back-btn svg { width: 16px; height: 16px; }
+@media (max-width: 575.98px) {
+    .emergency-page .emergency-page-header { align-items: flex-start; padding: 1rem; }
+    .emergency-page .emergency-heading { gap: .65rem; }
+    .emergency-page .emergency-heading-icon { flex-basis: 40px; width: 40px; height: 40px; }
+    .emergency-page .emergency-page-title { font-size: 1.05rem; }
+    .emergency-page .emergency-page-subtitle { font-size: .76rem; }
+    .emergency-page .emergency-back-btn { min-height: 36px; padding: .42rem .65rem; }
+}

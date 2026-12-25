@@ -1,0 +1,119 @@
+
+/* Emergency Show Page - Base */
+
+.emergency-page .emergency-show-row {
+    align-items: stretch;
+}
+
+.emergency-page .emergency-profile-card,
+.emergency-page .emergency-details-card {
+    border: 1px solid #e5eaf1;
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 8px 28px rgba(25, 42, 70, .055);
+    overflow: hidden;
+}
+
+.emergency-page .emergency-profile-card {
+    border-top: 3px solid #3478ed;
+}
+
+.emergency-page .emergency-profile-card .card-body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1.5rem;
+    text-align: center;
+}
+
+.emergency-page .emergency-profile-image-wrapper {
+    width: 142px;
+    height: 142px;
+    margin-bottom: 1.25rem;
+    padding: 5px;
+    border: 1px solid #dce8fa;
+    border-radius: 50%;
+    background: #f3f7ff;
+}
+
+.emergency-page .emergency-profile-image {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #fff;
+}
+
+.emergency-page .emergency-profile-name {
+    margin: 0 0 .35rem;
+    color: #172033;
+    font-size: 1.17rem;
+    font-weight: 700;
+}
+
+.emergency-page .emergency-profile-code {
+    margin-bottom: 1rem;
+    color: #8994a5;
+    font-size: .86rem;
+    font-weight: 500;
+}
+
+.emergency-page .emergency-status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    padding: .55rem .9rem;
+    border-radius: 30px;
+    font-size: .79rem;
+    font-weight: 650;
+}
+
+.emergency-page .emergency-status-danger {
+    color: #c53040;
+    background: #fff0f1;
+    border: 1px solid #ffdadd;
+}
+
+.emergency-page .emergency-status-success {
+    color: #168052;
+    background: #eaf8f1;
+    border: 1px solid #cceedd;
+}
+
+.emergency-page .emergency-profile-divider {
+    width: 100%;
+    height: 1px;
+    margin: 1.6rem 0 1rem;
+    background: #edf0f5;
+}
+
+.emergency-page .emergency-profile-meta {
+    display: flex;
+    justify-content: space-around;
+    width: 100%;
+    gap: 1rem;
+}
+
+.emergency-page .emergency-meta-item {
+    display: flex;
+    flex-direction: column;
+    gap: .35rem;
+}
+
+.emergency-page .emergency-meta-item span {
+    color: #929cac;
+    font-size: .76rem;
+}
+
+.emergency-page .emergency-meta-item strong {
+    color: #344054;
+    font-size: .86rem;
+    font-weight: 650;
+}
+
+@media (max-width: 991.98px) {
+    .emergency-page .emergency-profile-card .card-body {
+        padding: 1.5rem;
+    }
+}

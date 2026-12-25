@@ -1,0 +1,27 @@
+/* Patient Emergency Form — shared foundation */
+.emergency-page {
+    --emergency-primary: #2563eb;
+    --emergency-primary-dark: #1d4ed8;
+    --emergency-ink: #172033;
+    --emergency-muted: #718096;
+    --emergency-border: #e5eaf1;
+    --emergency-surface: #ffffff;
+    color: var(--emergency-ink);
+}
+.emergency-page .emergency-form-card {
+    margin: 1.35rem 0 2rem;
+    border: 1px solid var(--emergency-border);
+    border-radius: 15px;
+    background: var(--emergency-surface);
+    box-shadow: 0 8px 28px rgba(25, 42, 70, .055);
+    overflow: hidden;
+}
+.emergency-page .emergency-form-card .card-body {
+    padding: 1.75rem;
+}
+.emergency-page .emergency-form-section {
+    padding: 0;
+}
+@media (max-width: 767.98px) {
+    .emergency-page .emergency-form-card .card-body { padding: 1.15rem; }
+}
