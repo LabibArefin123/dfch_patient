@@ -1,0 +1,42 @@
+/* Emergency Show Page - Reason Section */
+
+.emergency-page .emergency-reason-wrapper {
+    overflow: hidden;
+    border: 1px solid #e5eaf1;
+    border-radius: 11px;
+    background: #fafbfd;
+}
+
+.emergency-page .emergency-reason-heading {
+    display: flex;
+    align-items: center;
+    gap: .55rem;
+    padding: .85rem 1rem;
+    border-bottom: 1px solid #e9edf3;
+    color: #475569;
+    background: #f5f8fc;
+    font-size: .84rem;
+    font-weight: 700;
+}
+
+.emergency-page .emergency-reason-heading i {
+    color: #3478ed;
+}
+
+.emergency-page .emergency-reason-content {
+    min-height: 85px;
+    padding: 1rem;
+    color: #46546a;
+    font-size: .88rem;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.emergency-page .emergency-empty-reason {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    color: #929cac;
+    font-size: .84rem;
+    font-style: italic;
+}

@@ -1,0 +1,11 @@
+/* Emergency Show Page - Base */
+
+.emergency-page .emergency-details-card .card-body {
+    padding: 1.6rem;
+}
+
+@media (max-width: 575.98px) {
+    .emergency-page .emergency-details-card .card-body {
+        padding: 1.1rem;
+    }
+}

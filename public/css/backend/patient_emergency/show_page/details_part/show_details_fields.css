@@ -1,0 +1,49 @@
+/* Emergency Show Page - Detail Fields */
+
+.emergency-page .emergency-detail-item {
+    min-height: 76px;
+}
+
+.emergency-page .emergency-detail-label {
+    display: block;
+    margin-bottom: .55rem;
+    color: #8994a5;
+    font-size: .77rem;
+    font-weight: 600;
+    letter-spacing: .025em;
+    text-transform: uppercase;
+}
+
+.emergency-page .emergency-detail-value {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    color: #263449;
+    font-size: .94rem;
+    font-weight: 650;
+    overflow-wrap: anywhere;
+}
+
+.emergency-page .emergency-detail-icon {
+    color: #8292a8;
+}
+
+.emergency-page .emergency-inline-status {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    padding: .38rem .75rem;
+    border-radius: 7px;
+    font-size: .76rem;
+    font-weight: 700;
+}
+
+.emergency-page .emergency-inline-danger {
+    color: #c53040;
+    background: #fff0f1;
+}
+
+.emergency-page .emergency-inline-success {
+    color: #168052;
+    background: #eaf8f1;
+}

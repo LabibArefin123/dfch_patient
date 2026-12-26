@@ -1,0 +1,78 @@
+/* Emergency Show Page - Header */
+
+.emergency-page .emergency-details-header {
+    display: flex;
+    align-items: center;
+    gap: .85rem;
+    padding: 1.2rem 1.4rem;
+    border-bottom: 1px solid #edf0f5;
+    background: #fff;
+}
+
+.emergency-page .emergency-details-heading-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 40px;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    color: #2563eb;
+    background: #edf4ff;
+    font-size: 1rem;
+}
+
+.emergency-page .emergency-details-header h5 {
+    margin: 0 0 .2rem;
+    color: #172033;
+    font-size: .98rem;
+    font-weight: 700;
+}
+
+.emergency-page .emergency-details-header p {
+    margin: 0;
+    color: #8994a5;
+    font-size: .77rem;
+}
+
+.emergency-page .emergency-header-actions {
+    display: flex;
+    align-items: center;
+    gap: .55rem;
+}
+
+.emergency-page .emergency-edit-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .45rem;
+    min-height: 38px;
+    padding: .5rem .85rem;
+    border: 1px solid #f0d18c;
+    border-radius: 9px;
+    color: #92620b;
+    background: #fff9e9;
+    font-size: .83rem;
+    font-weight: 650;
+    text-decoration: none;
+    transition: .2s ease;
+}
+
+.emergency-page .emergency-edit-btn:hover {
+    color: #805400;
+    border-color: #e9bd62;
+    background: #fff3d2;
+    transform: translateY(-1px);
+}
+
+@media (max-width: 575.98px) {
+    .emergency-page .emergency-header-actions {
+        flex-wrap: wrap;
+        justify-content: flex-end;
+    }
+
+    .emergency-page .emergency-edit-btn {
+        min-height: 36px;
+        padding: .42rem .65rem;
+    }
+}
