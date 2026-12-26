@@ -1,0 +1,18 @@
+/* Emergency Show Page - Layout */
+
+.emergency-page .emergency-show-row {
+    align-items: stretch;
+}
+
+.emergency-page .emergency-profile-card,
+.emergency-page .emergency-details-card {
+    border: 1px solid #e5eaf1;
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 8px 28px rgba(25, 42, 70, .055);
+    overflow: hidden;
+}
+
+.emergency-page .emergency-profile-card {
+    border-top: 3px solid #3478ed;
+}

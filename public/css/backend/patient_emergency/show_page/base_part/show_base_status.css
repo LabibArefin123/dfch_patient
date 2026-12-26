@@ -1,0 +1,23 @@
+/* Emergency Show Page - Status */
+
+.emergency-page .emergency-status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    padding: .55rem .9rem;
+    border-radius: 30px;
+    font-size: .79rem;
+    font-weight: 650;
+}
+
+.emergency-page .emergency-status-danger {
+    color: #c53040;
+    background: #fff0f1;
+    border: 1px solid #ffdadd;
+}
+
+.emergency-page .emergency-status-success {
+    color: #168052;
+    background: #eaf8f1;
+    border: 1px solid #cceedd;
+}
