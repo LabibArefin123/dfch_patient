@@ -1,0 +1,65 @@
+/* =========================================================
+   PATIENT EMERGENCY HISTORY - PAGE BANNER
+========================================================= */
+
+.emergency-page-header {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 23px 26px;
+    margin-bottom: 20px;
+    overflow: hidden;
+    border-radius: 12px;
+    background: linear-gradient(
+        115deg,
+        var(--emergency-deep),
+        var(--emergency-navy) 65%,
+        var(--emergency-blue)
+    );
+    box-shadow: 0 7px 22px rgba(12, 30, 44, 0.13);
+    color: #fff;
+}
+
+.emergency-page-header::after {
+    content: "";
+    position: absolute;
+    top: -95px;
+    right: 55px;
+    width: 190px;
+    height: 190px;
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    border-radius: 50%;
+    box-shadow:
+        0 0 0 20px rgba(255, 255, 255, 0.025),
+        0 0 0 42px rgba(255, 255, 255, 0.025);
+    pointer-events: none;
+}
+
+.emergency-page-header-content {
+    position: relative;
+    z-index: 1;
+}
+
+.emergency-page-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0 0 7px;
+    font-size: 23px;
+    font-weight: 700;
+    letter-spacing: -0.4px;
+}
+
+.emergency-page-title i {
+    color: #f0a0a4;
+    font-size: 25px;
+}
+
+.emergency-page-subtitle {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.72);
+    font-size: 12px;
+    line-height: 1.6;
+}

@@ -1,0 +1,28 @@
+/* =========================================================
+   PATIENT EMERGENCY HISTORY - STATUS
+========================================================= */
+
+.emergency-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 6px 10px;
+    border: 1px solid transparent;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.emergency-status-danger {
+    border-color: #f1c6ca;
+    background: #fff0f1;
+    color: #c0394b;
+}
+
+.emergency-status-normal {
+    border-color: #c3e8d7;
+    background: #edfaf3;
+    color: #21845d;
+}

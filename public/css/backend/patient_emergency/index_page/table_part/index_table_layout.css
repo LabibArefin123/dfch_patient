@@ -1,0 +1,67 @@
+/* =========================================================
+   PATIENT EMERGENCY HISTORY - TABLE LAYOUT
+========================================================= */
+
+.emergency-table-container {
+    padding: 0 !important;
+}
+
+.emergency-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.emergency-table {
+    width: 100%;
+    min-width: 1050px;
+    margin-bottom: 0;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.emergency-table thead th {
+    padding: 14px 13px;
+    border: 0;
+    border-bottom: 1px solid #dfe6ed;
+    background: #f5f7fa;
+    color: #65758a;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.55px;
+    text-transform: uppercase;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+.emergency-table tbody td {
+    padding: 12px 13px;
+    border-top: 0;
+    border-bottom: 1px solid #edf0f4;
+    color: #435166;
+    font-size: 12px;
+    vertical-align: middle;
+}
+
+.emergency-table tbody tr {
+    transition: background 0.18s ease;
+}
+
+.emergency-table tbody tr:hover {
+    background: #f8fafc;
+}
+
+.emergency-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.emergency-table-index {
+    color: #8996a6;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.emergency-table-footer {
+    padding: 12px 18px;
+    border-top: 1px solid var(--emergency-border);
+    background: #fff;
+}

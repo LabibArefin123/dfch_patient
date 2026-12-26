@@ -1,0 +1,27 @@
+/* =========================================================
+   PATIENT EMERGENCY HISTORY - EMPTY STATE
+========================================================= */
+
+.emergency-empty-state {
+    padding: 55px 20px !important;
+    color: #8794a5 !important;
+    text-align: center;
+}
+
+.emergency-empty-state i {
+    display: block;
+    margin-bottom: 13px;
+    color: #bdc7d2;
+    font-size: 34px;
+}
+
+.emergency-empty-state strong {
+    display: block;
+    margin-bottom: 5px;
+    color: #536276;
+    font-size: 13px;
+}
+
+.emergency-empty-state span {
+    font-size: 11px;
+}

@@ -1,0 +1,17 @@
+/* =========================================================
+   PATIENT EMERGENCY HISTORY - BASE
+========================================================= */
+
+.emergency-page {
+    --emergency-navy: #142b3c;
+    --emergency-deep: #0c1e2c;
+    --emergency-blue: #315d78;
+    --emergency-red: #dc4c55;
+    --emergency-green: #229b72;
+    --emergency-border: #e5eaf0;
+    --emergency-muted: #7b8797;
+    --emergency-text: #344256;
+
+    color: var(--emergency-text);
+    padding-bottom: 25px;
+}

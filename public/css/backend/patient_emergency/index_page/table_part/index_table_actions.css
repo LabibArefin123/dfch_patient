@@ -1,0 +1,68 @@
+/* =========================================================
+   PATIENT EMERGENCY HISTORY - ACTIONS
+========================================================= */
+
+.emergency-action-group {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    white-space: nowrap;
+}
+
+.emergency-action-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-height: 30px;
+    padding: 6px 9px;
+    border: 1px solid transparent;
+    border-radius: 5px;
+    font-size: 10px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.emergency-action-btn:hover {
+    transform: translateY(-1px);
+    text-decoration: none;
+}
+
+.emergency-action-show {
+    border-color: #c7e2ef;
+    background: #eff9fd;
+    color: #247a9d;
+}
+
+.emergency-action-show:hover {
+    border-color: #247a9d;
+    background: #247a9d;
+    color: #fff;
+}
+
+.emergency-action-edit {
+    border-color: #d2dcf4;
+    background: #f0f4ff;
+    color: #4567ad;
+}
+
+.emergency-action-edit:hover {
+    border-color: #4567ad;
+    background: #4567ad;
+    color: #fff;
+}
+
+.emergency-action-delete {
+    border-color: #f0c9cc;
+    background: #fff3f3;
+    color: #c0394b;
+    cursor: pointer;
+}
+
+.emergency-action-delete:hover {
+    border-color: #c0394b;
+    background: #c0394b;
+    color: #fff;
+}
