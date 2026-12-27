@@ -1,0 +1,148 @@
+
+/* =========================================================
+   ORGANIZATION EDIT - RESPONSIVE DESIGN
+========================================================= */
+
+@media (max-width: 991.98px) {
+
+    .org-edit-logo-layout {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 767.98px) {
+
+    .org-edit-header {
+        align-items: flex-start;
+    }
+
+    .org-edit-heading {
+        gap: 11px;
+    }
+
+    .org-edit-icon {
+        width: 43px;
+        height: 43px;
+        font-size: 17px;
+    }
+
+    .org-edit-heading h3 {
+        font-size: 19px;
+    }
+
+    .org-edit-back-btn {
+        padding: 8px 11px;
+        font-size: 11px;
+    }
+
+    .org-edit-card-header {
+        padding: 16px;
+    }
+
+    .org-edit-card-body {
+        padding: 19px 16px;
+    }
+
+    .org-edit-record-badge {
+        font-size: 9px;
+        padding: 6px 8px;
+    }
+
+    .org-edit-section-heading {
+        margin-bottom: 18px;
+    }
+
+    .org-edit-page .form-group {
+        margin-bottom: 16px;
+    }
+
+    .org-edit-section {
+        padding-bottom: 17px;
+        margin-bottom: 19px;
+    }
+
+    .org-edit-form-actions {
+        padding-top: 17px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .org-edit-header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .org-edit-back-btn {
+        align-self: flex-start;
+    }
+
+    .org-edit-heading h3 {
+        font-size: 17px;
+    }
+
+    .org-edit-heading p {
+        font-size: 11px;
+    }
+
+    .org-edit-card-header {
+        gap: 10px;
+    }
+
+    .org-edit-card-header h5 {
+        font-size: 13px;
+    }
+
+    .org-edit-card-header p {
+        font-size: 10px;
+    }
+
+    .org-edit-record-badge {
+        display: none;
+    }
+
+    .org-edit-card-body {
+        padding: 17px 13px;
+    }
+
+    .org-current-logo,
+    .org-replace-logo {
+        padding: 13px;
+    }
+
+    .org-current-logo-preview {
+        gap: 10px;
+        padding: 9px;
+    }
+
+    .org-current-logo-link,
+    .org-no-logo {
+        width: 70px;
+        height: 70px;
+    }
+
+    .org-edit-upload-wrapper {
+        align-items: flex-start;
+        padding: 12px;
+        gap: 9px;
+    }
+
+    .org-edit-upload-icon {
+        width: 37px;
+        height: 37px;
+        font-size: 15px;
+    }
+
+    .org-edit-form-actions {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .org-edit-cancel-btn,
+    .org-edit-update-btn {
+        width: 100%;
+    }
+
+}

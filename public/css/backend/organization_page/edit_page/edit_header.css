@@ -1,0 +1,86 @@
+
+/* =========================================================
+   ORGANIZATION EDIT - PAGE HEADER
+========================================================= */
+
+.org-edit-page {
+    --org-navy: #18364b;
+    --org-deep: #102b3d;
+    --org-blue: #347da3;
+    --org-light-blue: #edf5fa;
+    --org-border: #e4eaf0;
+    --org-muted: #7b8997;
+    --org-text: #263b4d;
+    --org-green: #239b75;
+}
+
+.org-edit-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 22px;
+    padding: 5px 2px;
+}
+
+.org-edit-heading {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.org-edit-icon {
+    width: 49px;
+    height: 49px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: #fff;
+    background: linear-gradient(135deg, #244e69, #347da3);
+    border-radius: 13px;
+    font-size: 19px;
+    box-shadow: 0 5px 14px rgba(37, 91, 124, .17);
+}
+
+.org-edit-heading h3 {
+    color: var(--org-navy);
+    font-size: 22px;
+    font-weight: 750;
+    margin: 0 0 5px;
+    letter-spacing: -.45px;
+}
+
+.org-edit-heading p {
+    color: var(--org-muted);
+    font-size: 13px;
+    margin: 0;
+}
+
+.org-edit-back-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 9px 15px;
+    color: #526678;
+    background: #fff;
+    border: 1px solid var(--org-border);
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 650;
+    text-decoration: none !important;
+    transition: all .2s ease;
+}
+
+.org-edit-back-btn:hover {
+    color: #fff;
+    background: var(--org-navy);
+    border-color: var(--org-navy);
+    transform: translateY(-1px);
+}
+
+.org-edit-back-btn i {
+    font-size: 12px;
+}

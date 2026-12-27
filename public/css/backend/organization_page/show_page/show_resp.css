@@ -1,0 +1,178 @@
+
+/* =========================================================
+   ORGANIZATION SHOW - RESPONSIVE DESIGN
+========================================================= */
+
+@media (max-width: 991.98px) {
+
+    .org-show-profile {
+        align-items: flex-start;
+    }
+
+    .org-profile-status {
+        margin-left: 113px;
+    }
+
+    .org-media-content {
+        gap: 18px;
+    }
+
+}
+
+@media (max-width: 767.98px) {
+
+    .org-show-header {
+        align-items: flex-start;
+    }
+
+    .org-show-heading {
+        gap: 11px;
+    }
+
+    .org-show-heading-icon {
+        width: 43px;
+        height: 43px;
+        font-size: 17px;
+    }
+
+    .org-show-heading h3 {
+        font-size: 19px;
+    }
+
+    .org-show-header-actions {
+        width: 100%;
+    }
+
+    .org-show-back-btn,
+    .org-show-edit-btn {
+        padding: 8px 11px;
+        font-size: 11px;
+    }
+
+    .org-show-profile {
+        padding: 19px;
+    }
+
+    .org-profile-logo {
+        width: 78px;
+        height: 78px;
+    }
+
+    .org-profile-info h4 {
+        font-size: 18px;
+    }
+
+    .org-profile-status {
+        margin-left: 97px;
+    }
+
+    .org-show-card-header {
+        padding: 15px 16px;
+    }
+
+    .org-show-card-body {
+        padding: 17px;
+    }
+
+    .org-media-preview {
+        width: 200px;
+    }
+
+}
+
+@media (max-width: 575.98px) {
+
+    .org-show-header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .org-show-heading h3 {
+        font-size: 17px;
+    }
+
+    .org-show-heading p {
+        font-size: 11px;
+    }
+
+    .org-show-header-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .org-show-back-btn,
+    .org-show-edit-btn {
+        padding: 9px 7px;
+        font-size: 10px;
+    }
+
+    .org-show-profile {
+        flex-direction: column;
+        gap: 15px;
+        padding: 16px;
+    }
+
+    .org-profile-main {
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .org-profile-logo {
+        width: 65px;
+        height: 65px;
+        padding: 6px;
+    }
+
+    .org-profile-info h4 {
+        font-size: 16px;
+    }
+
+    .org-profile-meta {
+        gap: 8px;
+    }
+
+    .org-profile-meta span {
+        font-size: 10px;
+    }
+
+    .org-profile-slogan {
+        font-size: 11px;
+    }
+
+    .org-profile-status {
+        margin-left: 0;
+    }
+
+    .org-detail-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .org-detail-item:nth-last-child(-n+2) {
+        border-bottom: 1px solid #edf0f3;
+    }
+
+    .org-detail-item:last-child {
+        border-bottom: none;
+    }
+
+    .org-media-content {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 17px;
+    }
+
+    .org-media-preview {
+        width: 100%;
+        min-height: 125px;
+    }
+
+    .org-media-image-link {
+        height: 95px;
+    }
+
+    .org-media-empty {
+        align-items: flex-start;
+        padding: 13px;
+    }
+
+}

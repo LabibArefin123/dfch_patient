@@ -1,0 +1,250 @@
+
+/* =========================================================
+   ORGANIZATION EDIT - LOGO MANAGEMENT
+========================================================= */
+
+.org-edit-logo-layout {
+    display: grid;
+    grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+    gap: 20px;
+}
+
+.org-current-logo,
+.org-replace-logo {
+    min-width: 0;
+    padding: 17px;
+    background: #f9fbfd;
+    border: 1px solid #e7edf2;
+    border-radius: 10px;
+}
+
+.org-logo-label,
+.org-replace-logo > label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+    color: #344c60;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.org-logo-label i {
+    color: #347da3;
+    font-size: 13px;
+}
+
+.org-current-logo-preview {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 105px;
+    padding: 12px;
+    background: #fff;
+    border: 1px solid #e9eef2;
+    border-radius: 9px;
+}
+
+.org-current-logo-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 88px;
+    height: 88px;
+    flex-shrink: 0;
+    padding: 6px;
+    background: #f8fafb;
+    border: 1px solid #e7edf2;
+    border-radius: 9px;
+}
+
+.org-current-logo-link img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.org-logo-info {
+    min-width: 0;
+}
+
+.org-logo-info strong {
+    display: block;
+    margin-bottom: 7px;
+    color: #344c60;
+    font-size: 12px;
+}
+
+.org-file-status {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-bottom: 7px;
+    font-size: 11px;
+    font-weight: 650;
+}
+
+.org-file-status.found {
+    color: #239b75;
+}
+
+.org-file-status.missing {
+    color: #d45b61;
+}
+
+.org-logo-info > a {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: #347da3;
+    font-size: 11px;
+    font-weight: 650;
+    text-decoration: none;
+}
+
+.org-logo-info > a:hover {
+    color: #18364b;
+    text-decoration: underline;
+}
+
+.org-logo-info > a i {
+    font-size: 9px;
+}
+
+.org-no-logo {
+    width: 88px;
+    height: 88px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: #aab7c1;
+    background: #f3f6f8;
+    border: 1px dashed #cbd5de;
+    border-radius: 9px;
+    font-size: 25px;
+}
+
+/* Replacement Upload */
+
+.org-edit-upload-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 15px;
+    background: #fff;
+    border: 1px dashed #c8d8e4;
+    border-radius: 9px;
+    transition: all .2s ease;
+}
+
+.org-edit-upload-wrapper:hover {
+    background: #f5f9fc;
+    border-color: #4389ae;
+}
+
+.org-edit-upload-icon {
+    width: 43px;
+    height: 43px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: #347da3;
+    background: #e5f1f8;
+    border-radius: 10px;
+    font-size: 18px;
+}
+
+.org-edit-upload-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.org-edit-upload-content input[type="file"] {
+    width: 100%;
+    color: #647586;
+    font-size: 11px;
+}
+
+.org-edit-upload-content input[type="file"]::file-selector-button {
+    padding: 7px 11px;
+    margin-right: 8px;
+    color: #315f7b;
+    background: #e6f1f7;
+    border: 1px solid #d1e2ec;
+    border-radius: 6px;
+    font-size: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.org-edit-upload-content input[type="file"]::file-selector-button:hover {
+    background: #d9eaf4;
+}
+
+.org-edit-upload-content > span {
+    display: block;
+    margin-top: 7px;
+    color: #96a2ad;
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+.org-edit-upload-error {
+    display: block;
+    margin-top: 7px;
+    font-size: 11px;
+}
+
+.org-edit-upload-note {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 11px 0 0;
+    color: #85939f;
+    font-size: 10px;
+}
+
+.org-edit-upload-note i {
+    color: #4389ae;
+}
+
+/* New Logo Preview */
+
+.org-new-logo-preview {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px;
+    margin-top: 12px;
+    background: #f3faf6;
+    border: 1px solid #dceee3;
+    border-radius: 9px;
+}
+
+.org-new-logo-preview img {
+    width: 55px;
+    height: 55px;
+    padding: 4px;
+    object-fit: contain;
+    background: #fff;
+    border: 1px solid #e4ece7;
+    border-radius: 7px;
+}
+
+.org-new-logo-preview strong {
+    display: block;
+    margin-bottom: 4px;
+    color: #315b48;
+    font-size: 11px;
+}
+
+.org-new-logo-preview span {
+    display: block;
+    color: #82958a;
+    font-size: 10px;
+    overflow-wrap: anywhere;
+}

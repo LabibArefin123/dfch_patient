@@ -1,4 +1,3 @@
-
 @extends('adminlte::page')
 
 @section('title', 'Organizations')
@@ -11,7 +10,7 @@
     <link rel="stylesheet" href="{{ asset('css/backend/organization_page/index_page/org_resp.css') }}">
 @stop
 
-@section('content_header')
+@section('content')
     <div class="org-page-header">
         <div class="org-header-content">
             <div class="org-header-icon">
@@ -31,9 +30,6 @@
             <span>Add Organization</span>
         </a>
     </div>
-@stop
-
-@section('content')
 
     <div class="org-overview">
         <div class="org-overview-card">
@@ -112,18 +108,13 @@
                             <td class="text-center">
                                 @if ($organization->logo_url)
                                     @if ($organization->logo_type === 'pdf')
-                                        <a href="{{ $organization->logo_url }}"
-                                            target="_blank"
-                                            class="org-pdf-link">
+                                        <a href="{{ $organization->logo_url }}" target="_blank" class="org-pdf-link">
                                             <i class="fas fa-file-pdf"></i>
                                             PDF
                                         </a>
                                     @else
-                                        <a href="{{ $organization->logo_url }}"
-                                            target="_blank"
-                                            class="org-logo-link">
-                                            <img src="{{ $organization->logo_url }}"
-                                                alt="{{ $organization->name }} Logo"
+                                        <a href="{{ $organization->logo_url }}" target="_blank" class="org-logo-link">
+                                            <img src="{{ $organization->logo_url }}" alt="{{ $organization->name }} Logo"
                                                 class="org-logo">
                                         </a>
                                     @endif
@@ -178,26 +169,22 @@
                             <td>
                                 <div class="org-actions">
                                     <a href="{{ route('organizations.show', $organization->id) }}"
-                                        class="org-action-btn org-show-btn"
-                                        title="View Organization">
+                                        class="org-action-btn org-show-btn" title="View Organization">
                                         <i class="fas fa-eye"></i>
                                     </a>
 
                                     <a href="{{ route('organizations.edit', $organization->id) }}"
-                                        class="org-action-btn org-edit-btn"
-                                        title="Edit Organization">
+                                        class="org-action-btn org-edit-btn" title="Edit Organization">
                                         <i class="fas fa-edit"></i>
                                     </a>
 
-                                    <form action="{{ route('organizations.destroy', $organization->id) }}"
-                                        method="POST"
+                                    <form action="{{ route('organizations.destroy', $organization->id) }}" method="POST"
                                         class="d-inline"
                                         onsubmit="return confirm('Are you sure you want to delete this organization?');">
                                         @csrf
                                         @method('DELETE')
 
-                                        <button type="submit"
-                                            class="org-action-btn org-delete-btn"
+                                        <button type="submit" class="org-action-btn org-delete-btn"
                                             title="Delete Organization">
                                             <i class="fas fa-trash-alt"></i>
                                         </button>
@@ -215,8 +202,7 @@
                                     <h5>No Organizations Found</h5>
                                     <p>Start by adding your first organization.</p>
 
-                                    <a href="{{ route('organizations.create') }}"
-                                        class="org-add-btn">
+                                    <a href="{{ route('organizations.create') }}" class="org-add-btn">
                                         <i class="fas fa-plus"></i>
                                         Add Organization
                                     </a>

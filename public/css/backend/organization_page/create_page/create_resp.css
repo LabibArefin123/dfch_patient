@@ -1,0 +1,116 @@
+/* =========================================================
+   ORGANIZATION CREATE - RESPONSIVE DESIGN
+========================================================= */
+
+@media (max-width: 767.98px) {
+
+    .org-create-header {
+        align-items: flex-start;
+    }
+
+    .org-create-heading {
+        gap: 11px;
+    }
+
+    .org-create-icon {
+        width: 43px;
+        height: 43px;
+        font-size: 17px;
+    }
+
+    .org-create-heading h3 {
+        font-size: 19px;
+    }
+
+    .org-back-btn {
+        padding: 8px 11px;
+        font-size: 11px;
+    }
+
+    .org-card-header {
+        padding: 16px;
+    }
+
+    .org-card-body {
+        padding: 19px 16px;
+    }
+
+    .org-required-note {
+        display: none;
+    }
+
+    .org-section-heading {
+        margin-bottom: 18px;
+    }
+
+    .org-create-page .form-group {
+        margin-bottom: 16px;
+    }
+
+    .org-form-section {
+        padding-bottom: 17px;
+        margin-bottom: 19px;
+    }
+
+    .org-form-actions {
+        padding-top: 17px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .org-create-header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .org-back-btn {
+        align-self: flex-start;
+    }
+
+    .org-create-heading h3 {
+        font-size: 17px;
+    }
+
+    .org-create-heading p {
+        font-size: 11px;
+    }
+
+    .org-card-header {
+        gap: 10px;
+    }
+
+    .org-card-header h5 {
+        font-size: 13px;
+    }
+
+    .org-card-header p {
+        font-size: 10px;
+    }
+
+    .org-card-body {
+        padding: 17px 13px;
+    }
+
+    .org-upload-wrapper {
+        align-items: flex-start;
+        padding: 13px;
+        gap: 10px;
+    }
+
+    .org-upload-icon {
+        width: 37px;
+        height: 37px;
+        font-size: 15px;
+    }
+
+    .org-form-actions {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .org-cancel-btn,
+    .org-save-btn {
+        width: 100%;
+    }
+}

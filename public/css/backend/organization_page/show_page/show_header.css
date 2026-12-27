@@ -1,0 +1,107 @@
+
+/* =========================================================
+   ORGANIZATION SHOW - PAGE HEADER
+========================================================= */
+
+.org-show-page {
+    --org-navy: #18364b;
+    --org-deep: #102b3d;
+    --org-blue: #347da3;
+    --org-light-blue: #edf5fa;
+    --org-border: #e4eaf0;
+    --org-muted: #7b8997;
+    --org-text: #263b4d;
+    --org-green: #239b75;
+}
+
+.org-show-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 22px;
+    padding: 5px 2px;
+}
+
+.org-show-heading {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.org-show-heading-icon {
+    width: 49px;
+    height: 49px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: #fff;
+    background: linear-gradient(135deg, #244e69, #347da3);
+    border-radius: 13px;
+    font-size: 19px;
+    box-shadow: 0 5px 14px rgba(37, 91, 124, .17);
+}
+
+.org-show-heading h3 {
+    color: var(--org-navy);
+    font-size: 22px;
+    font-weight: 750;
+    margin: 0 0 5px;
+    letter-spacing: -.45px;
+}
+
+.org-show-heading p {
+    color: var(--org-muted);
+    font-size: 13px;
+    margin: 0;
+}
+
+.org-show-header-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.org-show-back-btn,
+.org-show-edit-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 9px 14px;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none !important;
+    transition: all .2s ease;
+}
+
+.org-show-back-btn {
+    color: #526678;
+    background: #fff;
+    border: 1px solid var(--org-border);
+}
+
+.org-show-back-btn:hover {
+    color: #fff;
+    background: var(--org-navy);
+    border-color: var(--org-navy);
+    transform: translateY(-1px);
+}
+
+.org-show-edit-btn {
+    color: #fff;
+    background: linear-gradient(135deg, #347da3, #28688d);
+    border: 1px solid #28688d;
+    box-shadow: 0 4px 10px rgba(52, 125, 163, .15);
+}
+
+.org-show-edit-btn:hover {
+    color: #fff;
+    background: #183f59;
+    border-color: #183f59;
+    transform: translateY(-1px);
+}

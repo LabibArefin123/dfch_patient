@@ -1,0 +1,170 @@
+
+/* =========================================================
+   ORGANIZATION SHOW - DETAILS CARDS
+========================================================= */
+
+.org-show-content {
+    margin-left: -8px;
+    margin-right: -8px;
+}
+
+.org-show-content > div {
+    padding-left: 8px;
+    padding-right: 8px;
+}
+
+.org-show-card {
+    background: #fff;
+    border: 1px solid #e7edf2;
+    border-radius: 13px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(28, 55, 77, .04);
+}
+
+.org-show-card-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 17px 20px;
+    background: linear-gradient(115deg, #f8fbfd, #f1f7fb);
+    border-bottom: 1px solid #e8eef3;
+}
+
+.org-show-card-icon {
+    width: 37px;
+    height: 37px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: #347da3;
+    background: #e3f0f8;
+    border-radius: 9px;
+    font-size: 15px;
+}
+
+.org-show-card-icon.contact {
+    color: #238d70;
+    background: #e6f5ee;
+}
+
+.org-show-card-icon.media {
+    color: #8066b4;
+    background: #f0ebfa;
+}
+
+.org-show-card-header h5 {
+    color: #18364b;
+    font-size: 14px;
+    font-weight: 750;
+    margin: 0 0 4px;
+}
+
+.org-show-card-header p {
+    color: #8996a2;
+    font-size: 11px;
+    margin: 0;
+}
+
+.org-show-card-body {
+    padding: 20px;
+}
+
+/* Basic Information */
+
+.org-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 23px;
+}
+
+.org-detail-item {
+    min-width: 0;
+    padding: 15px 0;
+    border-bottom: 1px solid #edf0f3;
+}
+
+.org-detail-item:nth-last-child(-n+2) {
+    border-bottom: none;
+}
+
+.org-detail-label {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 8px;
+    color: #8b98a4;
+    font-size: 10px;
+    font-weight: 650;
+}
+
+.org-detail-label i {
+    color: #4b8aab;
+    font-size: 11px;
+}
+
+.org-detail-item strong {
+    display: block;
+    color: #344c60;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+/* Contact Information */
+
+.org-contact-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.org-contact-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 0;
+    border-bottom: 1px solid #edf0f3;
+}
+
+.org-contact-item:last-child {
+    border-bottom: none;
+}
+
+.org-contact-icon {
+    width: 37px;
+    height: 37px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: #347da3;
+    background: #edf5fa;
+    border-radius: 9px;
+    font-size: 14px;
+}
+
+.org-contact-icon.landline {
+    color: #238d70;
+    background: #e9f5ef;
+}
+
+.org-contact-info {
+    min-width: 0;
+}
+
+.org-contact-info span {
+    display: block;
+    margin-bottom: 4px;
+    color: #8996a2;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.org-contact-info strong {
+    display: block;
+    color: #344c60;
+    font-size: 12px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}

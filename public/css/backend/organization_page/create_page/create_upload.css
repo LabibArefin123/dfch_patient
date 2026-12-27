@@ -1,0 +1,110 @@
+/* =========================================================
+   ORGANIZATION CREATE - LOGO UPLOAD
+========================================================= */
+
+.org-upload-group {
+    margin-bottom: 0 !important;
+}
+
+.org-upload-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 17px;
+    background: #f8fbfd;
+    border: 1px dashed #c8d8e4;
+    border-radius: 10px;
+    transition: all .2s ease;
+}
+
+.org-upload-wrapper:hover {
+    background: #f1f7fb;
+    border-color: #4389ae;
+}
+
+.org-upload-icon {
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: #347da3;
+    background: #e5f1f8;
+    border-radius: 11px;
+    font-size: 19px;
+}
+
+.org-upload-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.org-upload-content input[type="file"] {
+    width: 100%;
+    color: #647586;
+    font-size: 12px;
+}
+
+.org-upload-content input[type="file"]::file-selector-button {
+    padding: 7px 12px;
+    margin-right: 10px;
+    color: #315f7b;
+    background: #e6f1f7;
+    border: 1px solid #d1e2ec;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.org-upload-content input[type="file"]::file-selector-button:hover {
+    background: #d9eaf4;
+}
+
+.org-upload-hint {
+    display: block;
+    margin-top: 6px;
+    color: #96a2ad;
+    font-size: 11px;
+}
+
+.org-upload-error {
+    display: block;
+    margin-top: 7px;
+    font-size: 11px;
+}
+
+.org-logo-preview {
+    align-items: center;
+    gap: 13px;
+    padding: 12px;
+    margin-top: 13px;
+    background: #f5faf7;
+    border: 1px solid #dceee3;
+    border-radius: 9px;
+}
+
+.org-logo-preview img {
+    width: 58px;
+    height: 58px;
+    object-fit: contain;
+    padding: 5px;
+    background: #fff;
+    border: 1px solid #e6ece8;
+    border-radius: 8px;
+}
+
+.org-logo-preview strong {
+    display: block;
+    color: #315b48;
+    font-size: 12px;
+    margin-bottom: 4px;
+}
+
+.org-logo-preview span {
+    display: block;
+    color: #82958a;
+    font-size: 11px;
+}
