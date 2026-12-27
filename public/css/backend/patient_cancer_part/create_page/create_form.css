@@ -1,0 +1,341 @@
+
+/* =========================================================
+   PATIENT CANCER REPORT - MAIN FORM LAYOUT
+========================================================= */
+
+.cancer-form-card {
+    overflow: hidden;
+    background: #ffffff;
+    border: 1px solid #e6ebf0;
+    border-radius: 13px;
+    box-shadow: 0 6px 24px rgba(35, 52, 71, 0.055);
+}
+
+.cancer-form-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    min-height: 82px;
+    padding: 17px 23px;
+    background: #ffffff;
+    border-bottom: 1px solid #edf0f3;
+}
+
+.cancer-form-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.cancer-form-heading-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    color: #c43e50;
+    font-size: 17px;
+    background: #fff0f2;
+    border-radius: 10px;
+}
+
+.cancer-form-heading h3 {
+    margin: 0;
+    color: #273b4e;
+    font-size: 16px;
+    font-weight: 750;
+}
+
+.cancer-form-heading p {
+    margin: 4px 0 0;
+    color: #8995a1;
+    font-size: 11.5px;
+}
+
+.cancer-required-note {
+    color: #87929e;
+    font-size: 11.5px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.cancer-required-note span,
+.cancer-field-group label .required-star {
+    color: #dc3545;
+}
+
+.cancer-form-body {
+    padding: 24px;
+}
+
+.cancer-section-card {
+    height: 100%;
+    padding: 20px;
+    background: #ffffff;
+    border: 1px solid #e8edf2;
+    border-radius: 11px;
+    box-shadow: 0 3px 12px rgba(35, 52, 71, 0.035);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cancer-section-card:hover {
+    border-color: #e4c6cb;
+    box-shadow: 0 5px 17px rgba(35, 52, 71, 0.055);
+}
+
+.cancer-section-heading {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-bottom: 20px;
+}
+
+.cancer-section-heading h4 {
+    margin: 0;
+    color: #2d4052;
+    font-size: 13.5px;
+    font-weight: 750;
+}
+
+.cancer-section-heading p {
+    margin: 4px 0 0;
+    color: #929da8;
+    font-size: 11px;
+}
+
+.cancer-section-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 37px;
+    width: 37px;
+    height: 37px;
+    font-size: 15px;
+    border-radius: 9px;
+}
+
+.patient-icon {
+    color: #3275b8;
+    background: #edf5ff;
+}
+
+.total-icon {
+    color: #c43e50;
+    background: #fff0f2;
+}
+
+.remarks-icon {
+    color: #168a9a;
+    background: #eaf9fb;
+}
+
+.upload-icon {
+    color: #258c6a;
+    background: #eaf8f1;
+}
+
+.description-icon {
+    color: #6b64b5;
+    background: #f1efff;
+}
+
+/* Patient Information Card */
+
+.cancer-patient-info-card {
+    overflow: hidden;
+    background: #ffffff;
+    border: 1px solid #e5ebf0;
+    border-radius: 11px;
+    box-shadow: 0 3px 12px rgba(35, 52, 71, 0.035);
+}
+
+.cancer-patient-info-header {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 15px 18px;
+    background: #f9fbfd;
+    border-bottom: 1px solid #edf1f4;
+}
+
+.cancer-patient-info-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 35px;
+    height: 35px;
+    color: #3275b8;
+    background: #eaf3ff;
+    border-radius: 9px;
+}
+
+.cancer-patient-info-header h4 {
+    margin: 0;
+    color: #304457;
+    font-size: 13px;
+    font-weight: 750;
+}
+
+.cancer-patient-info-header p {
+    margin: 3px 0 0;
+    color: #929da8;
+    font-size: 10.5px;
+}
+
+.cancer-patient-info-body {
+    min-height: 135px;
+    padding: 17px;
+}
+
+/* Empty Patient State */
+
+.patient-empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 120px;
+    text-align: center;
+}
+
+.patient-empty-state-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 43px;
+    height: 43px;
+    margin-bottom: 9px;
+    color: #8c9bab;
+    font-size: 17px;
+    background: #f0f3f6;
+    border-radius: 50%;
+}
+
+.patient-empty-state h5 {
+    margin: 0;
+    color: #43566a;
+    font-size: 12.5px;
+    font-weight: 750;
+}
+
+.patient-empty-state p {
+    margin: 5px 0 0;
+    color: #99a3ad;
+    font-size: 11px;
+}
+
+/* Cancer Count */
+
+.cancer-count-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    padding: 12px;
+    margin-top: 23px;
+    color: #8c5360;
+    font-size: 11px;
+    line-height: 1.6;
+    background: #fff5f6;
+    border: 1px solid #f6e1e4;
+    border-radius: 8px;
+}
+
+.cancer-count-note i {
+    margin-top: 2px;
+    color: #c43e50;
+}
+
+/* Content Sections */
+
+.cancer-content-section {
+    padding: 21px;
+    margin-top: 20px;
+    background: #ffffff;
+    border: 1px solid #e8edf2;
+    border-radius: 11px;
+}
+
+.cancer-content-section > .cancer-section-heading {
+    padding-bottom: 15px;
+    margin-bottom: 17px;
+    border-bottom: 1px solid #edf0f3;
+}
+
+/* Footer */
+
+.cancer-form-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 17px 24px;
+    background: #fafbfd;
+    border-top: 1px solid #e9eef2;
+}
+
+.cancer-footer-note {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #87939f;
+    font-size: 11px;
+}
+
+.cancer-footer-note i {
+    color: #6e9b82;
+}
+
+.cancer-footer-actions {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.cancer-reset-btn,
+.cancer-submit-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 39px;
+    padding: 0 17px;
+    font-size: 12px;
+    font-weight: 700;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.cancer-reset-btn {
+    color: #667586;
+    background: #ffffff;
+    border-color: #dce3e9;
+}
+
+.cancer-reset-btn:hover {
+    color: #34485b;
+    background: #f0f3f6;
+    border-color: #cbd5de;
+}
+
+.cancer-submit-btn {
+    color: #ffffff;
+    background: linear-gradient(135deg, #26976f, #187d5c);
+    box-shadow: 0 4px 10px rgba(31, 139, 101, 0.16);
+}
+
+.cancer-submit-btn:hover {
+    color: #ffffff;
+    background: linear-gradient(135deg, #218764, #146b4e);
+    box-shadow: 0 6px 14px rgba(31, 139, 101, 0.23);
+    transform: translateY(-1px);
+}
+
+.cancer-reset-btn:focus,
+.cancer-submit-btn:focus,
+.cancer-back-btn:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(196, 62, 80, 0.12);
+}

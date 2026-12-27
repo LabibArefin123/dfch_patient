@@ -1,0 +1,164 @@
+
+/* =========================================================
+   PATIENT CANCER REPORT - IMAGE UPLOAD & PREVIEW
+========================================================= */
+
+.cancer-upload-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 27px 20px;
+    text-align: center;
+    background: #f8fbf9;
+    border: 1.5px dashed #b8d8c9;
+    border-radius: 10px;
+    transition: all 0.2s ease;
+}
+
+.cancer-upload-area:hover {
+    background: #f2faf5;
+    border-color: #60a987;
+}
+
+.cancer-upload-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 53px;
+    height: 53px;
+    margin-bottom: 12px;
+    color: #278b66;
+    font-size: 22px;
+    background: #e5f5ec;
+    border-radius: 14px;
+}
+
+.cancer-upload-text h5 {
+    margin: 0;
+    color: #304b3e;
+    font-size: 13px;
+    font-weight: 750;
+}
+
+.cancer-upload-text p {
+    margin: 5px 0 13px;
+    color: #91a098;
+    font-size: 11px;
+}
+
+.cancer-file-input {
+    display: block;
+    width: 100%;
+    max-width: 430px;
+    min-height: 40px;
+    padding: 5px;
+    color: #697a70;
+    font-size: 11.5px;
+    background: #ffffff;
+    border: 1px solid #dce9e1;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.cancer-file-input:focus {
+    border-color: #65aa89;
+    box-shadow: 0 0 0 3px rgba(39, 139, 102, 0.09);
+    outline: none;
+}
+
+.cancer-file-input::file-selector-button {
+    height: 29px;
+    padding: 0 11px;
+    margin-right: 10px;
+    color: #287c5d;
+    font-size: 11px;
+    font-weight: 700;
+    background: #e9f6ef;
+    border: 0;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.cancer-upload-area .cancer-field-hint {
+    margin-top: 10px;
+}
+
+/* Preview Container */
+
+.cancer-preview-wrapper {
+    margin-top: 20px;
+}
+
+.cancer-preview-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 10px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid #edf0f3;
+}
+
+.cancer-preview-heading h5 {
+    margin: 0;
+    color: #43566a;
+    font-size: 12px;
+    font-weight: 750;
+}
+
+.cancer-preview-heading h5 i {
+    margin-right: 6px;
+    color: #288c69;
+}
+
+/* Existing preview cards */
+
+#previewContainer {
+    row-gap: 14px;
+}
+
+#previewContainer > [class*="col-"] {
+    margin-bottom: 12px;
+}
+
+#previewContainer .card,
+#previewContainer .preview-card {
+    overflow: hidden;
+    height: 100%;
+    background: #ffffff;
+    border: 1px solid #e5ebef;
+    border-radius: 9px;
+    box-shadow: 0 3px 12px rgba(35, 52, 71, 0.055);
+}
+
+#previewContainer img {
+    display: block;
+    width: 100%;
+    max-height: 210px;
+    object-fit: cover;
+    background: #f2f5f7;
+}
+
+#previewContainer .card-body {
+    padding: 11px;
+}
+
+#previewContainer .card-title,
+#previewContainer h6 {
+    color: #46596b;
+    font-size: 11.5px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+#previewContainer .btn,
+#previewContainer button {
+    font-size: 11px;
+    border-radius: 6px;
+}
+
+/* Empty preview spacing */
+
+#previewContainer:empty {
+    display: none;
+}

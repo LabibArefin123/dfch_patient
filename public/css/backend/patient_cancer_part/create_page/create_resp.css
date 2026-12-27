@@ -1,0 +1,165 @@
+
+/* =========================================================
+   PATIENT CANCER REPORT - RESPONSIVE STYLES
+========================================================= */
+
+@media (max-width: 991.98px) {
+    .cancer-form-body {
+        padding: 20px;
+    }
+
+    .cancer-section-card {
+        min-height: auto;
+    }
+
+    .cancer-count-note {
+        margin-top: 18px;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .cancer-create-page {
+        padding-top: 4px;
+    }
+
+    .cancer-page-header {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 18px;
+        gap: 15px;
+    }
+
+    .cancer-header-icon {
+        flex-basis: 46px;
+        width: 46px;
+        height: 46px;
+        font-size: 19px;
+    }
+
+    .cancer-header-text h1 {
+        font-size: 19px;
+    }
+
+    .cancer-header-text p {
+        font-size: 11px;
+        line-height: 1.5;
+    }
+
+    .cancer-back-btn {
+        width: 100%;
+    }
+
+    .cancer-form-card-header {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 16px 18px;
+        gap: 10px;
+    }
+
+    .cancer-form-heading h3 {
+        font-size: 14px;
+    }
+
+    .cancer-form-body {
+        padding: 16px;
+    }
+
+    .cancer-section-card,
+    .cancer-content-section {
+        padding: 16px;
+    }
+
+    .cancer-section-heading {
+        margin-bottom: 16px;
+    }
+
+    .cancer-form-footer {
+        align-items: stretch;
+        flex-direction: column;
+        padding: 16px;
+    }
+
+    .cancer-footer-note {
+        line-height: 1.5;
+    }
+
+    .cancer-footer-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        width: 100%;
+    }
+
+    .cancer-reset-btn,
+    .cancer-submit-btn {
+        width: 100%;
+        padding: 0 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    .cancer-header-content {
+        align-items: flex-start;
+        gap: 11px;
+    }
+
+    .cancer-header-icon {
+        flex-basis: 40px;
+        width: 40px;
+        height: 40px;
+        font-size: 17px;
+        border-radius: 10px;
+    }
+
+    .cancer-header-text h1 {
+        font-size: 17px;
+    }
+
+    .cancer-header-text p {
+        font-size: 10.5px;
+    }
+
+    .cancer-form-body {
+        padding: 12px;
+    }
+
+    .cancer-section-card,
+    .cancer-content-section {
+        padding: 13px;
+    }
+
+    .cancer-section-heading h4 {
+        font-size: 12.5px;
+    }
+
+    .cancer-section-heading p {
+        font-size: 10px;
+    }
+
+    .cancer-patient-info-header {
+        padding: 12px;
+    }
+
+    .cancer-patient-info-body {
+        padding: 12px;
+    }
+
+    .cancer-validation-alert {
+        padding: 13px;
+    }
+
+    .cancer-alert-content ul {
+        font-size: 11.5px;
+    }
+
+    .cancer-upload-area {
+        padding: 20px 12px;
+    }
+
+    .cancer-file-input {
+        font-size: 10px;
+    }
+
+    .cancer-footer-actions {
+        grid-template-columns: 1fr;
+    }
+}

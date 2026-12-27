@@ -3,12 +3,15 @@
 namespace App\Http\Controllers;
 
 use App\Models\Patient;
+use App\Models\PatientCancer;
 use App\Models\PatientCancerPhoto;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\Rule;
 use Illuminate\Support\Str;
 use Spatie\Image\Image;
+use Throwable;
 use Spatie\Image\Enums\Fit;
 use Illuminate\Support\Facades\File;
 use Carbon\Carbon;
@@ -18,10 +21,14 @@ class PatientCancerPhotoController extends Controller
 {
     /** Display a listing. */
 
+
     public function index(Request $request)
     {
         if ($request->ajax()) {
-            $query = PatientCancerPhoto::with('patient')
+            $query = PatientCancerPhoto::with([
+                'patient',
+                'cancers',
+            ])
                 ->select('patient_cancer_photos.*')
                 ->latest();
 
@@ -35,25 +42,26 @@ class PatientCancerPhotoController extends Controller
 
                     $query->where(function ($q) use ($search) {
                         $q->whereHas('patient', function ($patientQuery) use ($search) {
-                            $patientQuery->where('patient_name', 'like', "%{$search}%")
+                            $patientQuery
+                                ->where('patient_name', 'like', "%{$search}%")
                                 ->orWhere('patient_code', 'like', "%{$search}%");
-                        })->orWhere('cancer_remarks', 'like', "%{$search}%");
+                        })
+                            ->orWhere('cancer_remarks', 'like', "%{$search}%");
                     });
                 }, true)
 
                 ->addIndexColumn()
-
 
                 ->addColumn('patient', function ($report) {
                     $patient = $report->patient;
 
                     if (!$patient) {
                         return '
-                            <div class="cancer-patient-empty">
-                                <i class="fas fa-user-slash"></i>
-                                <span>Patient unavailable</span>
-                            </div>
-                        ';
+                        <div class="cancer-patient-empty">
+                            <i class="fas fa-user-slash"></i>
+                            <span>Patient unavailable</span>
+                        </div>
+                    ';
                     }
 
                     $name = e($patient->patient_name ?? 'Unknown Patient');
@@ -88,7 +96,6 @@ class PatientCancerPhotoController extends Controller
                 ';
                 })
 
-
                 ->addColumn('total_cancer', function ($report) {
                     return '
                     <span class="cancer-count-badge">
@@ -98,9 +105,17 @@ class PatientCancerPhotoController extends Controller
                 ';
                 })
 
-
                 ->addColumn('photos', function ($report) {
-                    $photos = $this->normalizeCancerArray($report->xray_photo);
+                    $photos = $report->cancers
+                        ->flatMap(function ($cancer) {
+                            return $this->normalizeCancerArray(
+                                $cancer->xray_photo
+                            );
+                        })
+                        ->filter()
+                        ->unique()
+                        ->values()
+                        ->all();
 
                     if (empty($photos)) {
                         return '<span class="cancer-muted">No images</span>';
@@ -109,7 +124,7 @@ class PatientCancerPhotoController extends Controller
                     $html = '<div class="cancer-photo-list">';
 
                     foreach (array_slice($photos, 0, 4) as $index => $photo) {
-                        $url = asset($photo);
+                        $url = asset(ltrim($photo, '/'));
 
                         $html .= '
                         <button type="button"
@@ -136,13 +151,9 @@ class PatientCancerPhotoController extends Controller
                     return $html;
                 })
 
-
                 ->addColumn('description', function ($report) {
-                    $descriptions = $this->normalizeCancerArray(
-                        $report->xray_description
-                    );
-
-                    $descriptions = collect($descriptions)
+                    $descriptions = $report->cancers
+                        ->pluck('xray_description')
                         ->filter(fn($value) => is_string($value) && trim($value) !== '')
                         ->map(fn($value) => $this->cleanCancerText($value))
                         ->values()
@@ -155,16 +166,12 @@ class PatientCancerPhotoController extends Controller
                 })
 
                 ->addColumn('remarks', function ($report) {
-                    $remarks = $this->normalizeCancerArray($report->cancer_remarks);
-
-                    $remarks = collect($remarks)
-                        ->filter(fn($value) => is_string($value) && trim($value) !== '')
-                        ->map(fn($value) => $this->cleanCancerText($value))
-                        ->values()
-                        ->all();
+                    $remarks = $this->cleanCancerText(
+                        $report->cancer_remarks ?? ''
+                    );
 
                     return $this->cancerPreviewHtml(
-                        implode("\n\n", $remarks),
+                        $remarks,
                         'remarks'
                     );
                 })
@@ -172,9 +179,9 @@ class PatientCancerPhotoController extends Controller
                 ->addColumn('report_date', function ($report) {
                     return $report->created_at
                         ? '<div class="cancer-date">
-                            <i class="far fa-calendar-alt"></i>
-                            <span>' . e($report->created_at->format('d M Y')) . '</span>
-                       </div>'
+                        <i class="far fa-calendar-alt"></i>
+                        <span>' . e($report->created_at->format('d M Y')) . '</span>
+                    </div>'
                         : '<span class="cancer-muted">-</span>';
                 })
 
@@ -188,19 +195,20 @@ class PatientCancerPhotoController extends Controller
                         <a href="' . $showUrl . '"
                            class="cancer-action-btn view"
                            title="View report">
-                          View
+                            View
                         </a>
 
                         <a href="' . $editUrl . '"
                            class="cancer-action-btn edit"
-                           title="Edit report">Edit
+                           title="Edit report">
+                            Edit
                         </a>
 
                         <button type="button"
                            class="cancer-action-btn delete cancer-delete-btn"
                            data-url="' . e($deleteUrl) . '"
                            title="Delete report">
-                           Delete
+                            Delete
                         </button>
                     </div>
                 ';
@@ -228,6 +236,7 @@ class PatientCancerPhotoController extends Controller
             compact('totalReports', 'patientsWithReports')
         );
     }
+
 
     /**
      * Normalize JSON / array attributes.
@@ -400,102 +409,131 @@ class PatientCancerPhotoController extends Controller
      */
     public function store(Request $request)
     {
-        $request->validate([
-            'patient_id' => 'required|exists:patients,id',
-            'total_cancer' => 'required|integer|min:0',
-            'cancer_remarks' => 'nullable|string',
-            'xray_photo' => 'required|array',
-            'xray_photo.*' => 'image|mimes:jpg,jpeg,png,webp|max:12288',
-            'xray_description' => 'nullable|array',
-            'xray_description.*' => 'nullable|string|max:1000',
+        $validated = $request->validate([
+            'patient_id' => [
+                'required',
+                'exists:patients,id',
+            ],
+
+            'total_cancer' => [
+                'required',
+                'integer',
+                'min:1',
+                'max:50',
+            ],
+
+            'cancer_remarks' => [
+                'nullable',
+                'string',
+            ],
+
+            'cancers' => [
+                'required',
+                'array',
+                'min:1',
+                'max:50',
+            ],
+
+            'cancers.*.cancer_date' => [
+                'required',
+                'date',
+            ],
+
+            'cancers.*.xray_photo' => [
+                'nullable',
+                'array',
+            ],
+
+            'cancers.*.xray_photo.*' => [
+                'image',
+                'mimes:jpg,jpeg,png,webp',
+                'max:12288',
+            ],
+
+            'cancers.*.xray_description' => [
+                'nullable',
+                'string',
+            ],
         ]);
+
+        // Ensure the number of submitted records matches total_cancer.
+        if (count($validated['cancers']) !== (int) $validated['total_cancer']) {
+            return back()
+                ->withInput()
+                ->withErrors([
+                    'total_cancer' => 'The total cancer count must match the submitted cancer records.',
+                ]);
+        }
 
         DB::beginTransaction();
 
         $uploadedPhotos = [];
 
         try {
-            $patient = Patient::findOrFail($request->patient_id);
+            $patient = Patient::findOrFail($validated['patient_id']);
 
-            /* Build patient folder*/
-            $patientFolder = Str::slug($patient->patient_name) . '-' . $patient->id;
+            /*
+        |--------------------------------------------------------------------------
+        | Create Parent Cancer Report
+        |--------------------------------------------------------------------------
+        */
 
-            $relativeFolder = "uploads/patients/{$patientFolder}/cancer_photos";
-            $uploadPath = public_path($relativeFolder);
-
-            if (!File::exists($uploadPath)) {
-                File::makeDirectory($uploadPath, 0777, true);
-            }
-
-            /* Find Next Cancer Image Number*/
-            $nextNumber = 1;
-            $existingFiles = File::files($uploadPath);
-            foreach ($existingFiles as $file) {
-                if (preg_match('/^cancer_(\d+)\.webp$/', $file->getFilename(), $matches)) {
-                    $nextNumber = max($nextNumber, ((int) $matches[1]) + 1);
-                }
-            }
-
-            /*Upload images and convert to WEBP */
-            $photos = [];
-
-            foreach ($request->file('xray_photo') as $imageFile) {
-                $filename = 'cancer_' . $nextNumber . '.webp';
-                $savePath = $uploadPath . DIRECTORY_SEPARATOR . $filename;
-
-                Image::load($imageFile->getRealPath())
-                    ->width(1800)
-                    ->format('webp')
-                    ->quality(75)
-                    ->save($savePath);
-
-                $relativePath = $relativeFolder . '/' . $filename;
-
-                $photos[] = $relativePath;
-                $uploadedPhotos[] = $relativePath;
-                $nextNumber++;
-            }
-
-            /* Create DB record*/
-            PatientCancerPhoto::create([
-                'patient_id' => $request->patient_id,
-                'total_cancer' => $request->total_cancer,
-                'cancer_remarks' => $request->cancer_remarks,
-                'xray_photo' => $photos,
-                'xray_description' => $request->xray_description,
+            $report = PatientCancerPhoto::create([
+                'patient_id' => $patient->id,
+                'total_cancer' => $validated['total_cancer'],
+                'cancer_remarks' => $validated['cancer_remarks'] ?? null,
             ]);
+
+            /*
+        |--------------------------------------------------------------------------
+        | Create Individual Cancer Records
+        |--------------------------------------------------------------------------
+        */
+
+            foreach ($validated['cancers'] as $index => $cancerData) {
+
+                $photos = $this->uploadCancerImages(
+                    $request->file("cancers.{$index}.xray_photo", []),
+                    $patient,
+                    $index + 1,
+                    $uploadedPhotos
+                );
+
+                $report->cancers()->create([
+                    'cancer_date' => $cancerData['cancer_date'],
+                    'xray_photo' => $photos,
+                    'xray_description' => $cancerData['xray_description'] ?? null,
+                ]);
+            }
 
             DB::commit();
 
             return redirect()
                 ->route('patient-cancer-photos.index')
                 ->with('success', 'Cancer report created successfully.');
-        } catch (\Exception $e) {
+        } catch (Throwable $e) {
+
             DB::rollBack();
 
-            /* Delete uploaded files if store fails */
-            if (!empty($uploadedPhotos)) {
-                foreach ($uploadedPhotos as $photo) {
-                    $fullPath = public_path($photo);
+            // Remove newly uploaded images if saving fails.
+            $this->removeCancerFiles($uploadedPhotos);
 
-                    if (file_exists($fullPath)) {
-                        @unlink($fullPath);
-                    }
-                }
-            }
+            report($e);
 
             return back()
                 ->withInput()
-                ->with('error', $e->getMessage());
+                ->with('error', 'Unable to create the cancer report. Please try again.');
         }
     }
     /**
      * Display the specified resource.
      */
+
     public function show(PatientCancerPhoto $patientCancerPhoto)
     {
         $patientCancerPhoto->load([
             'patient.documents',
+            'cancers',
         ]);
 
         $patient = $patientCancerPhoto->patient;
@@ -641,32 +679,35 @@ class PatientCancerPhotoController extends Controller
 
         /*
     |--------------------------------------------------------------------------
-    | Normalize Cancer / X-Ray Images
+    | Normalize Individual Cancer Records
     |--------------------------------------------------------------------------
     */
 
-        $xrayPhotos = $patientCancerPhoto->xray_photo;
+        $patientCancerPhoto->cancers->each(function ($cancer) {
 
-        if (is_string($xrayPhotos)) {
+            $photos = $cancer->xray_photo;
 
-            $decoded = json_decode($xrayPhotos, true);
+            if (is_string($photos)) {
+                $decoded = json_decode($photos, true);
 
-            $patientCancerPhoto->xray_photo = is_array($decoded)
-                ? $decoded
-                : [];
-        } elseif (is_array($xrayPhotos)) {
+                $cancer->xray_photo = is_array($decoded)
+                    ? $decoded
+                    : [];
+            } elseif (!is_array($photos)) {
+                $cancer->xray_photo = [];
+            }
 
-            $patientCancerPhoto->xray_photo = $xrayPhotos;
-        } else {
-
-            $patientCancerPhoto->xray_photo = [];
-        }
+            $cancer->xray_description = is_string($cancer->xray_description)
+                ? $cancer->xray_description
+                : '';
+        });
 
         return view(
             'backend.patient_management.patient_cancer.show',
             compact('patientCancerPhoto')
         );
     }
+
     /**
      * Show the form for editing the specified resource.
      */
@@ -703,131 +744,301 @@ class PatientCancerPhotoController extends Controller
      */
     public function update(Request $request, PatientCancerPhoto $patientCancerPhoto)
     {
-        $request->validate([
-            'patient_id' => 'required|exists:patients,id',
-            'total_cancer' => 'required|integer|min:0',
-            'cancer_remarks' => 'nullable|string',
-            'xray_photo.*' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:12288',
-            'xray_description' => 'nullable|string',
-            'delete_images' => 'nullable|array',
-            'delete_images.*' => 'nullable|string',
+        $validated = $request->validate([
+            'patient_id' => [
+                'required',
+                'exists:patients,id',
+                Rule::in([$patientCancerPhoto->patient_id]),
+            ],
+
+            'total_cancer' => [
+                'required',
+                'integer',
+                'min:1',
+                'max:50',
+            ],
+
+            'cancer_remarks' => [
+                'nullable',
+                'string',
+            ],
+
+            'cancers' => [
+                'required',
+                'array',
+                'min:1',
+                'max:50',
+            ],
+
+            'cancers.*.id' => [
+                'nullable',
+                'integer',
+            ],
+
+            'cancers.*.cancer_date' => [
+                'required',
+                'date',
+            ],
+
+            'cancers.*.xray_photo' => [
+                'nullable',
+                'array',
+            ],
+
+            'cancers.*.xray_photo.*' => [
+                'image',
+                'mimes:jpg,jpeg,png,webp',
+                'max:12288',
+            ],
+
+            'cancers.*.xray_description' => [
+                'nullable',
+                'string',
+            ],
+
+            'cancers.*.delete_images' => [
+                'nullable',
+                'array',
+            ],
+
+            'cancers.*.delete_images.*' => [
+                'nullable',
+                'string',
+            ],
         ]);
 
+        if (count($validated['cancers']) !== (int) $validated['total_cancer']) {
+            return back()
+                ->withInput()
+                ->withErrors([
+                    'total_cancer' => 'The total cancer count must match the submitted cancer records.',
+                ]);
+        }
+
         DB::beginTransaction();
+
         $newUploadedPhotos = [];
-        $deletedOldPhotos = [];
+        $oldPhotosToDelete = [];
 
         try {
-            $patient = Patient::findOrFail($request->patient_id);
-            /* Build patient folder */
-            $patientName = $patient->patient_name ?? ('patient-' . $patient->id);
-            $patientFolderName = Str::slug($patientName);
+            $patient = $patientCancerPhoto->patient;
 
-            $relativeFolder = 'uploads/images/patient_photos/' . $patientFolderName . '/cancer';
-            $uploadPath = public_path($relativeFolder);
-
-            $patientFolder = Str::slug($patient->patient_name) . '-' . $patient->id;
-            $relativeFolder = "uploads/patients/{$patientFolder}/cancer_photos";
-            $uploadPath = public_path($relativeFolder);
-
-            if (!File::exists($uploadPath)) {
-                File::makeDirectory($uploadPath, 0777, true);
+            if (!$patient) {
+                throw new \RuntimeException('The patient associated with this report was not found.');
             }
 
-            /* Current photos from DB */
-            $photos = is_array($patientCancerPhoto->xray_photo)
-                ? $patientCancerPhoto->xray_photo
-                : [];
+            $patientCancerPhoto->load('cancers');
 
-            /*Delete selected old images  */
-            if ($request->filled('delete_images')) {
-                foreach ($request->delete_images as $deleteImage) {
-                    $deleteImage = trim($deleteImage);
+            $processedIds = [];
 
-                    if ($deleteImage === '') {
+            /*
+        |--------------------------------------------------------------------------
+        | Update Parent Report
+        |--------------------------------------------------------------------------
+        */
+
+            $patientCancerPhoto->update([
+                'total_cancer' => $validated['total_cancer'],
+                'cancer_remarks' => $validated['cancer_remarks'] ?? null,
+            ]);
+
+            /*
+        |--------------------------------------------------------------------------
+        | Update / Create Individual Cancer Records
+        |--------------------------------------------------------------------------
+        */
+
+            foreach ($validated['cancers'] as $index => $cancerData) {
+
+                /*
+             * Find Existing Child Record or Create New One
+             */
+
+                if (!empty($cancerData['id'])) {
+
+                    $cancer = $patientCancerPhoto->cancers()
+                        ->whereKey($cancerData['id'])
+                        ->firstOrFail();
+                } else {
+
+                    $cancer = new PatientCancer();
+
+                    $cancer->patient_cancer_photo_id = $patientCancerPhoto->id;
+                }
+
+                /*
+             * Existing Images
+             */
+
+                $photos = is_array($cancer->xray_photo)
+                    ? $cancer->xray_photo
+                    : [];
+
+                /*
+             * Delete Selected Images
+             */
+
+                $deleteImages = $cancerData['delete_images'] ?? [];
+
+                foreach ($deleteImages as $deleteImage) {
+
+                    if (!in_array($deleteImage, $photos, true)) {
                         continue;
                     }
 
-                    // Keep backup in case rollback is needed
-                    if (in_array($deleteImage, $photos)) {
-                        $deletedOldPhotos[] = $deleteImage;
-                    }
+                    $oldPhotosToDelete[] = $deleteImage;
 
-                    // Delete physical file from public folder
-                    $fullPath = public_path($deleteImage);
-
-                    if (file_exists($fullPath)) {
-                        @unlink($fullPath);
-                    }
-
-                    // Remove from array
-                    $photos = array_values(array_filter($photos, function ($img) use ($deleteImage) {
-                        return $img !== $deleteImage;
-                    }));
+                    $photos = array_values(array_filter(
+                        $photos,
+                        fn($photo) => $photo !== $deleteImage
+                    ));
                 }
+
+                /*
+             * Upload New Images
+             */
+
+                $newPhotos = $this->uploadCancerImages(
+                    $request->file("cancers.{$index}.xray_photo", []),
+                    $patient,
+                    $index + 1,
+                    $newUploadedPhotos
+                );
+
+                $photos = array_merge($photos, $newPhotos);
+
+                /*
+             * Save Individual Cancer
+             */
+
+                $cancer->fill([
+                    'cancer_date' => $cancerData['cancer_date'],
+                    'xray_photo' => array_values($photos),
+                    'xray_description' => $cancerData['xray_description'] ?? null,
+                ]);
+
+                $cancer->save();
+
+                $processedIds[] = $cancer->id;
             }
 
-            /*Upload new images and convert to WEBP */
-            if ($request->hasFile('xray_photo')) {
-                // Find the next available cancer number
-                $nextNumber = 1;
+            /*
+        |--------------------------------------------------------------------------
+        | Remove Cancer Records No Longer Included in the Form
+        |--------------------------------------------------------------------------
+        */
 
-                $existingFiles = File::files($uploadPath);
+            $existingCancers = $patientCancerPhoto->cancers()->get();
 
-                foreach ($existingFiles as $file) {
-                    if (preg_match('/^cancer_(\d+)\.webp$/', $file->getFilename(), $matches)) {
-                        $nextNumber = max($nextNumber, ((int) $matches[1]) + 1);
-                    }
+            foreach ($existingCancers as $existingCancer) {
+
+                if (in_array($existingCancer->id, $processedIds)) {
+                    continue;
                 }
 
-                foreach ($request->file('xray_photo') as $imageFile) {
-                    $filename = 'cancer_' . $nextNumber . '.webp';
-                    $savePath = $uploadPath . DIRECTORY_SEPARATOR . $filename;
+                $existingPhotos = is_array($existingCancer->xray_photo)
+                    ? $existingCancer->xray_photo
+                    : [];
 
-                    Image::load($imageFile->getRealPath())
-                        ->width(1800)
-                        ->format('webp')
-                        ->quality(75)
-                        ->save($savePath);
+                $oldPhotosToDelete = array_merge(
+                    $oldPhotosToDelete,
+                    $existingPhotos
+                );
 
-                    $relativePath = $relativeFolder . '/' . $filename;
-                    $photos[] = $relativePath;
-                    $newUploadedPhotos[] = $relativePath;
-                    $nextNumber++;
-                }
+                $existingCancer->delete();
             }
-
-            /*Update DB record */
-            $patientCancerPhoto->update([
-                'patient_id' => $request->patient_id,
-                'total_cancer' => $request->total_cancer,
-                'cancer_remarks' => $request->cancer_remarks,
-                'xray_photo' => $photos,
-                'xray_description' => $request->xray_description,
-            ]);
 
             DB::commit();
+
+            /*
+         * Delete old physical files only after successful commit.
+         */
+            $this->removeCancerFiles($oldPhotosToDelete);
 
             return redirect()
                 ->route('patient-cancer-photos.index')
                 ->with('success', 'Cancer report updated successfully.');
-        } catch (\Exception $e) {
+        } catch (Throwable $e) {
+
             DB::rollBack();
 
-            /* Delete newly uploaded files if update fails */
-            if (!empty($newUploadedPhotos)) {
-                foreach ($newUploadedPhotos as $photo) {
-                    $fullPath = public_path($photo);
+            // Remove newly uploaded images if the update fails.
+            $this->removeCancerFiles($newUploadedPhotos);
 
-                    if (file_exists($fullPath)) {
-                        @unlink($fullPath);
-                    }
-                }
-            }
+            report($e);
 
             return back()
                 ->withInput()
-                ->with('error', $e->getMessage());
+                ->with('error', 'Unable to update the cancer report. Please try again.');
+        }
+    }
+
+    private function uploadCancerImages(
+        array $images,
+        Patient $patient,
+        int $cancerNumber,
+        array &$uploadedPhotos
+    ): array {
+        $photos = [];
+
+        if (empty($images)) {
+            return $photos;
+        }
+
+        $patientFolder = Str::slug($patient->patient_name)
+            . '-' . $patient->id;
+
+        $relativeFolder = "uploads/patients/{$patientFolder}/cancer_photos";
+
+        $uploadPath = public_path($relativeFolder);
+
+        File::ensureDirectoryExists($uploadPath);
+
+        foreach ($images as $imageFile) {
+
+            if (!$imageFile || !$imageFile->isValid()) {
+                continue;
+            }
+
+            $filename = 'cancer_' .
+                $cancerNumber . '_' .
+                Str::random(12) .
+                '.webp';
+
+            $savePath = $uploadPath . DIRECTORY_SEPARATOR . $filename;
+
+            Image::load($imageFile->getRealPath())
+                ->width(1800)
+                ->format('webp')
+                ->quality(75)
+                ->save($savePath);
+
+            $relativePath = $relativeFolder . '/' . $filename;
+
+            $photos[] = $relativePath;
+
+            $uploadedPhotos[] = $relativePath;
+        }
+
+        return $photos;
+    }
+
+    private function removeCancerFiles(array $photos): void
+    {
+        foreach (array_unique($photos) as $photo) {
+
+            if (
+                !Str::startsWith($photo, 'uploads/patients/') ||
+                str_contains($photo, '..')
+            ) {
+                continue;
+            }
+
+            $fullPath = public_path($photo);
+
+            if (File::exists($fullPath)) {
+                File::delete($fullPath);
+            }
         }
     }
     /**
