@@ -1,4 +1,3 @@
-
 @extends('adminlte::page')
 
 @section('title', 'Patient Cancer Reports')
@@ -12,7 +11,7 @@
 @stop
 
 @section('content')
-@include('backend.patient_management.patient_cancer.partial_page.index_page.header_part')
+    @include('backend.patient_management.patient_cancer.partial_page.index_page.header_part')
 
     @include('backend.patient_management.modals.patient_cancer.index_page.patient_sync_modal')
     @include('backend.patient_management.modals.patient_cancer.index_page.full_description_modal')
@@ -98,9 +97,7 @@
                 <div class="cancer-search-wrapper">
                     <i class="fas fa-search"></i>
 
-                    <input type="text"
-                        id="patientCancerSearch"
-                        class="form-control"
+                    <input type="text" id="patientCancerSearch" class="form-control"
                         placeholder="Search patient name, code or remarks...">
 
                     <button type="button" id="clearCancerSearch" title="Clear search">
@@ -118,9 +115,7 @@
             {{-- DataTable --}}
             <div class="cancer-table-wrapper">
 
-                <table class="table cancer-data-table"
-                    id="cancerReportsTable"
-                    width="100%">
+                <table class="table cancer-data-table" id="cancerReportsTable" width="100%">
 
                     <thead>
                         <tr>
@@ -168,10 +163,7 @@
                 </div>
 
                 <div class="modal-body text-center">
-                    <img src=""
-                        id="cancerImagePreview"
-                        class="cancer-large-image"
-                        alt="X-Ray Preview">
+                    <img src="" id="cancerImagePreview" class="cancer-large-image" alt="X-Ray Preview">
                 </div>
 
             </div>
@@ -193,9 +185,11 @@
         };
     </script>
 
-    <script src="{{ asset('js/backend/patient_management/patient_cancer/index_page/cancer_datatable.js') }}"></script>
-    <script src="{{ asset('js/backend/patient_management/patient_cancer/index_page/cancer_description.js') }}"></script>
-    <script src="{{ asset('js/backend/patient_management/patient_cancer/index_page/cancer_actions.js') }}"></script>
-    <script src="{{ asset('js/backend/patient_management/patient_cancer/index_page/cancer_sync.js') }}"></script>
+    <script src="{{ asset('js/custom_backend/patient_management/patient_cancer/index_page/cancer_datatable.js') }}">
+    </script>
+    <script src="{{ asset('js/custom_backend/patient_management/patient_cancer/index_page/cancer_description.js') }}">
+    </script>
+    <script src="{{ asset('js/custom_backend/patient_management/patient_cancer/index_page/cancer_actions.js') }}"></script>
+    <script src="{{ asset('js/custom_backend/patient_management/patient_cancer/index_page/cancer_sync.js') }}"></script>
 
 @stop

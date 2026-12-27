@@ -13,11 +13,8 @@
     <link rel="stylesheet" href="{{ asset('css/backend/dashboard_page/dashboard_responsive.css') }}">
 @stop
 
-@section('content_header')
-    @include('backend.dashboard_page.partials.content_header')
-@stop
-
 @section('content')
+@include('backend.dashboard_page.partials.content_header')
     <div class="container-fluid df-dashboard" id="dfDashboard">
         @include('backend.dashboard_page.partials.dashboard_header')
 
@@ -197,9 +194,9 @@
         };
     </script>
 
-    <script src="{{ asset('js/backend/dashboard_page/dashboard_charts.js') }}"></script>
-    <script src="{{ asset('js/backend/dashboard_page/dashboard_animations.js') }}"></script>
-    <script src="{{ asset('js/backend/dashboard_page/dashboard_interactions.js') }}"></script>
-    <script src="{{ asset('js/backend/dashboard_page/dashboard_filters.js') }}"></script>
-    <script src="{{ asset('js/backend/dashboard_page/dashboard.js') }}"></script>
+    <script src="{{ asset('js/custom_backend/dashboard_page/dashboard_charts.js') }}"></script>
+    <script src="{{ asset('js/custom_backend/dashboard_page/dashboard_animations.js') }}"></script>
+    <script src="{{ asset('js/custom_backend/dashboard_page/dashboard_interactions.js') }}"></script>
+    <script src="{{ asset('js/custom_backend/dashboard_page/dashboard_filters.js') }}"></script>
+    <script src="{{ asset('js/custom_backend/dashboard_page/dashboard.js') }}"></script>
 @stop

@@ -249,9 +249,10 @@
 @stop
 
 @section('js')
-    <script src="{{ asset('js/backend/patient_management/patient_meetings/today_page/meeting_today_effects.js') }}">
+    <script src="{{ asset('js/custom_backend/patient_management/patient_meetings/today_page/meeting_today_effects.js') }}">
     </script>
-    <script src="{{ asset('js/backend/patient_management/patient_meetings/today_page/meeting_today_filter.js') }}">
+    <script src="{{ asset('js/custom_backend/patient_management/patient_meetings/today_page/meeting_today_filter.js') }}">
     </script>
-    <script src="{{ asset('js/backend/patient_management/patient_meetings/today_page/meeting_today_init.js') }}"></script>
+    <script src="{{ asset('js/custom_backend/patient_management/patient_meetings/today_page/meeting_today_init.js') }}">
+    </script>
 @stop

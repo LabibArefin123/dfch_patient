@@ -404,5 +404,5 @@
 @stop
 
 @section('js')
-    <script src="{{ asset('js/backend/setting_management/system_problems/system-problem-edit.js') }}"></script>
+    <script src="{{ asset('js/custom_backend/setting_management/system_problems/system-problem-edit.js') }}"></script>
 @stop

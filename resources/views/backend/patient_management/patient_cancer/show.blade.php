@@ -942,5 +942,6 @@
         </div>
 
         <div style="height: 40px;"></div>
-        <script src="{{ asset('js/backend/patient_management/patient_cancer/show_page/patient_data_load.js') }}"></script>
+        <script src="{{ asset('js/custom_backend/patient_management/patient_cancer/show_page/patient_data_load.js') }}">
+        </script>
     @stop

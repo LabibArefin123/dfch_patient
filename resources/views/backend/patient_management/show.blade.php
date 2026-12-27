@@ -222,18 +222,16 @@
     <link rel="stylesheet" href="{{ asset('css/backend/patient_page/show_page/patient_recommendation.css') }}">
     <link rel="stylesheet" href="{{ asset('css/backend/patient_page/show_page/patient_medical.css') }}">
     <link rel="stylesheet" href="{{ asset('css/backend/patient_page/show_page/patient_cancer.css') }}">
-
     {{-- KEEPING THIS 40PX UNCHANGED --}}
     <div style="height: 40px;"></div>
-
 @stop
 
 
 @section('js')
 
     {{-- Existing JS kept unchanged --}}
-    <script src="{{ asset('js/backend/patient_management/zoom.js') }}"></script>
+    <script src="{{ asset('js/custom_backend/patient_management/zoom.js') }}"></script>
 
-    <script src="{{ asset('js/backend/patient_management/patient_phone_whatsapp.js') }}"></script>
+    <script src="{{ asset('js/custom_backend/patient_management/patient_phone_whatsapp.js') }}"></script>
 
 @endsection

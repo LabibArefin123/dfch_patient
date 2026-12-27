@@ -1,4 +1,3 @@
-
 @extends('adminlte::page')
 
 @section('title', 'System Problem Details')
@@ -35,8 +34,7 @@
                     <span>Back to List</span>
                 </a>
 
-                <a href="{{ route('system_problems.edit', $systemProblem->id) }}"
-                    class="show-btn show-btn-warning">
+                <a href="{{ route('system_problems.edit', $systemProblem->id) }}" class="show-btn show-btn-warning">
                     <i class="fas fa-edit"></i>
                     <span>Edit Problem</span>
                 </a>
@@ -160,7 +158,7 @@
                                 @php
                                     $singlePath = asset(
                                         ($singleIsImage ? 'uploads/problem/images/' : 'uploads/problem/files/') .
-                                        basename($singleFile)
+                                            basename($singleFile),
                                     );
                                 @endphp
 
@@ -300,5 +298,6 @@
         };
     </script>
 
-    <script src="{{ asset('js/backend/setting_management/system_problem/show_page/system-problem-show.js') }}"></script>
+    <script src="{{ asset('js/custom_backend/setting_management/system_problem/show_page/system-problem-show.js') }}">
+    </script>
 @stop

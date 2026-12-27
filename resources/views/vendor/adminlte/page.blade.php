@@ -120,37 +120,37 @@
 @section('adminlte_js')
     @stack('js')
     @yield('js')
-    <script src="{{ asset('js/backend/global_js/auth/logout-handler.js') }}"></script>
-    <script src="{{ asset('js/backend/global_js/auth/password-toggle.js') }}"></script>
+    <script src="{{ asset('js/custom_backend/global_js/auth/logout-handler.js') }}"></script>
+    <script src="{{ asset('js/custom_backend/global_js/auth/password-toggle.js') }}"></script>
 
-    <script src="{{ asset('js/backend/global_js/forms/action-confirmation.js') }}"></script>
-    <script src="{{ asset('js/backend/global_js/forms/form-dirty-validator.js') }}"></script>
-    <script src="{{ asset('js/backend/global_js/forms/delete-confirmation.js') }}"></script>
+    <script src="{{ asset('js/custom_backend/global_js/forms/action-confirmation.js') }}"></script>
+    <script src="{{ asset('js/custom_backend/global_js/forms/form-dirty-validator.js') }}"></script>
+    <script src="{{ asset('js/custom_backend/global_js/forms/delete-confirmation.js') }}"></script>
 
-    <script src="{{ asset('js/backend/global_js/notifications_part/flash-alerts.js') }}"></script>
-    <script src="{{ asset('js/backend/global_js/notifications_part/limit-warning.js') }}"></script>
+    <script src="{{ asset('js/custom_backend/global_js/notifications_part/flash-alerts.js') }}"></script>
+    <script src="{{ asset('js/custom_backend/global_js/notifications_part/limit-warning.js') }}"></script>
 
-    <script src="{{ asset('js/backend/global_js/ui_part/global_search/global-search-init.js') }}"></script>
-    <script src="{{ asset('js/backend/global_js/ui_part/global_search/global-search-config.js') }}"></script>
-    <script src="{{ asset('js/backend/global_js/ui_part/global_search/global-search-fetch.js') }}"></script>
-    <script src="{{ asset('js/backend/global_js/ui_part/global_search/global-search-render.js') }}"></script>
-    <script src="{{ asset('js/backend/global_js/ui_part/global_search/global-search-ui.js') }}"></script>
-    <script src="{{ asset('js/backend/global_js/ui_part/date-formatter.js') }}"></script>
-    <script src="{{ asset('js/backend/global_js/ui_part/data-table-loader.js') }}"></script>
+    <script src="{{ asset('js/custom_backend/global_js/ui_part/global_search/global-search-init.js') }}"></script>
+    <script src="{{ asset('js/custom_backend/global_js/ui_part/global_search/global-search-config.js') }}"></script>
+    <script src="{{ asset('js/custom_backend/global_js/ui_part/global_search/global-search-fetch.js') }}"></script>
+    <script src="{{ asset('js/custom_backend/global_js/ui_part/global_search/global-search-render.js') }}"></script>
+    <script src="{{ asset('js/custom_backend/global_js/ui_part/global_search/global-search-ui.js') }}"></script>
+    <script src="{{ asset('js/custom_backend/global_js/ui_part/date-formatter.js') }}"></script>
+    <script src="{{ asset('js/custom_backend/global_js/ui_part/data-table-loader.js') }}"></script>
 
-    <script src="{{ asset('js/backend/global_js/image_modal/image_modal.js') }}"></script>
-    <script src="{{ asset('js/backend/global_js/image_modal/image_modal_info.js') }}"></script>
-    <script src="{{ asset('js/backend/global_js/image_modal/image_modal_load.js') }}"></script>
+    <script src="{{ asset('js/custom_backend/global_js/image_modal/image_modal.js') }}"></script>
+    <script src="{{ asset('js/custom_backend/global_js/image_modal/image_modal_info.js') }}"></script>
+    <script src="{{ asset('js/custom_backend/global_js/image_modal/image_modal_load.js') }}"></script>
 
     {{-- GLOBAL PATIENT INFO JS --}}
-    <script src="{{ asset('js/backend/global_js/patient_info/patient_info_render_core.js') }}"></script>
-    <script src="{{ asset('js/backend/global_js/patient_info/patient_info_render_profile.js') }}"></script>
-    <script src="{{ asset('js/backend/global_js/patient_info/patient_info_render_records.js') }}"></script>
-    <script src="{{ asset('js/backend/global_js/patient_info/patient_info_render_sections.js') }}"></script>
-    <script src="{{ asset('js/backend/global_js/patient_info/patient_info_render.js') }}"></script>
-    <script src="{{ asset('js/backend/global_js/patient_info/patient_info_loader.js') }}"></script>
-    <script src="{{ asset('js/backend/global_js/patient_info/patient_info.js') }}"></script>
-    <script src="{{ asset('js/backend/global_js/patient_info/patient_info_actions.js') }}"></script>
+    <script src="{{ asset('js/custom_backend/global_js/patient_info/patient_info_render_core.js') }}"></script>
+    <script src="{{ asset('js/custom_backend/global_js/patient_info/patient_info_render_profile.js') }}"></script>
+    <script src="{{ asset('js/custom_backend/global_js/patient_info/patient_info_render_records.js') }}"></script>
+    <script src="{{ asset('js/custom_backend/global_js/patient_info/patient_info_render_sections.js') }}"></script>
+    <script src="{{ asset('js/custom_backend/global_js/patient_info/patient_info_render.js') }}"></script>
+    <script src="{{ asset('js/custom_backend/global_js/patient_info/patient_info_loader.js') }}"></script>
+    <script src="{{ asset('js/custom_backend/global_js/patient_info/patient_info.js') }}"></script>
+    <script src="{{ asset('js/custom_backend/global_js/patient_info/patient_info_actions.js') }}"></script>
 
     <script>
         window.Laravel = {

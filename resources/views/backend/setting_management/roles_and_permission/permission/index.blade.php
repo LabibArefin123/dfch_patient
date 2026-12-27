@@ -1,4 +1,3 @@
-
 @extends('adminlte::page')
 
 @section('title', 'Permissions List')
@@ -7,7 +6,8 @@
     <link rel="stylesheet" href="{{ asset('css/backend/setting_management/permission/index_page/permission_header.css') }}">
     <link rel="stylesheet" href="{{ asset('css/backend/setting_management/permission/index_page/permission_table.css') }}">
     <link rel="stylesheet" href="{{ asset('css/backend/setting_management/permission/index_page/permission_buttons.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/backend/setting_management/permission/index_page/permission_pagination.css') }}">
+    <link rel="stylesheet"
+        href="{{ asset('css/backend/setting_management/permission/index_page/permission_pagination.css') }}">
     <link rel="stylesheet" href="{{ asset('css/backend/setting_management/permission/index_page/permission_resp.css') }}">
 @stop
 
@@ -35,7 +35,6 @@
 @stop
 
 @section('js')
-
     {{-- Bulk Delete Configuration --}}
     <script>
         window.permissionBulkDeleteUrl = @json(route('permissions.deleteSelected'));
@@ -43,14 +42,13 @@
     </script>
 
     {{-- Permission Table Selection --}}
-    <script src="{{ asset('js/backend/setting_management/permission/permission_table/permission_table_state.js') }}"></script>
-    <script src="{{ asset('js/backend/setting_management/permission/permission_table/permission_table_selection.js') }}"></script>
-    <script src="{{ asset('js/backend/setting_management/permission/permission_table/permission_table_shift.js') }}"></script>
-    <script src="{{ asset('js/backend/setting_management/permission/permission_table/permission_table_init.js') }}"></script>
+    <script src="{{ asset('js/custom_backend/setting_management/permission/permission_table/permission_table_state.js') }}"></script>
+    <script src="{{ asset('js/custom_backend/setting_management/permission/permission_table/permission_table_selection.js') }}"></script>
+    <script src="{{ asset('js/custom_backend/setting_management/permission/permission_table/permission_table_shift.js') }}"></script>
+    <script src="{{ asset('js/custom_backend/setting_management/permission/permission_table/permission_table_init.js') }}"></script>
 
     {{-- Permission Bulk Delete --}}
-    <script src="{{ asset('js/backend/setting_management/permission/bulk_delete/bulk_delete_ui.js') }}"></script>
-    <script src="{{ asset('js/backend/setting_management/permission/bulk_delete/bulk_delete_request.js') }}"></script>
-    <script src="{{ asset('js/backend/setting_management/permission/bulk_delete/bulk_delete_init.js') }}"></script>
-
+    <script src="{{ asset('js/custom_backend/setting_management/permission/bulk_delete/bulk_delete_ui.js') }}"></script>
+    <script src="{{ asset('js/custom_backend/setting_management/permission/bulk_delete/bulk_delete_request.js') }}"></script>
+    <script src="{{ asset('js/custom_backend/setting_management/permission/bulk_delete/bulk_delete_init.js') }}"></script>
 @stop

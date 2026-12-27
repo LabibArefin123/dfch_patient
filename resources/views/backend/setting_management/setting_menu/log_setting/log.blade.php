@@ -51,7 +51,7 @@
         };
     </script>
 
-    <script src="{{ asset('js/backend/setting_management/setting_menu/log_page/log_modal.js') }}"></script>
-    <script src="{{ asset('js/backend/setting_management/setting_menu/log_page/log_filters.js') }}"></script>
-    <script src="{{ asset('js/backend/setting_management/setting_menu/log_page/log_table.js') }}"></script>
+    <script src="{{ asset('js/custom_backend/setting_management/setting_menu/log_page/log_modal.js') }}"></script>
+    <script src="{{ asset('js/custom_backend/setting_management/setting_menu/log_page/log_filters.js') }}"></script>
+    <script src="{{ asset('js/custom_backend/setting_management/setting_menu/log_page/log_table.js') }}"></script>
 @stop

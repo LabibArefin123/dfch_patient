@@ -277,5 +277,5 @@
 @stop
 
 @section('js')
-    <script src="{{ asset('js/backend/dashboard_system/dashboard.js') }}"></script>
+    <script src="{{ asset('js/custom_backend/dashboard_system/dashboard.js') }}"></script>
 @stop

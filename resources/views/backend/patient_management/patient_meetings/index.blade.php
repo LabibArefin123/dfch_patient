@@ -95,6 +95,8 @@
 @stop
 
 @section('js')
-    <script src="{{ asset('js/backend/patient_management/patient_meeting/index_page/meeting_table_toggle.js') }}"></script>
-    <script src="{{ asset('js/backend/patient_management/patient_meeting/index_page/specialist_filter.js') }}"></script>
+    <script src="{{ asset('js/custom_backend/patient_management/patient_meeting/index_page/meeting_table_toggle.js') }}">
+    </script>
+    <script src="{{ asset('js/custom_backend/patient_management/patient_meeting/index_page/specialist_filter.js') }}">
+    </script>
 @endsection

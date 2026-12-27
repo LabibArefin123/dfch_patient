@@ -185,7 +185,7 @@
                     </div>
 
                     <div id="previewContainer" class="row mt-3"></div>
-                    
+
                     {{-- X-Ray Descriptions --}}
                     <div class="form-group">
                         <label for="xray_description">
@@ -216,17 +216,23 @@
 
 @section('js')
     <script src="https://cdn.ckeditor.com/ckeditor5/39.0.1/classic/ckeditor.js"></script>
-    <script src="{{ asset('js/backend/patient_management/patient_cancer/edit_page/patient_cancer_editor.js') }}"></script>
-    <script
-        src="{{ asset('js/backend/patient_management/patient_cancer/edit_page/patient-cancer-edit-image-preview.js') }}">
+    <script src="{{ asset('js/custom_backend/patient_management/patient_cancer/edit_page/patient_cancer_editor.js') }}">
     </script>
     <script
-        src="{{ asset('js/backend/patient_management/patient_cancer/edit_page/patient_cancer_old_image_destroy.js') }}">
+        src="{{ asset('js/custom_backend/patient_management/patient_cancer/edit_page/patient-cancer-edit-image-preview.js') }}">
     </script>
-    <script src="{{ asset('js/backend/patient_management/patient_select_search/patient_search.js') }}"></script>
-    <script src="{{ asset('js/backend/patient_management/patient_select_search/patient_search_init.js') }}"></script>
-    <script src="{{ asset('js/backend/patient_management/patient_select_search/patient_search_events.js') }}"></script>
-    <script src="{{ asset('js/backend/patient_management/patient_select_search/patient_search_dropdown.js') }}"></script>
-    <script src="{{ asset('js/backend/patient_management/patient_select_search/patient_search_helpers.js') }}"></script>
-    <script src="{{ asset('js/backend/patient_management/patient_select_search/patient_search_filter.js') }}"></script>
+    <script
+        src="{{ asset('js/custom_backend/patient_management/patient_cancer/edit_page/patient_cancer_old_image_destroy.js') }}">
+    </script>
+    <script src="{{ asset('js/custom_backend/patient_management/patient_select_search/patient_search.js') }}"></script>
+    <script src="{{ asset('js/custom_backend/patient_management/patient_select_search/patient_search_init.js') }}">
+    </script>
+    <script src="{{ asset('js/custom_backend/patient_management/patient_select_search/patient_search_events.js') }}">
+    </script>
+    <script src="{{ asset('js/custom_backend/patient_management/patient_select_search/patient_search_dropdown.js') }}">
+    </script>
+    <script src="{{ asset('js/custom_backend/patient_management/patient_select_search/patient_search_helpers.js') }}">
+    </script>
+    <script src="{{ asset('js/custom_backend/patient_management/patient_select_search/patient_search_filter.js') }}">
+    </script>
 @endsection

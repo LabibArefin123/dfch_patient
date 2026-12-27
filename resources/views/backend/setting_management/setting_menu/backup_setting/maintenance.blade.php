@@ -46,5 +46,5 @@
 @stop
 
 @section('js')
-    <script src="{{ asset('js/backend/setting_management/setting_menu/maintenance_page/maintenance.js') }}"></script>
+    <script src="{{ asset('js/custom_backend/setting_management/setting_menu/maintenance_page/maintenance.js') }}"></script>
 @stop

@@ -171,10 +171,10 @@
         const patientCardSearchRoute =
             "{{ route('patients.card.list.search') }}";
     </script>
-    <script src="{{ asset('js/backend/patient_management/patient_card/patient_card_config.js') }}"></script>
-    <script src="{{ asset('js/backend/patient_management/patient_card/patient_card_loader.js') }}"></script>
-    <script src="{{ asset('js/backend/patient_management/patient_card/patient_card_initial.js') }}"></script>
-    <script src="{{ asset('js/backend/patient_management/patient_card/patient_card_search.js') }}"></script>
-    <script src="{{ asset('js/backend/patient_management/patient_card/patient_card_clear.js') }}"></script>
-    <script src="{{ asset('js/backend/patient_management/patient_card/patient_card_pagination.js') }}"></script>
+    <script src="{{ asset('js/custom_backend/patient_management/patient_card/patient_card_config.js') }}"></script>
+    <script src="{{ asset('js/custom_backend/patient_management/patient_card/patient_card_loader.js') }}"></script>
+    <script src="{{ asset('js/custom_backend/patient_management/patient_card/patient_card_initial.js') }}"></script>
+    <script src="{{ asset('js/custom_backend/patient_management/patient_card/patient_card_search.js') }}"></script>
+    <script src="{{ asset('js/custom_backend/patient_management/patient_card/patient_card_clear.js') }}"></script>
+    <script src="{{ asset('js/custom_backend/patient_management/patient_card/patient_card_pagination.js') }}"></script>
 @stop

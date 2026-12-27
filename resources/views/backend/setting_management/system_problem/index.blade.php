@@ -8,8 +8,7 @@
     <link rel="stylesheet" href="{{ asset('css/backend/setting_management/system_problem/index_page/index_badges.css') }}">
     <link rel="stylesheet"
         href="{{ asset('css/backend/setting_management/system_problem/index_page/index_components.css') }}">
-    <link rel="stylesheet"
-        href="{{ asset('css/backend/setting_management/system_problem/index_page/index_resp.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/backend/setting_management/system_problem/index_page/index_resp.css') }}">
 @stop
 
 @section('content')
@@ -112,6 +111,8 @@
         };
     </script>
 
-    <script src="{{ asset('js/backend/setting_management/system_problem/index_page/system-problem-table.js') }}"></script>
-    <script src="{{ asset('js/backend/setting_management/system_problem/index_page/system-problem-action.js') }}"></script>
+    <script src="{{ asset('js/custom_backend/setting_management/system_problem/index_page/system-problem-table.js') }}">
+    </script>
+    <script src="{{ asset('js/custom_backend/setting_management/system_problem/index_page/system-problem-action.js') }}">
+    </script>
 @stop

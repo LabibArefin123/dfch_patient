@@ -16,11 +16,16 @@
 @section('content')
     <link rel="stylesheet" href="{{ asset('css/backend/patient_page/patient_cancer/create_page/patient_search.css') }}">
     <link rel="stylesheet" href="{{ asset('css/backend/patient_page/patient_cancer/create_page/patient_select.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/backend/patient_page/patient_cancer/create_page/patient_select_selection.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/backend/patient_page/patient_cancer/create_page/patient_select_dropdown.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/backend/patient_page/patient_cancer/create_page/patient_select_states.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/backend/patient_page/patient_cancer/create_page/patient_select_responsive.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/backend/patient_page/patient_cancer/create_page/patient_cancer_info.css') }}">
+    <link rel="stylesheet"
+        href="{{ asset('css/backend/patient_page/patient_cancer/create_page/patient_select_selection.css') }}">
+    <link rel="stylesheet"
+        href="{{ asset('css/backend/patient_page/patient_cancer/create_page/patient_select_dropdown.css') }}">
+    <link rel="stylesheet"
+        href="{{ asset('css/backend/patient_page/patient_cancer/create_page/patient_select_states.css') }}">
+    <link rel="stylesheet"
+        href="{{ asset('css/backend/patient_page/patient_cancer/create_page/patient_select_responsive.css') }}">
+    <link rel="stylesheet"
+        href="{{ asset('css/backend/patient_page/patient_cancer/create_page/patient_cancer_info.css') }}">
     <div class="container-fluid">
         @if ($errors->any())
             <div class="alert alert-danger">
@@ -197,15 +202,22 @@
 @stop
 @section('js')
     <script src="https://cdn.ckeditor.com/ckeditor5/39.0.1/classic/ckeditor.js"></script>
-    <script src="{{ asset('js/backend/patient_management/patient_cancer/create_page/patient_cancer_editor.js') }}">
+    <script src="{{ asset('js/custom_backend/patient_management/patient_cancer/create_page/patient_cancer_editor.js') }}">
     </script>
-    <script src="{{ asset('js/backend/patient_management/patient_cancer/create_page/patient-cancer-image-preview.js') }}">
+    <script
+        src="{{ asset('js/custom_backend/patient_management/patient_cancer/create_page/patient-cancer-image-preview.js') }}">
     </script>
-    <script src="{{ asset('js/backend/patient_management/patient_select_search/patient_search.js') }}"></script>
-    <script src="{{ asset('js/backend/patient_management/patient_select_search/patient_search_init.js') }}"></script>
-    <script src="{{ asset('js/backend/patient_management/patient_select_search/patient_search_events.js') }}"></script>
-    <script src="{{ asset('js/backend/patient_management/patient_select_search/patient_search_dropdown.js') }}"></script>
-    <script src="{{ asset('js/backend/patient_management/patient_select_search/patient_search_helpers.js') }}"></script>
-    <script src="{{ asset('js/backend/patient_management/patient_select_search/patient_search_filter.js') }}"></script>
-    <script src="{{ asset('js/backend/patient_management/patient_cancer/create_page/patient_cancer_ajax.js') }}"></script>
+    <script src="{{ asset('js/custom_backend/patient_management/patient_select_search/patient_search.js') }}"></script>
+    <script src="{{ asset('js/custom_backend/patient_management/patient_select_search/patient_search_init.js') }}">
+    </script>
+    <script src="{{ asset('js/custom_backend/patient_management/patient_select_search/patient_search_events.js') }}">
+    </script>
+    <script src="{{ asset('js/custom_backend/patient_management/patient_select_search/patient_search_dropdown.js') }}">
+    </script>
+    <script src="{{ asset('js/custom_backend/patient_management/patient_select_search/patient_search_helpers.js') }}">
+    </script>
+    <script src="{{ asset('js/custom_backend/patient_management/patient_select_search/patient_search_filter.js') }}">
+    </script>
+    <script src="{{ asset('js/custom_backend/patient_management/patient_cancer/create_page/patient_cancer_ajax.js') }}">
+    </script>
 @endsection

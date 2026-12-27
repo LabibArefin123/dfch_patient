@@ -29,8 +29,7 @@
             </div>
 
             <div class="emergency-header-actions">
-                <a href="{{ route('patient_emergencies.create') }}"
-                    class="emergency-add-btn">
+                <a href="{{ route('patient_emergencies.create') }}" class="emergency-add-btn">
                     <i class="fas fa-plus"></i>
                     Add Emergency History
                 </a>
@@ -48,9 +47,7 @@
                         Emergency History List
                     </h5>
 
-                    <button type="button"
-                        class="emergency-filter-btn"
-                        id="emergencyFilterButton">
+                    <button type="button" class="emergency-filter-btn" id="emergencyFilterButton">
 
                         <i class="fas fa-filter"></i>
                         Filter Records
@@ -63,8 +60,7 @@
             @include('backend.patient_management.modals.emegency_patient.index_page.full_reason_modal')
 
             {{-- Filter Panel --}}
-            <div class="card-body emergency-filter-panel border-bottom d-none"
-                id="emergencyFilterPanel">
+            <div class="card-body emergency-filter-panel border-bottom d-none" id="emergencyFilterPanel">
 
                 <div class="row align-items-end">
 
@@ -75,9 +71,7 @@
                                 Patient Search
                             </label>
 
-                            <input type="text"
-                                id="emergencySearch"
-                                class="form-control"
+                            <input type="text" id="emergencySearch" class="form-control"
                                 placeholder="Patient code or patient name">
                         </div>
                     </div>
@@ -120,8 +114,7 @@
                 </div>
 
                 {{-- Custom Date Range --}}
-                <div class="row d-none emergency-custom-date"
-                    id="emergencyCustomDate">
+                <div class="row d-none emergency-custom-date" id="emergencyCustomDate">
 
                     <div class="col-lg-6 col-md-6">
                         <div class="form-group">
@@ -130,9 +123,7 @@
                                 From Date
                             </label>
 
-                            <input type="date"
-                                id="emergencyDateFrom"
-                                class="form-control">
+                            <input type="date" id="emergencyDateFrom" class="form-control">
                         </div>
                     </div>
 
@@ -143,9 +134,7 @@
                                 To Date
                             </label>
 
-                            <input type="date"
-                                id="emergencyDateTo"
-                                class="form-control">
+                            <input type="date" id="emergencyDateTo" class="form-control">
                         </div>
                     </div>
 
@@ -156,8 +145,7 @@
             <div class="card-body emergency-table-container">
 
                 {{-- Loading Indicator --}}
-                <div id="emergencyFilterLoading"
-                    class="emergency-filter-loading d-none">
+                <div id="emergencyFilterLoading" class="emergency-filter-loading d-none">
 
                     <i class="fas fa-spinner fa-spin fa-lg"></i>
 
@@ -168,8 +156,7 @@
 
                 <div class="emergency-table-wrapper">
 
-                    <table class="table emergency-table"
-                        id="dataTables">
+                    <table class="table emergency-table" id="dataTables">
 
                         <thead>
                             <tr>
@@ -225,9 +212,7 @@
                                                 : asset('uploads/images/default.jpg');
                                         @endphp
 
-                                        <img src="{{ $photo }}"
-                                            alt="Patient Photo"
-                                            class="emergency-patient-photo">
+                                        <img src="{{ $photo }}" alt="Patient Photo" class="emergency-patient-photo">
                                     </td>
 
                                     {{-- Patient Code --}}
@@ -264,9 +249,8 @@
                                         @php
                                             $reason = $emergency->reason ?: '-';
                                             $words = preg_split('/\s+/', strip_tags($reason));
-                                            $shortReason = count($words) > 10
-                                                ? implode(' ', array_slice($words, 0, 10))
-                                                : $reason;
+                                            $shortReason =
+                                                count($words) > 10 ? implode(' ', array_slice($words, 0, 10)) : $reason;
                                         @endphp
 
                                         <div class="emergency-reason">
@@ -308,10 +292,8 @@
                                                 Edit
                                             </a>
 
-                                            <form
-                                                action="{{ route('patient_emergencies.destroy', $emergency->id) }}"
-                                                method="POST"
-                                                class="d-inline"
+                                            <form action="{{ route('patient_emergencies.destroy', $emergency->id) }}"
+                                                method="POST" class="d-inline"
                                                 onsubmit="return confirm('Are you sure you want to delete this emergency history?');">
 
                                                 @csrf
@@ -360,7 +342,9 @@
             csrf: "{{ csrf_token() }}"
         };
     </script>
-    <script src="{{ asset('js/backend/patient_management/emergency_patient/index_page/emergency_filter.js') }}"></script>
-    <script src="{{ asset('js/backend/patient_management/emergency_patient/index_page/emergency_full_reason_modal.js') }}">
+    <script src="{{ asset('js/custom_backend/patient_management/emergency_patient/index_page/emergency_filter.js') }}">
+    </script>
+    <script
+        src="{{ asset('js/custom_backend/patient_management/emergency_patient/index_page/emergency_full_reason_modal.js') }}">
     </script>
 @endsection

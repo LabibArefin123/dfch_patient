@@ -27,12 +27,8 @@
             </div>
         </div>
 
-        <button type="button"
-            class="btn activity-filter-toggle"
-            data-toggle="collapse"
-            data-target="#filterSection"
-            aria-expanded="false"
-            aria-controls="filterSection">
+        <button type="button" class="btn activity-filter-toggle" data-toggle="collapse" data-target="#filterSection"
+            aria-expanded="false" aria-controls="filterSection">
             <i class="fas fa-filter mr-1"></i>
             Filters
             <i class="fas fa-chevron-down ml-2 filter-toggle-icon"></i>
@@ -68,8 +64,7 @@
 
                 <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
                     <label for="log_name">Log</label>
-                    <input type="text" id="log_name" class="form-control form-control-sm"
-                        placeholder="Enter log name">
+                    <input type="text" id="log_name" class="form-control form-control-sm" placeholder="Enter log name">
                 </div>
 
                 <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
@@ -132,9 +127,7 @@
 
         <div class="card-body">
             <div class="table-responsive">
-                <table
-                    class="table table-hover table-sm activity-table"
-                    id="dataTables"
+                <table class="table table-hover table-sm activity-table" id="dataTables"
                     data-url="{{ route('activity.logs.index') }}"
                     data-delete-url="{{ route('activity.logs.destroy', ':id') }}">
 
@@ -158,8 +151,8 @@
     <div class="activity-page-spacer"></div>
 
     {{-- ACTIVITY DETAILS MODAL --}}
-    <div class="modal fade activity-details-modal" id="propertyModal"
-        tabindex="-1" role="dialog" aria-labelledby="activityModalTitle" aria-hidden="true">
+    <div class="modal fade activity-details-modal" id="propertyModal" tabindex="-1" role="dialog"
+        aria-labelledby="activityModalTitle" aria-hidden="true">
 
         <div class="modal-dialog modal-xl modal-dialog-centered" role="document">
             <div class="modal-content">
@@ -177,8 +170,7 @@
                         </div>
                     </div>
 
-                    <button type="button" class="close activity-modal-close"
-                        data-dismiss="modal" aria-label="Close">
+                    <button type="button" class="close activity-modal-close" data-dismiss="modal" aria-label="Close">
                         <span aria-hidden="true">&times;</span>
                     </button>
                 </div>
@@ -212,8 +204,7 @@
                         @csrf
                         @method('DELETE')
 
-                        <button type="submit" class="btn btn-danger btn-sm"
-                            id="deleteActivityBtn">
+                        <button type="submit" class="btn btn-danger btn-sm" id="deleteActivityBtn">
                             <i class="fas fa-trash-alt mr-1"></i>
                             Delete Log
                         </button>
@@ -231,6 +222,6 @@
 @stop
 
 @push('js')
-    <script src="{{ asset('js/backend/activity_logs/activity_table.js') }}"></script>
-    <script src="{{ asset('js/backend/activity_logs/activity_modal.js') }}"></script>
+    <script src="{{ asset('js/custom_backend/activity_logs/activity_table.js') }}"></script>
+    <script src="{{ asset('js/custom_backend/activity_logs/activity_modal.js') }}"></script>
 @endpush

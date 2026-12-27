@@ -40,7 +40,7 @@
     {{-- Filter --}}
     @include('backend.patient_management.filter.filter')
     <link rel="stylesheet" href="{{ asset('css/backend/patient_page/index_page/patient_age.css') }}">
- 
+
     {{-- Table --}}
     <div class="card shadow-sm border-success">
         <div class="card-header bg-success text-white">
@@ -88,9 +88,9 @@
             recommend: "{{ route('patients.recommend') }}"
         };
     </script>
-    <script src="{{ asset('js/backend/patient_management/patient_filter_age.js') }}"></script>
-    <script src="{{ asset('js/backend/patient_management/patient_shared_filter.js') }}"></script>
-    <script src="{{ asset('js/backend/patient_management/patient_ref_ajax_file.js') }}"></script>
-    <script src="{{ asset('js/backend/patient_management/patient_ref_ajax_filter.js') }}"></script>
-    <script src="{{ asset('js/backend/patient_management/patient_select_all.js') }}"></script>
+    <script src="{{ asset('js/custom_backend/patient_management/patient_filter_age.js') }}"></script>
+    <script src="{{ asset('js/custom_backend/patient_management/patient_shared_filter.js') }}"></script>
+    <script src="{{ asset('js/custom_backend/patient_management/patient_ref_ajax_file.js') }}"></script>
+    <script src="{{ asset('js/custom_backend/patient_management/patient_ref_ajax_filter.js') }}"></script>
+    <script src="{{ asset('js/custom_backend/patient_management/patient_select_all.js') }}"></script>
 @stop
