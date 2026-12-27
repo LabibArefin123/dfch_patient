@@ -142,7 +142,32 @@ class OrganizationController extends Controller
      */
     public function edit(Organization $organization)
     {
-        return view('backend.organization_management.edit', compact('organization'));
+        $filePath = null;
+        $fileType = null;
+
+        if ($organization->organization_picture) {
+
+            foreach (['jpg', 'jpeg', 'png', 'webp', 'pdf'] as $ext) {
+
+                $path = public_path(
+                    'uploads/images/backend/organization/' .
+                        $organization->organization_picture . '.' . $ext
+                );
+
+                if (file_exists($path)) {
+
+                    $filePath = asset(
+                        'uploads/images/backend/organization/' .
+                            $organization->organization_picture . '.' . $ext
+                    );
+
+                    $fileType = $ext;
+
+                    break;
+                }
+            }
+        }
+        return view('backend.organization_management.edit', compact('organization', 'filePath', 'fileType'));
     }
 
     /**
