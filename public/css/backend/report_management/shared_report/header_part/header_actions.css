@@ -1,0 +1,39 @@
+/* =========================================================
+   PATIENT REPORT - HEADER ACTIONS
+========================================================= */
+.patient-report-header-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+}
+.report-header-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 38px;
+    padding: 0 12px;
+    color: #fff !important;
+    font-size: 11px;
+    font-weight: 700;
+    text-decoration: none !important;
+    white-space: nowrap;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    box-shadow: 0 3px 8px rgba(24, 52, 73, .10);
+    transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+}
+.report-header-btn:hover {
+    color: #fff !important;
+    filter: brightness(.94);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(24, 52, 73, .16);
+}
+.report-header-btn:focus { outline: none; box-shadow: 0 0 0 3px rgba(40, 121, 173, .18); }
+.report-filter-toggle { background: #526b7d; border-color: #526b7d; }
+.report-pdf-btn { background: #d94d59; border-color: #d94d59; }
+.report-excel-btn { background: #23966d; border-color: #23966d; }
+.report-selected-pdf-btn { background: #c58a25; border-color: #c58a25; }
+.report-selected-excel-btn { background: #2879ad; border-color: #2879ad; }

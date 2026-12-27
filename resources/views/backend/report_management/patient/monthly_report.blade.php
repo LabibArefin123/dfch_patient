@@ -28,137 +28,96 @@
 @endphp
 
 @section('filters')
-    <div class="row">
-        {{-- Date Filter Section --}}
+    <div class="row patient-report-filter-grid">
         <div class="col-12 mb-3">
-            <div class="card card-outline card-warning shadow-sm">
-                <div class="card-header py-2">
-                    <h3 class="card-title">
-                        <i class="fas fa-calendar-alt text-warning mr-2"></i>
-                        Monthly Date Filter
-                    </h3>
-
-                    <div class="card-tools">
-                        <span class="badge badge-warning">
-                            Report Period
-                        </span>
+            <section class="report-filter-card report-period-card report-monthly-theme">
+                <div class="report-filter-card-header">
+                    <div class="report-filter-card-title">
+                        <span class="report-filter-card-icon"><i class="fas fa-calendar-alt"></i></span>
+                        <div>
+                            <h3>Monthly Date Filter</h3>
+                            <p>Select a year, month, or both to narrow the report.</p>
+                        </div>
                     </div>
+                    <span class="report-filter-card-tag">Report Period</span>
                 </div>
 
-                <div class="card-body pb-2">
+                <div class="report-filter-card-body">
                     <div class="row">
                         <div class="col-lg-6 col-md-6 mb-3">
-                            <label class="font-weight-bold">
-                                <i class="far fa-calendar text-primary mr-1"></i>
-                                Year
-                            </label>
-
-                            <select name="year" class="form-control">
-                                <option value=""> All Years </option>
+                            <label for="report_year"><i class="far fa-calendar"></i> Year</label>
+                            <select name="year" id="report_year" class="form-control report-filter-control">
+                                <option value="">All Years</option>
                                 @for ($y = now()->year; $y >= 2015; $y--)
-                                    <option value="{{ $y }}">
-                                        {{ $y }}
-                                    </option>
+                                    <option value="{{ $y }}">{{ $y }}</option>
                                 @endfor
                             </select>
                         </div>
 
-                        <div class="col-lg-6 col-md-6 mb-3" <label class="font-weight-bold">
-                            <i class="fas fa-calendar-day text-success mr-1"></i>
-                            Month
-                            </label>
-
-                            <select name="month" class="form-control">
-                                <option value=""> All Months</option>
+                        <div class="col-lg-6 col-md-6 mb-3">
+                            <label for="report_month"><i class="fas fa-calendar-day"></i> Month</label>
+                            <select name="month" id="report_month" class="form-control report-filter-control">
+                                <option value="">All Months</option>
                                 @foreach (range(1, 12) as $m)
-                                    <option value="{{ $m }}">
-                                        {{ \Carbon\Carbon::create()->month($m)->format('F') }}
-                                    </option>
+                                    <option value="{{ $m }}">{{ \Carbon\Carbon::create()->month($m)->format('F') }}</option>
                                 @endforeach
                             </select>
                         </div>
                     </div>
                 </div>
-            </div>
+            </section>
         </div>
 
-        {{-- Patient Filter Section --}}
         <div class="col-12">
-            <div class="card card-outline card-success shadow-sm">
-                <div class="card-header py-2">
-                    <h3 class="card-title">
-                        <i class="fas fa-user-injured text-success mr-2"></i>
-                        Patient Filters
-                    </h3>
-                    <div class="card-tools">
-                        <span class="badge badge-success">
-                            Advanced Search
-                        </span>
+            <section class="report-filter-card report-patient-card">
+                <div class="report-filter-card-header">
+                    <div class="report-filter-card-title">
+                        <span class="report-filter-card-icon"><i class="fas fa-user-injured"></i></span>
+                        <div>
+                            <h3>Patient Filters</h3>
+                            <p>Refine monthly results using patient attributes.</p>
+                        </div>
                     </div>
+                    <span class="report-filter-card-tag">Advanced Search</span>
                 </div>
 
-                <div class="card-body pb-2">
+                <div class="report-filter-card-body">
                     <div class="row">
                         <div class="col-lg-4 col-md-6 mb-3">
-                            <label class="font-weight-bold">
-                                <i class="fas fa-venus-mars text-info mr-1"></i>
-                                Gender
-                            </label>
-
-                            <select name="gender" class="form-control">
+                            <label><i class="fas fa-venus-mars"></i> Gender</label>
+                            <select name="gender" class="form-control report-filter-control">
                                 <option value="">All Patients</option>
                                 <option value="Male">Male</option>
                                 <option value="Female">Female</option>
                             </select>
-
                         </div>
-
                         <div class="col-lg-4 col-md-6 mb-3">
-                            <label class="font-weight-bold">
-                                <i class="fas fa-thumbs-up text-primary mr-1"></i>
-                                Referred Patient
-                            </label>
-
-                            <select name="is_referred" class="form-control">
+                            <label><i class="fas fa-thumbs-up"></i> Referred Patient</label>
+                            <select name="is_referred" class="form-control report-filter-control">
                                 <option value="">All</option>
                                 <option value="1">Referred</option>
                                 <option value="0">Not Referred</option>
                             </select>
                         </div>
-
                         <div class="col-lg-4 col-md-6 mb-3">
-
-                            <label class="font-weight-bold">
-                                <i class="fas fa-ambulance text-danger mr-1"></i>
-                                Emergency Patient
-                            </label>
-
-                            <select name="is_emergency" class="form-control">
+                            <label><i class="fas fa-ambulance"></i> Emergency Patient</label>
+                            <select name="is_emergency" class="form-control report-filter-control">
                                 <option value="">All</option>
                                 <option value="1">Emergency</option>
                                 <option value="0">Normal</option>
                             </select>
                         </div>
-
                         <div class="col-lg-6 col-md-6 mb-3">
-                            <label class="font-weight-bold">
-                                <i class="fas fa-procedures text-warning mr-1"></i>
-                                Treatment Status
-                            </label>
-                            <select name="is_treatment" class="form-control">
+                            <label><i class="fas fa-procedures"></i> Treatment Status</label>
+                            <select name="is_treatment" class="form-control report-filter-control">
                                 <option value="">All</option>
                                 <option value="1">Under Treatment</option>
                                 <option value="0">Not Under Treatment</option>
                             </select>
                         </div>
-
                         <div class="col-lg-6 col-md-6 mb-3">
-                            <label class="font-weight-bold">
-                                <i class="fas fa-microscope text-secondary mr-1"></i>
-                                Investigation Status
-                            </label>
-
-                            <select name="is_investigated" class="form-control">
+                            <label><i class="fas fa-microscope"></i> Investigation Status</label>
+                            <select name="is_investigated" class="form-control report-filter-control">
                                 <option value="">All</option>
                                 <option value="1">Investigated</option>
                                 <option value="0">Not Investigated</option>
@@ -166,16 +125,14 @@
                         </div>
                     </div>
                 </div>
-            </div>
+            </section>
         </div>
     </div>
 @endsection
 
 @section('table_header')
     <tr>
-        <th>
-            <input type="checkbox" id="selectAll">
-        </th>
+        <th><input type="checkbox" id="selectAll"></th>
         <th>#</th>
         <th>Patient Code</th>
         <th>Name</th>
@@ -198,12 +155,11 @@
 @push('js')
     <script>
         window.reportConfig = {
-            pdfRoute: "{{ $pdfRoute }}",
-            excelRoute: "{{ $excelRoute }}"
+            pdfRoute: @json($pdfRoute),
+            excelRoute: @json($excelRoute)
         };
     </script>
-
-    <script src="{{ asset('js/backend/report_management/monthly-report/monthly-selection.js') }}"></script>
-    <script src="{{ asset('js/backend/report_management/monthly-report/monthly-export.js') }}"></script>
-    <script src="{{ asset('js/backend/report_management/monthly-report/monthly-report.js') }}"></script>
+    <script src="{{ asset('js/custom_backend/report_management/monthly-report/monthly-selection.js') }}"></script>
+    <script src="{{ asset('js/custom_backend/report_management/monthly-report/monthly-export.js') }}"></script>
+    <script src="{{ asset('js/custom_backend/report_management/monthly-report/monthly-report.js') }}"></script>
 @endpush

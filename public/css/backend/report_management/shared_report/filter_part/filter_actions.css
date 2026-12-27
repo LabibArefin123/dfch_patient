@@ -1,0 +1,66 @@
+/* =========================================================
+   PATIENT REPORT - FILTER ACTIONS AND DATE STATUS
+========================================================= */
+.patient-report-filter-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 8px;
+    padding-top: 15px;
+    border-top: 1px solid #edf1f5;
+}
+.report-apply-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 38px;
+    padding: 0 17px;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 750;
+    background: #3984b1;
+    border: 0;
+    border-radius: 6px;
+    box-shadow: 0 3px 8px rgba(30, 90, 130, .14);
+    transition: transform .2s ease, filter .2s ease;
+}
+.report-apply-btn:hover { color: #fff; filter: brightness(.94); transform: translateY(-1px); }
+.report-apply-daily { background: #23966d; }
+.report-apply-weekly { background: #2879ad; }
+.report-apply-monthly { background: #c58c27; }
+.report-apply-yearly { background: #d0525d; }
+.patient-report-date-status { min-height: 16px; color: #718096; font-size: 11px; font-weight: 700; }
+.patient-report-table-card {
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid #e5ebf0;
+    border-radius: 11px;
+    box-shadow: 0 4px 15px rgba(27, 52, 73, .045);
+}
+.patient-report-table-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px 19px;
+    border-bottom: 1px solid #edf1f5;
+}
+.patient-report-table-heading h2 { margin: 0 0 4px; color: #294357; font-size: 14px; font-weight: 750; }
+.patient-report-table-heading h2 i { margin-right: 7px; color: #3984b1; }
+.patient-report-table-heading p { margin: 0; color: #8a97a4; font-size: 10px; }
+.patient-report-table-period {
+    padding: 6px 10px;
+    color: #52758d;
+    font-size: 10px;
+    font-weight: 700;
+    background: #f0f6fa;
+    border-radius: 20px;
+    white-space: nowrap;
+}
+.patient-report-table-body { padding: 15px; }
+.patient-report-table-body table { margin-bottom: 0; }
+.patient-report-table-body thead th { color: #fff; background: #263f52; border-color: #385366; font-size: 11px; }
+.patient-report-bottom-space { height: 30px; }

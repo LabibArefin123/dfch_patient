@@ -1,0 +1,41 @@
+/* =========================================================
+   PATIENT REPORT - HEADER LAYOUT
+========================================================= */
+.patient-report-page {
+    --report-navy: #183449;
+    --report-blue: #2879ad;
+    --report-muted: #718096;
+    color: #263b4d;
+}
+.patient-report-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 22px;
+    padding: 23px 25px;
+    background: linear-gradient(120deg, #ffffff 0%, #f4f8fc 100%);
+    border: 1px solid #e4ebf1;
+    border-radius: 13px;
+    box-shadow: 0 4px 16px rgba(25, 48, 67, .045);
+}
+.patient-report-header-main {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-width: 0;
+}
+.patient-report-header-icon {
+    display: flex;
+    flex: 0 0 54px;
+    align-items: center;
+    justify-content: center;
+    width: 54px;
+    height: 54px;
+    color: #fff;
+    font-size: 21px;
+    background: linear-gradient(145deg, #398cc0, #21618d);
+    border-radius: 13px;
+    box-shadow: 0 5px 12px rgba(40, 120, 173, .20);
+}
+.patient-report-heading { min-width: 0; }

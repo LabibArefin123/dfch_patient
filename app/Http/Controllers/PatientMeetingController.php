@@ -433,7 +433,6 @@ class PatientMeetingController extends Controller
             'patient:id,patient_name,patient_code,patient_photo',
             'specialist:id,name,designation,photo',
         ])
-
             ->whereDate('meeting_date', $today)
             ->when($search, function ($query) use ($search) {
                 $query->where(function ($q) use ($search) {
@@ -444,28 +443,45 @@ class PatientMeetingController extends Controller
                             $qq->where('patient_name', 'like', "%{$search}%")
                                 ->orWhere('patient_code', 'like', "%{$search}%")
                         )
-
                         ->orWhereHas(
                             'specialist',
                             fn($qq) =>
-                            $qq->where('name',  'like',  "%{$search}%")
+                            $qq->where('name', 'like', "%{$search}%")
                         );
                 });
             })
-
             ->when($status, function ($query) use ($status) {
                 $query->where('status', $status);
             })
-
             ->orderBy('start_time')
             ->paginate(15)
             ->withQueryString();
+
+        // Add presentation attributes to each meeting
+        $patientMeetings->getCollection()->transform(function ($meeting) {
+
+            $patientPhoto = $meeting->patient?->patient_photo;
+
+            $meeting->patient_image = (
+                $patientPhoto && file_exists(public_path($patientPhoto))
+            )
+                ? asset($patientPhoto)
+                : asset('uploads/images/default.jpg');
+
+            $meeting->status_class = match ($meeting->status) {
+                'completed' => 'meeting-status-completed',
+                'cancelled' => 'meeting-status-cancelled',
+                default => 'meeting-status-pending',
+            };
+
+            return $meeting;
+        });
 
         $completedCount = PatientMeeting::whereDate('meeting_date', $today)
             ->where('status', 'completed')
             ->count();
 
-        $pendingCount = PatientMeeting::whereDate('meeting_date',  $today)
+        $pendingCount = PatientMeeting::whereDate('meeting_date', $today)
             ->where('status', 'pending')
             ->count();
 

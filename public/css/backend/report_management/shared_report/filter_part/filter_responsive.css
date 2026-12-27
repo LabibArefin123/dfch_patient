@@ -1,0 +1,20 @@
+/* =========================================================
+   PATIENT REPORT - FILTER RESPONSIVE
+========================================================= */
+@media (max-width: 767.98px) {
+    .patient-report-filter-panel { padding: 15px; }
+    .patient-report-filter-heading { align-items: flex-start; flex-direction: column; }
+    .report-filter-card-header { align-items: flex-start; }
+    .report-filter-card-title p { max-width: 230px; }
+    .patient-report-filter-actions { align-items: stretch; flex-direction: column; }
+    .report-apply-btn { width: 100%; }
+    .patient-report-date-status { order: 2; }
+    .patient-report-table-heading { align-items: flex-start; flex-direction: column; }
+    .patient-report-table-body { padding: 10px; }
+}
+@media (max-width: 420px) {
+    .patient-report-filter-panel { padding: 12px; }
+    .report-filter-card-header { padding: 11px; }
+    .report-filter-card-body { padding: 13px 11px 5px; }
+    .report-filter-card-tag { font-size: 8px; }
+}

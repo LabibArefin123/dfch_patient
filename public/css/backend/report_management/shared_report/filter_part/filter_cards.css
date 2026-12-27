@@ -1,0 +1,52 @@
+/* =========================================================
+   PATIENT REPORT - FILTER GROUP CARDS
+========================================================= */
+.report-filter-card {
+    --filter-accent: #3684b2;
+    --filter-soft: #edf6fb;
+    overflow: hidden;
+    height: 100%;
+    background: #fff;
+    border: 1px solid #e5ebf0;
+    border-top: 3px solid var(--filter-accent);
+    border-radius: 9px;
+}
+.report-period-card { --filter-accent: #3984b1; --filter-soft: #edf6fb; }
+.report-daily-theme { --filter-accent: #23966d; --filter-soft: #eaf7f1; }
+.report-weekly-theme { --filter-accent: #2879ad; --filter-soft: #edf5fb; }
+.report-monthly-theme { --filter-accent: #c58c27; --filter-soft: #fff7e9; }
+.report-yearly-theme { --filter-accent: #d0525d; --filter-soft: #fff0f1; }
+.report-patient-card { --filter-accent: #3684b2; --filter-soft: #edf6fb; }
+.report-filter-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 13px 15px;
+    background: #fbfcfd;
+    border-bottom: 1px solid #edf1f4;
+}
+.report-filter-card-title { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.report-filter-card-icon {
+    display: flex;
+    flex: 0 0 34px;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    color: var(--filter-accent);
+    background: var(--filter-soft);
+    border-radius: 8px;
+}
+.report-filter-card-title h3 { margin: 0 0 3px; color: #294357; font-size: 13px; font-weight: 750; }
+.report-filter-card-title p { margin: 0; color: #8a97a4; font-size: 10px; }
+.report-filter-card-tag {
+    padding: 5px 9px;
+    color: var(--filter-accent);
+    font-size: 9px;
+    font-weight: 750;
+    background: var(--filter-soft);
+    border-radius: 20px;
+    white-space: nowrap;
+}
+.report-filter-card-body { padding: 16px 15px 7px; }

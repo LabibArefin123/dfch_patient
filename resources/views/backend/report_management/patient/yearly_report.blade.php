@@ -26,41 +26,72 @@
     ]);
 @endphp
 
-
 @section('filters')
-    <div class="row">
-
-        <div class="col-md-4">
-            <label>Year</label>
-            <select name="year" class="form-control">
-                <option value="">All</option>
-                @for ($y = now()->year; $y >= 2015; $y--)
-                    <option value="{{ $y }}">{{ $y }}</option>
-                @endfor
-            </select>
+    <div class="row patient-report-filter-grid">
+        <div class="col-12 mb-3">
+            <section class="report-filter-card report-period-card report-yearly-theme">
+                <div class="report-filter-card-header">
+                    <div class="report-filter-card-title">
+                        <span class="report-filter-card-icon"><i class="fas fa-calendar"></i></span>
+                        <div>
+                            <h3>Yearly Date Filter</h3>
+                            <p>Select a year to review patient records.</p>
+                        </div>
+                    </div>
+                    <span class="report-filter-card-tag">Report Period</span>
+                </div>
+                <div class="report-filter-card-body">
+                    <div class="row">
+                        <div class="col-lg-4 col-md-6 mb-3">
+                            <label for="report_year"><i class="far fa-calendar"></i> Year</label>
+                            <select name="year" id="report_year" class="form-control report-filter-control">
+                                <option value="">All Years</option>
+                                @for ($y = now()->year; $y >= 2015; $y--)
+                                    <option value="{{ $y }}">{{ $y }}</option>
+                                @endfor
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </section>
         </div>
 
-        <div class="col-md-4">
-            <label>Gender</label>
-            <select name="gender" class="form-control">
-                <option value="">All</option>
-                <option value="Male">Male</option>
-                <option value="Female">Female</option>
-            </select>
+        <div class="col-12">
+            <section class="report-filter-card report-patient-card">
+                <div class="report-filter-card-header">
+                    <div class="report-filter-card-title">
+                        <span class="report-filter-card-icon"><i class="fas fa-user-injured"></i></span>
+                        <div>
+                            <h3>Patient Filters</h3>
+                            <p>Refine yearly records by patient information.</p>
+                        </div>
+                    </div>
+                    <span class="report-filter-card-tag">Advanced Search</span>
+                </div>
+                <div class="report-filter-card-body">
+                    <div class="row">
+                        <div class="col-lg-4 col-md-6 mb-3">
+                            <label><i class="fas fa-venus-mars"></i> Gender</label>
+                            <select name="gender" class="form-control report-filter-control">
+                                <option value="">All</option>
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                            </select>
+                        </div>
+                        <div class="col-lg-4 col-md-6 mb-3">
+                            <label><i class="fas fa-thumbs-up"></i> Recommended</label>
+                            <select name="is_referred" class="form-control report-filter-control">
+                                <option value="">All</option>
+                                <option value="1">Yes</option>
+                                <option value="0">No</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </section>
         </div>
-
-        <div class="col-md-4">
-            <label>Recommended</label>
-            <select name="is_referred" class="form-control">
-                <option value="">All</option>
-                <option value="1">Yes</option>
-                <option value="0">No</option>
-            </select>
-        </div>
-
     </div>
 @endsection
-
 
 @section('table_header')
     <tr>

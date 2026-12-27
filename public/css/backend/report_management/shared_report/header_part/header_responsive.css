@@ -1,0 +1,16 @@
+/* =========================================================
+   PATIENT REPORT - HEADER RESPONSIVE
+========================================================= */
+@media (max-width: 991.98px) {
+    .patient-report-header { align-items: flex-start; flex-direction: column; }
+    .patient-report-header-actions { justify-content: flex-start; width: 100%; }
+}
+@media (max-width: 575.98px) {
+    .patient-report-header { padding: 17px; gap: 16px; }
+    .patient-report-header-main { align-items: flex-start; gap: 12px; }
+    .patient-report-header-icon { flex-basis: 45px; width: 45px; height: 45px; font-size: 18px; }
+    .patient-report-heading h1 { font-size: 19px; }
+    .patient-report-heading p { font-size: 11px; }
+    .patient-report-header-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .report-header-btn { width: 100%; padding: 0 7px; font-size: 10px; }
+}

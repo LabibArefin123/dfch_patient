@@ -1,0 +1,46 @@
+/* =========================================================
+   PATIENT REPORT - FILTER PANEL LAYOUT
+========================================================= */
+.patient-report-filter-collapse { margin-bottom: 20px; }
+.patient-report-filter-panel {
+    padding: 20px;
+    background: #fff;
+    border: 1px solid #e3eaf0;
+    border-radius: 12px;
+    box-shadow: 0 5px 18px rgba(27, 52, 73, .055);
+}
+.patient-report-filter-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 18px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #edf1f5;
+}
+.patient-report-filter-kicker {
+    color: #4384aa;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.1px;
+}
+.patient-report-filter-heading h2 {
+    margin: 4px 0;
+    color: #1b394f;
+    font-size: 17px;
+    font-weight: 750;
+}
+.patient-report-filter-heading h2 i { margin-right: 7px; color: #3983ae; font-size: 14px; }
+.patient-report-filter-heading p { margin: 0; color: #8391a0; font-size: 11px; }
+.patient-report-filter-badge {
+    padding: 7px 11px;
+    color: #39779c;
+    font-size: 10px;
+    font-weight: 700;
+    background: #edf6fb;
+    border: 1px solid #dcecf5;
+    border-radius: 20px;
+    white-space: nowrap;
+}
+.patient-report-filter-badge i { margin-right: 5px; }
+.patient-report-filter-grid { row-gap: 3px; }
