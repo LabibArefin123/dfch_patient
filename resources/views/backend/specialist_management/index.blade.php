@@ -151,28 +151,16 @@
                             </td>
                         </tr>
                     @empty
-
                         <tr>
-
                             <td colspan="8" class="text-center text-muted py-5">
-
                                 <i class="fas fa-user-md fa-3x mb-3"></i>
-
                                 <br>
-
                                 No Specialists Found.
-
                             </td>
-
                         </tr>
                     @endforelse
-
                 </tbody>
-
             </table>
-
         </div>
     </div>
-
-    <div style="height: 50px;"></div>
 @stop
