@@ -1,0 +1,88 @@
+/* =========================================================
+   PATIENT MEETING EDIT - FORM FIELDS
+========================================================= */
+
+.meeting-edit-form .form-group label {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-bottom: 8px;
+    color: #344b5e;
+    font-size: 12.5px;
+    font-weight: 700;
+}
+
+.meeting-edit-form .field-icon {
+    margin-right: 3px;
+    color: #66869b;
+    font-size: 12px;
+}
+
+.meeting-edit-form .patient-field-icon {
+    color: #d45d68;
+}
+
+.meeting-edit-form .specialist-field-icon {
+    color: #397ba0;
+}
+
+.meeting-edit-form .schedule-field-icon {
+    color: #299775;
+}
+
+.meeting-edit-form .required-mark {
+    color: #d84d59;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.meeting-edit-form .form-control {
+    height: 41px;
+    padding: 8px 12px;
+    color: #34495a;
+    background-color: #fff;
+    border: 1px solid #dce5ec;
+    border-radius: 8px;
+    font-size: 12.5px;
+    box-shadow: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.meeting-edit-form .form-control::placeholder {
+    color: #a0adba;
+    opacity: 1;
+}
+
+.meeting-edit-form .form-control:focus {
+    border-color: #6b9db9;
+    box-shadow: 0 0 0 3px rgba(57, 123, 160, 0.11);
+    outline: none;
+}
+
+.meeting-edit-form select.form-control {
+    padding-right: 30px;
+    cursor: pointer;
+}
+
+.meeting-edit-form textarea.form-control {
+    height: auto;
+    min-height: 105px;
+    padding: 11px 12px;
+    line-height: 1.6;
+}
+
+.meeting-edit-form input[type="date"],
+.meeting-edit-form input[type="time"] {
+    cursor: pointer;
+}
+
+.meeting-edit-form input[type="date"]::-webkit-calendar-picker-indicator,
+.meeting-edit-form input[type="time"]::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+    opacity: 0.65;
+}
+
+.meeting-edit-form .form-control:disabled {
+    background: #f3f6f8;
+    cursor: not-allowed;
+}

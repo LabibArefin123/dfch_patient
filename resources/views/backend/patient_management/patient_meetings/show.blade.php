@@ -2,8 +2,7 @@
 
 @section('title', 'Meeting Details')
 
-@section('content_header')
-
+@section('adminlte_css')
     <link rel="stylesheet" href="{{ asset('css/backend/patient_page/patient_meeting/show_page/show_layout.css') }}">
     <link rel="stylesheet" href="{{ asset('css/backend/patient_page/patient_meeting/show_page/show_header.css') }}">
     <link rel="stylesheet" href="{{ asset('css/backend/patient_page/patient_meeting/show_page/show_hero.css') }}">
@@ -12,7 +11,9 @@
     <link rel="stylesheet" href="{{ asset('css/backend/patient_page/patient_meeting/show_page/show_notes.css') }}">
     <link rel="stylesheet" href="{{ asset('css/backend/patient_page/patient_meeting/show_page/show_meeting_info.css') }}">
     <link rel="stylesheet" href="{{ asset('css/backend/patient_page/patient_meeting/show_page/show_responsive.css') }}">
+@stop
 
+@section('content')
     <div class="meeting-page-header">
         <div class="meeting-header-left">
             <div class="meeting-header-icon">
@@ -41,9 +42,6 @@
             </a>
         </div>
     </div>
-@stop
-
-@section('content')
     {{--  MEETING HERO --}}
     <div class="meeting-hero-card">
 

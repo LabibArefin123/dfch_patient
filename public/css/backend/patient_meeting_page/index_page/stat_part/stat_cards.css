@@ -1,0 +1,63 @@
+/* =========================================================
+   PATIENT MEETING - STATISTICS CARD CONTENT
+========================================================= */
+
+.meeting-stat-label {
+    display: block;
+    margin-bottom: 8px;
+    color: #65758a;
+    font-size: 12px;
+    font-weight: 650;
+    letter-spacing: 0.25px;
+}
+
+.meeting-stat-content h3 {
+    margin: 0 0 5px;
+    color: #1b3449;
+    font-size: 29px;
+    font-weight: 750;
+    line-height: 1.2;
+    letter-spacing: -0.6px;
+}
+
+.meeting-stat-description {
+    display: block;
+    color: #98a4b2;
+    font-size: 11px;
+    font-weight: 450;
+}
+
+.meeting-stat-bottom {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 3px;
+    opacity: 0.85;
+}
+
+/* Card color variations */
+
+.stat-total {
+    --stat-color: #287fb6;
+    --stat-soft: #eaf4fb;
+}
+
+.stat-confirmed {
+    --stat-color: #249b72;
+    --stat-soft: #e9f7f1;
+}
+
+.stat-scheduled {
+    --stat-color: #d69b28;
+    --stat-soft: #fff7e8;
+}
+
+.stat-emergency {
+    --stat-color: #d94e5b;
+    --stat-soft: #fff0f1;
+}
+
+.meeting-stat-card .meeting-stat-bottom {
+    background: var(--stat-color);
+}

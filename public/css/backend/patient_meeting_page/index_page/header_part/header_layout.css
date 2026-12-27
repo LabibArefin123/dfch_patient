@@ -1,0 +1,63 @@
+/* =========================================================
+   PATIENT MEETING - HEADER LAYOUT
+========================================================= */
+
+.meeting-index-header {
+    --meeting-navy: #183449;
+    --meeting-blue: #2878ad;
+    --meeting-muted: #718096;
+
+    position: relative;
+    width: 100%;
+    margin-bottom: 25px;
+    padding: 23px 25px;
+    background: linear-gradient(120deg, #ffffff 0%, #f5f9fc 100%);
+    border: 1px solid #e4ebf1;
+    border-radius: 13px;
+    box-shadow: 0 4px 16px rgba(25, 48, 67, 0.045);
+}
+
+.meeting-index-header-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.meeting-index-heading {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-width: 0;
+}
+
+.meeting-index-heading h1 {
+    margin: 0 0 6px;
+    color: var(--meeting-navy);
+    font-size: 23px;
+    font-weight: 750;
+    letter-spacing: -0.5px;
+    line-height: 1.3;
+}
+
+.meeting-index-heading p {
+    margin: 0;
+    color: var(--meeting-muted);
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.6;
+}
+
+.meeting-index-heading-icon {
+    display: flex;
+    flex: 0 0 53px;
+    align-items: center;
+    justify-content: center;
+    width: 53px;
+    height: 53px;
+    color: #ffffff;
+    font-size: 21px;
+    background: linear-gradient(145deg, #398cc0, #21618d);
+    border-radius: 13px;
+    box-shadow: 0 5px 12px rgba(40, 120, 173, 0.20);
+}

@@ -1,0 +1,57 @@
+/* =========================================================
+   PATIENT MEETING - HEADER RESPONSIVE
+========================================================= */
+
+@media (max-width: 767.98px) {
+    .meeting-index-header {
+        padding: 19px;
+        margin-bottom: 20px;
+    }
+
+    .meeting-index-header-content {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 17px;
+    }
+
+    .meeting-index-heading {
+        gap: 12px;
+    }
+
+    .meeting-index-heading-icon {
+        flex-basis: 46px;
+        width: 46px;
+        height: 46px;
+        font-size: 18px;
+    }
+
+    .meeting-index-heading h1 {
+        font-size: 20px;
+    }
+
+    .meeting-index-heading p {
+        font-size: 12px;
+    }
+
+    .meeting-index-header-action {
+        width: 100%;
+    }
+
+    .meeting-index-create-btn {
+        width: 100%;
+    }
+}
+
+@media (max-width: 420px) {
+    .meeting-index-header {
+        padding: 16px;
+    }
+
+    .meeting-index-heading {
+        align-items: flex-start;
+    }
+
+    .meeting-index-heading h1 {
+        font-size: 18px;
+    }
+}

@@ -11,6 +11,10 @@
                                     title="View Meeting">
                                     <i class="fas fa-eye"></i>
                                 </a>
+                                <a href="{{ route('patient_meetings.edit', $meeting->id) }}" class="summary-notepad"
+                                    title="Edit Meeting">
+                                    <i class="fas fa-notepad"></i>
+                                </a>
 
                                 <div class="patient-summary-content">
                                     <div class="patient-photo">

@@ -1,0 +1,39 @@
+/* =========================================================
+   PATIENT MEETING - STATISTICS ICONS
+========================================================= */
+
+.meeting-stat-icon {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex: 0 0 54px;
+    align-items: center;
+    justify-content: center;
+    width: 54px;
+    height: 54px;
+    margin-left: 10px;
+    color: var(--stat-color);
+    font-size: 22px;
+    background: var(--stat-soft);
+    border-radius: 14px;
+    transition: transform 0.25s ease;
+}
+
+.meeting-stat-card:hover .meeting-stat-icon {
+    transform: scale(1.08) rotate(-5deg);
+}
+
+/* Decorative background circle */
+
+.meeting-stat-card::after {
+    position: absolute;
+    top: -35px;
+    right: 20px;
+    width: 110px;
+    height: 110px;
+    content: "";
+    background: var(--stat-soft);
+    border-radius: 50%;
+    opacity: 0.35;
+    pointer-events: none;
+}

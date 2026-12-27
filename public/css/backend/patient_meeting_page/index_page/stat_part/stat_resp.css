@@ -1,0 +1,59 @@
+/* =========================================================
+   PATIENT MEETING - STATISTICS RESPONSIVE
+========================================================= */
+
+@media (max-width: 1199.98px) {
+    .meeting-stat-card {
+        min-height: 128px;
+        padding: 18px;
+    }
+
+    .meeting-stat-content h3 {
+        font-size: 26px;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .meeting-statistics {
+        margin-bottom: 20px;
+    }
+
+    .meeting-statistics > .row {
+        row-gap: 13px;
+    }
+
+    .meeting-stat-card {
+        min-height: 115px;
+        padding: 17px;
+    }
+
+    .meeting-stat-icon {
+        flex-basis: 47px;
+        width: 47px;
+        height: 47px;
+        font-size: 19px;
+    }
+
+    .meeting-stat-content h3 {
+        font-size: 25px;
+    }
+}
+
+@media (max-width: 420px) {
+    .meeting-stat-card {
+        min-height: 105px;
+        padding: 15px;
+    }
+
+    .meeting-stat-label {
+        font-size: 11px;
+    }
+
+    .meeting-stat-content h3 {
+        font-size: 23px;
+    }
+
+    .meeting-stat-description {
+        font-size: 10px;
+    }
+}

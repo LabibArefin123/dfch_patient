@@ -3,23 +3,15 @@
 @section('title', "Today's Meetings")
 
 @section('adminlte_css')
-    <link rel="stylesheet"
-        href="{{ asset('css/backend/patient_meeting_page/patient_meeting_today/meeting_today_header.css') }}">
-    <link rel="stylesheet"
-        href="{{ asset('css/backend/patient_meeting_page/patient_meeting_today/meeting_today_stats.css') }}">
-    <link rel="stylesheet"
-        href="{{ asset('css/backend/patient_meeting_page/patient_meeting_today/meeting_today_filter.css') }}">
-    <link rel="stylesheet"
-        href="{{ asset('css/backend/patient_meeting_page/patient_meeting_today/meeting_today_table.css') }}">
-    <link rel="stylesheet"
-        href="{{ asset('css/backend/patient_meeting_page/patient_meeting_today/meeting_today_resp.css') }}">
-@stop
-
-@section('content_header')
-    @include('backend.patient_management.patient_meetings.partial_pages.today_meeting.header_part')
+    <link rel="stylesheet" href="{{ asset('css/backend/patient_meeting_page/patient_meeting_today/meeting_today_header.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/backend/patient_meeting_page/patient_meeting_today/meeting_today_stats.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/backend/patient_meeting_page/patient_meeting_today/meeting_today_filter.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/backend/patient_meeting_page/patient_meeting_today/meeting_today_table.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/backend/patient_meeting_page/patient_meeting_today/meeting_today_resp.css') }}">
 @stop
 
 @section('content')
+@include('backend.patient_management.patient_meetings.partial_pages.today_meeting.header_part')
     {{-- Statistics --}}
     @include('backend.patient_management.patient_meetings.partial_pages.today_meeting.stat_part')
 

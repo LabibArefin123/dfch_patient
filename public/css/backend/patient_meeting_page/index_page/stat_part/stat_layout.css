@@ -1,0 +1,42 @@
+/* =========================================================
+   PATIENT MEETING - STATISTICS LAYOUT
+========================================================= */
+
+.meeting-statistics {
+    margin-bottom: 25px;
+}
+
+.meeting-statistics > .row {
+    row-gap: 18px;
+}
+
+.meeting-statistics [class*="col-"] {
+    display: flex;
+}
+
+.meeting-stat-card {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    overflow: hidden;
+    width: 100%;
+    min-height: 135px;
+    padding: 21px 20px;
+    background: #ffffff;
+    border: 1px solid #e8edf2;
+    border-radius: 12px;
+    box-shadow: 0 3px 13px rgba(30, 50, 70, 0.045);
+    transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.meeting-stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(30, 50, 70, 0.09);
+}
+
+.meeting-stat-content {
+    position: relative;
+    z-index: 2;
+    min-width: 0;
+}

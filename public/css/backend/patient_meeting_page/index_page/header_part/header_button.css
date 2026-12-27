@@ -1,0 +1,43 @@
+/* =========================================================
+   PATIENT MEETING - HEADER ACTION BUTTON
+========================================================= */
+
+.meeting-index-create-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 43px;
+    padding: 0 18px;
+    color: #ffffff !important;
+    font-size: 13px;
+    font-weight: 650;
+    text-decoration: none !important;
+    white-space: nowrap;
+    background: linear-gradient(135deg, #287fb6, #17618f);
+    border: 1px solid #216d9e;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(35, 112, 161, 0.17);
+    transition: all 0.22s ease;
+}
+
+.meeting-index-create-btn i {
+    font-size: 13px;
+    transition: transform 0.22s ease;
+}
+
+.meeting-index-create-btn:hover {
+    color: #ffffff !important;
+    background: linear-gradient(135deg, #216f9f, #124e76);
+    box-shadow: 0 6px 14px rgba(35, 112, 161, 0.25);
+    transform: translateY(-2px);
+}
+
+.meeting-index-create-btn:hover i {
+    transform: rotate(90deg);
+}
+
+.meeting-index-create-btn:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(40, 127, 182, 0.18);
+}

@@ -1,0 +1,52 @@
+/* =========================================================
+   PATIENT MEETING EDIT - FORM LAYOUT
+========================================================= */
+
+.meeting-edit-form {
+    width: 100%;
+}
+
+.meeting-edit-form .row {
+    margin-right: -10px;
+    margin-left: -10px;
+}
+
+.meeting-edit-form .row > [class*="col-"] {
+    padding-right: 10px;
+    padding-left: 10px;
+}
+
+.meeting-edit-form .form-group {
+    margin-bottom: 20px;
+}
+
+.meeting-edit-form .form-group:last-child {
+    margin-bottom: 0;
+}
+
+.meeting-edit-form .form-control {
+    width: 100%;
+    min-height: 41px;
+}
+
+.meeting-edit-form textarea.form-control {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.meeting-edit-form .invalid-feedback {
+    display: block;
+    margin-top: 5px;
+    font-size: 11.5px;
+    font-weight: 500;
+}
+
+.meeting-edit-form .form-control.is-invalid {
+    border-color: #dc5964;
+    background-image: none;
+}
+
+.meeting-edit-form .form-control.is-invalid:focus {
+    border-color: #dc5964;
+    box-shadow: 0 0 0 3px rgba(220, 89, 100, 0.1);
+}

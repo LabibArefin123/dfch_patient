@@ -1,0 +1,88 @@
+/* =========================================================
+   PATIENT MEETING EDIT - FORM ACTIONS
+========================================================= */
+
+.meeting-edit-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    margin-top: 23px;
+    padding: 17px 20px;
+    background: #fff;
+    border: 1px solid #e2eaf0;
+    border-radius: 12px;
+    box-shadow: 0 3px 13px rgba(25, 48, 68, 0.035);
+}
+
+.meeting-edit-action-note {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #7c8c9a;
+    font-size: 11.5px;
+}
+
+.meeting-edit-action-note i {
+    color: #6792ad;
+    font-size: 14px;
+}
+
+.meeting-edit-action-buttons {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.meeting-edit-cancel-btn,
+.meeting-edit-submit-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 41px;
+    padding: 0 18px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 700;
+    text-decoration: none !important;
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+
+.meeting-edit-cancel-btn {
+    color: #607181;
+    background: #fff;
+    border: 1px solid #dce5ec;
+}
+
+.meeting-edit-cancel-btn:hover {
+    color: #354e61;
+    background: #f4f7f9;
+    border-color: #cbd8e1;
+}
+
+.meeting-edit-submit-btn {
+    color: #fff;
+    background: linear-gradient(135deg, #347da3, #245b7b);
+    border: 1px solid #245b7b;
+    box-shadow: 0 4px 10px rgba(39, 100, 137, 0.15);
+}
+
+.meeting-edit-submit-btn:hover {
+    color: #fff;
+    background: linear-gradient(135deg, #2d6e91, #1d4c69);
+    border-color: #1d4c69;
+    box-shadow: 0 5px 13px rgba(39, 100, 137, 0.22);
+    transform: translateY(-1px);
+}
+
+.meeting-edit-submit-btn:focus,
+.meeting-edit-cancel-btn:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(55, 126, 157, 0.12);
+}
+
+.meeting-edit-submit-btn:active {
+    transform: translateY(0);
+}
