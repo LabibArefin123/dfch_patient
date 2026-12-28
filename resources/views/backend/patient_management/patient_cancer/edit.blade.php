@@ -31,14 +31,7 @@
 @endsection
 
 @section('content')
-
-    @include('backend.patient_management.patient_cancer.partial_page.partials._form', [
-        'isEdit' => true,
-        'patientCancerPhoto' => $patientCancerPhoto,
-        'oldPhotos' => $oldPhotos,
-        'photoLastUpdated' => $photoLastUpdated,
-    ])
-
+    @include('backend.patient_management.patient_cancer.partial_page.partials._form')
 @stop
 
 @section('js')

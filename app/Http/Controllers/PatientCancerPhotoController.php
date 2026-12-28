@@ -391,9 +391,17 @@ class PatientCancerPhotoController extends Controller
 
         return view(
             'backend.patient_management.patient_cancer.create',
-            compact('patients')
+            [
+                'patients' => $patients,
+                'isEdit' => false,
+                'patientCancerPhoto' => null,
+                'oldPhotos' => [],
+                'photoLastUpdated' => [],
+                'xrayDescriptions' => [],
+            ]
         );
     }
+
 
     /**
      * Store new cancer report.
@@ -671,6 +679,7 @@ class PatientCancerPhotoController extends Controller
      * Show the form for editing the specified resource.
      */
 
+
     public function edit(PatientCancerPhoto $patientCancerPhoto)
     {
         $patients = Patient::orderBy('patient_name')->get();
@@ -699,20 +708,11 @@ class PatientCancerPhotoController extends Controller
     |--------------------------------------------------------------------------
     | Normalize X-Ray Descriptions
     |--------------------------------------------------------------------------
-    |
-    | Preserve CKEditor HTML formatting for the edit page.
-    |
     */
 
         $xrayDescriptions = $this->normalizeCancerArray(
             $patientCancerPhoto->xray_description
         );
-
-        /*
-    |--------------------------------------------------------------------------
-    | Remove Empty Descriptions
-    |--------------------------------------------------------------------------
-    */
 
         $xrayDescriptions = array_values(
             array_filter(
@@ -721,21 +721,16 @@ class PatientCancerPhotoController extends Controller
             )
         );
 
-        /*
-    |--------------------------------------------------------------------------
-    | Return Edit View
-    |--------------------------------------------------------------------------
-    */
-
         return view(
             'backend.patient_management.patient_cancer.edit',
-            compact(
-                'patientCancerPhoto',
-                'patients',
-                'oldPhotos',
-                'photoLastUpdated',
-                'xrayDescriptions'
-            )
+            [
+                'patients' => $patients,
+                'isEdit' => true,
+                'patientCancerPhoto' => $patientCancerPhoto,
+                'oldPhotos' => $oldPhotos,
+                'photoLastUpdated' => $photoLastUpdated,
+                'xrayDescriptions' => $xrayDescriptions,
+            ]
         );
     }
 

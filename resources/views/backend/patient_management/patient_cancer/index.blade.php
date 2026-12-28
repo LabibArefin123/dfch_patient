@@ -3,11 +3,11 @@
 @section('title', 'Patient Cancer Reports')
 
 @section('adminlte_css')
-    <link rel="stylesheet" href="{{ asset('css/backend/patient_page/patient_cancer/index_page/cancer_header.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/backend/patient_page/patient_cancer/index_page/cancer_layout.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/backend/patient_page/patient_cancer/index_page/cancer_table.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/backend/patient_page/patient_cancer/index_page/cancer_modal.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/backend/patient_page/patient_cancer/index_page/cancer_responsive.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/backend/patient_cancer_part/index_page/cancer_header.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/backend/patient_cancer_part/index_page/cancer_layout.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/backend/patient_cancer_part/index_page/cancer_table.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/backend/patient_cancer_part/index_page/cancer_modal.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/backend/patient_cancer_part/index_page/cancer_responsive.css') }}">
 @stop
 
 @section('content')
