@@ -363,5 +363,12 @@ $(function () {
     }
 
     // INITIAL STATE
-    resetPatient();
+    // INITIAL STATE
+    const selectedPatientId = patientSelect.val();
+
+    if (selectedPatientId) {
+        patientSelect.trigger("change");
+    } else {
+        resetPatient();
+    }
 });

@@ -1,30 +1,30 @@
 /* ============================================================
    PATIENT CANCER - INFORMATION GRID
-   ============================================================ */
+============================================================ */
 
-.patient-info-grid {
+#patientInfoCard .patient-info-grid {
     margin-left: -6px;
     margin-right: -6px;
 }
 
-.patient-info-grid > [class*="col-"] {
+#patientInfoCard .patient-info-grid > [class*="col-"] {
     padding-left: 6px;
     padding-right: 6px;
 }
 
 /* Information Item */
 
-.patient-info-item {
+#patientInfoCard .patient-info-item {
     height: 100%;
-    min-height: 82px;
+    min-height: 76px;
 
-    padding: 13px 14px;
-    margin-bottom: 12px;
-
-    border: 1px solid #edf1f5;
-    border-radius: 10px;
+    padding: 12px 13px;
+    margin-bottom: 11px;
 
     background: #fbfcfe;
+
+    border: 1px solid #edf1f5;
+    border-radius: 9px;
 
     transition:
         border-color 0.2s ease,
@@ -32,78 +32,79 @@
         transform 0.2s ease;
 }
 
-.patient-info-item:hover {
-    border-color: #d8e5f5;
-    background: #f8fbff;
+#patientInfoCard .patient-info-item:hover {
+    background: #f7faff;
+    border-color: #d6e4f3;
 
-    transform: translateY(-1px);
+    transform: translateY(-2px);
 }
 
 /* Label */
 
-.patient-info-label {
+#patientInfoCard .patient-info-label {
     display: flex;
     align-items: center;
     gap: 6px;
 
     margin-bottom: 7px;
 
-    color: #6c757d;
+    color: #81909e;
 
-    font-size: 11px;
-    font-weight: 700;
+    font-size: 10px;
+    font-weight: 750;
 
     text-transform: uppercase;
     letter-spacing: 0.35px;
 }
 
-.patient-info-label i {
-    color: #0d6efd;
+#patientInfoCard .patient-info-label i {
+    color: #4c85bb;
     font-size: 11px;
 }
 
 /* Value */
 
-.patient-info-value {
-    color: #212529;
+#patientInfoCard .patient-info-value {
+    color: #304457;
 
-    font-size: 14px;
-    font-weight: 600;
+    font-size: 13px;
+    font-weight: 650;
 
-    line-height: 1.4;
-    word-break: break-word;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
 }
 
-.patient-info-value.is-empty {
-    color: #adb5bd;
+#patientInfoCard .patient-info-value.is-empty {
+    color: #aab4be;
     font-weight: 500;
 }
 
-/* Featured Patient Name */
+/* Featured Name */
 
-.patient-info-item.patient-name {
-    background: linear-gradient(135deg, #f5f9ff, #ffffff);
+#patientInfoCard .patient-info-item.patient-name {
+    background: linear-gradient(135deg, #edf5ff, #ffffff);
     border-color: #dce9f8;
 }
 
-.patient-info-item.patient-name .patient-info-value {
-    font-size: 16px;
-    color: #0d6efd;
+#patientInfoCard .patient-info-item.patient-name .patient-info-value {
+    color: #2873b5;
+    font-size: 15px;
 }
 
 /* Patient Code */
 
-.patient-code-badge {
+#patientInfoCard .patient-code-badge {
     display: inline-flex;
     align-items: center;
 
     padding: 4px 9px;
 
+    color: #2873b5;
+    background: #edf5ff;
+
+    border: 1px solid #dce9f8;
     border-radius: 6px;
 
-    background: #eef5ff;
-    color: #0d6efd;
-
-    font-size: 12px;
-    font-weight: 700;
+    font-size: 11px;
+    font-weight: 750;
 }

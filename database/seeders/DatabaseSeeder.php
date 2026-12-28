@@ -21,8 +21,7 @@ class DatabaseSeeder extends Seeder
         $this->call([
             // PermissionSeeder::class,
             // PatientSeeder::class,
-            CurrentPatientCancerSeeder::class,
-            // PatientCancerSeeder::class,
+            PatientCancerSeeder::class,
             // PatientReferenceSeeder::class,
             // PatientEmergencySeeder::class,
 

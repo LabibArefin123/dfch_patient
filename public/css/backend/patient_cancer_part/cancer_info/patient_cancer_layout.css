@@ -1,65 +1,84 @@
 /* ============================================================
    PATIENT CANCER - INFORMATION CARD LAYOUT
-   ============================================================ */
+============================================================ */
 
 #patientInfoCard {
     position: relative;
-    margin-top: 18px !important;
+    margin-top: 16px !important;
 
     border: 1px solid #e5eaf0;
-    border-radius: 14px;
+    border-radius: 13px;
 
-    background: #fff;
-    overflow: visible;
+    background: #ffffff;
+    overflow: hidden;
 
-    box-shadow: 0 4px 18px rgba(16, 24, 40, 0.06);
+    box-shadow: 0 4px 16px rgba(16, 24, 40, 0.045);
 
     transition:
         box-shadow 0.2s ease,
-        transform 0.2s ease;
+        border-color 0.2s ease;
 }
 
 #patientInfoCard:hover {
-    box-shadow: 0 8px 25px rgba(16, 24, 40, 0.08);
+    border-color: #dce5ee;
+    box-shadow: 0 7px 22px rgba(16, 24, 40, 0.075);
 }
 
 /* Header */
 
 #patientInfoCard > .card-header {
-    padding: 15px 18px;
+    display: flex;
+    align-items: center;
+
+    min-height: 65px;
+    padding: 13px 17px;
+
+    background: linear-gradient(135deg, #f8fbff, #ffffff);
 
     border-bottom: 1px solid #edf1f5;
-    background: #fff;
-
-    border-radius: 14px 14px 0 0;
 }
 
 #patientInfoCard > .card-header strong {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 10px;
 
-    font-size: 16px;
-    color: #343a40;
+    color: #304457;
+
+    font-size: 14px;
+    font-weight: 750;
 }
 
 #patientInfoCard > .card-header strong::before {
     content: "\f007";
+
     font-family: "Font Awesome 5 Free";
     font-weight: 900;
-    width: 32px;
-    height: 32px;
+
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    border-radius: 8px;
-    background: #f0f6ff;
-    color: #0d6efd;
+
+    width: 34px;
+    height: 34px;
+
+    color: #3275b8;
+    background: #edf5ff;
+
+    border-radius: 9px;
+
     font-size: 14px;
 }
 
 /* Body */
 
 #patientInfoCard > .card-body {
-    padding: 18px;
+    padding: 17px;
+    background: #ffffff;
+}
+
+/* Information container */
+
+#patientInfoCard #patientInformation {
+    min-width: 0;
 }

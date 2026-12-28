@@ -1,110 +1,121 @@
 /* ============================================================
-   PATIENT CANCER - STATES & RESPONSIVE
-   ============================================================ */
+   PATIENT CANCER - INFORMATION STATES
+============================================================ */
 
 /* Empty State */
 
-.patient-empty-state {
-    padding: 45px 20px;
+#patientInfoCard .patient-empty-state {
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    min-height: 145px;
+    padding: 25px 15px;
+
     text-align: center;
 }
 
-.patient-empty-state-icon {
-    width: 65px;
-    height: 65px;
-
-    margin: 0 auto 14px;
-
+#patientInfoCard .patient-empty-state-icon {
     display: flex;
     align-items: center;
     justify-content: center;
 
-    border-radius: 50%;
+    width: 49px;
+    height: 49px;
 
-    background: #f4f7fa;
-    color: #adb5bd;
+    margin: 0 auto 11px;
 
-    font-size: 25px;
+    color: #6e91b2;
+    background: #edf5fc;
+
+    border-radius: 13px;
+
+    font-size: 19px;
 }
 
-.patient-empty-state h5 {
-    margin-bottom: 6px;
+#patientInfoCard .patient-empty-state h5 {
+    margin: 0;
 
-    color: #495057;
-    font-size: 15px;
-}
+    color: #43566a;
 
-.patient-empty-state p {
-    margin-bottom: 0;
-
-    color: #8a94a3;
     font-size: 13px;
+    font-weight: 750;
 }
 
-/* Loading State */
+#patientInfoCard .patient-empty-state p {
+    margin: 5px 0 0;
 
-.patient-info-loading {
-    padding: 45px 20px;
+    color: #929da8;
 
-    text-align: center;
-    color: #6c757d;
+    font-size: 11px;
+    line-height: 1.6;
 }
 
-.patient-info-loading i {
-    margin-bottom: 10px;
-    color: #0d6efd;
+/* Loading */
+
+#patientInfoCard .patient-info-loading {
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    min-height: 145px;
+    padding: 25px;
+
+    color: #7b8997;
+
+    font-size: 12px;
 }
 
-/* ============================================================
-   RESPONSIVE
-   ============================================================ */
+#patientInfoCard .patient-info-loading i {
+    margin-bottom: 12px;
+
+    color: #3275b8;
+}
+
+/* Responsive */
 
 @media (max-width: 991.98px) {
-    .patient-info-item {
-        min-height: 78px;
+    #patientInfoCard .patient-info-item {
+        min-height: 72px;
     }
 }
 
 @media (max-width: 767.98px) {
     #patientInfoCard > .card-body {
-        padding: 12px;
+        padding: 13px;
     }
 
-    .patient-info-item {
+    #patientInfoCard .patient-info-item {
         min-height: auto;
-        padding: 12px;
+        padding: 11px;
         margin-bottom: 8px;
     }
 
-    .patient-info-value {
-        font-size: 13px;
-    }
-
-    .patient-status-row {
+    #patientInfoCard .patient-status-row {
         align-items: flex-start;
         flex-direction: column;
-        gap: 6px;
+        gap: 7px;
     }
 }
 
 @media (max-width: 575.98px) {
     #patientInfoCard > .card-header {
-        padding: 13px 14px;
+        padding: 11px 13px;
     }
 
     #patientInfoCard > .card-body {
         padding: 10px;
     }
 
-    .patient-info-item {
-        padding: 11px;
+    #patientInfoCard .patient-info-label {
+        font-size: 9px;
     }
 
-    .patient-info-label {
-        font-size: 10px;
-    }
-
-    .patient-info-value {
-        font-size: 13px;
+    #patientInfoCard .patient-info-value {
+        font-size: 12px;
     }
 }

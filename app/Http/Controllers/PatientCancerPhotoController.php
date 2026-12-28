@@ -670,22 +670,62 @@ class PatientCancerPhotoController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
+
     public function edit(PatientCancerPhoto $patientCancerPhoto)
     {
         $patients = Patient::orderBy('patient_name')->get();
 
+        /*
+    |--------------------------------------------------------------------------
+    | Existing X-Ray Photos
+    |--------------------------------------------------------------------------
+    */
+
         $oldPhotos = is_array($patientCancerPhoto->xray_photo)
             ? $patientCancerPhoto->xray_photo
-            : [];
+            : $this->normalizeCancerArray($patientCancerPhoto->xray_photo);
 
         $photoLastUpdated = [];
 
         foreach ($oldPhotos as $photo) {
             $filePath = public_path($photo);
+
             $photoLastUpdated[$photo] = File::exists($filePath)
                 ? Carbon::createFromTimestamp(File::lastModified($filePath))
                 : null;
         }
+
+        /*
+    |--------------------------------------------------------------------------
+    | Normalize X-Ray Descriptions
+    |--------------------------------------------------------------------------
+    |
+    | Preserve CKEditor HTML formatting for the edit page.
+    |
+    */
+
+        $xrayDescriptions = $this->normalizeCancerArray(
+            $patientCancerPhoto->xray_description
+        );
+
+        /*
+    |--------------------------------------------------------------------------
+    | Remove Empty Descriptions
+    |--------------------------------------------------------------------------
+    */
+
+        $xrayDescriptions = array_values(
+            array_filter(
+                $xrayDescriptions,
+                fn($description) => trim(strip_tags($description)) !== ''
+            )
+        );
+
+        /*
+    |--------------------------------------------------------------------------
+    | Return Edit View
+    |--------------------------------------------------------------------------
+    */
 
         return view(
             'backend.patient_management.patient_cancer.edit',
@@ -693,7 +733,8 @@ class PatientCancerPhotoController extends Controller
                 'patientCancerPhoto',
                 'patients',
                 'oldPhotos',
-                'photoLastUpdated'
+                'photoLastUpdated',
+                'xrayDescriptions'
             )
         );
     }
