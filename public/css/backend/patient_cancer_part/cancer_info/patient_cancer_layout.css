@@ -1,0 +1,65 @@
+/* ============================================================
+   PATIENT CANCER - INFORMATION CARD LAYOUT
+   ============================================================ */
+
+#patientInfoCard {
+    position: relative;
+    margin-top: 18px !important;
+
+    border: 1px solid #e5eaf0;
+    border-radius: 14px;
+
+    background: #fff;
+    overflow: visible;
+
+    box-shadow: 0 4px 18px rgba(16, 24, 40, 0.06);
+
+    transition:
+        box-shadow 0.2s ease,
+        transform 0.2s ease;
+}
+
+#patientInfoCard:hover {
+    box-shadow: 0 8px 25px rgba(16, 24, 40, 0.08);
+}
+
+/* Header */
+
+#patientInfoCard > .card-header {
+    padding: 15px 18px;
+
+    border-bottom: 1px solid #edf1f5;
+    background: #fff;
+
+    border-radius: 14px 14px 0 0;
+}
+
+#patientInfoCard > .card-header strong {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    font-size: 16px;
+    color: #343a40;
+}
+
+#patientInfoCard > .card-header strong::before {
+    content: "\f007";
+    font-family: "Font Awesome 5 Free";
+    font-weight: 900;
+    width: 32px;
+    height: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    background: #f0f6ff;
+    color: #0d6efd;
+    font-size: 14px;
+}
+
+/* Body */
+
+#patientInfoCard > .card-body {
+    padding: 18px;
+}

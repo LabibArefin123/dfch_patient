@@ -1,0 +1,138 @@
+/* ============================================================
+   PATIENT CANCER - STATUS & DOCUMENTS
+   ============================================================ */
+
+/* Status & Documents Cards */
+
+.patient-status-card,
+.patient-documents-card {
+    height: 100%;
+
+    border: 1px solid #e7ebf0;
+    border-radius: 12px;
+
+    background: #fff;
+    overflow: hidden;
+}
+
+/* Card Header */
+
+.patient-status-card .card-header,
+.patient-documents-card .card-header {
+    padding: 13px 15px;
+
+    background: #fbfcfe;
+    border-bottom: 1px solid #edf1f5;
+}
+
+.patient-status-card .card-header strong,
+.patient-documents-card .card-header strong {
+    font-size: 14px;
+    color: #343a40;
+}
+
+/* Card Body */
+
+.patient-status-card .card-body,
+.patient-documents-card .card-body {
+    padding: 15px;
+}
+
+/* Status Row */
+
+.patient-status-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 15px;
+
+    padding: 10px 0;
+
+    border-bottom: 1px solid #f0f2f5;
+}
+
+.patient-status-row:first-child {
+    padding-top: 0;
+}
+
+.patient-status-row:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+}
+
+.patient-status-label {
+    color: #495057;
+
+    font-size: 13px;
+    font-weight: 500;
+}
+
+/* Status Badges */
+
+.patient-status-yes,
+.patient-status-no {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+
+    padding: 4px 9px;
+
+    border-radius: 20px;
+
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.patient-status-yes {
+    background: #eaf8ef;
+    color: #198754;
+}
+
+.patient-status-no {
+    background: #fff0f0;
+    color: #dc3545;
+}
+
+/* Documents */
+
+.patient-documents-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.patient-document-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+
+    padding: 7px 10px;
+
+    border: 1px solid #dbe5f0;
+    border-radius: 7px;
+
+    background: #f8fbff;
+    color: #0d6efd;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    text-decoration: none;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.patient-document-btn:hover {
+    background: #eef5ff;
+
+    border-color: #bcd3ef;
+    color: #0b5ed7;
+
+    text-decoration: none;
+
+    transform: translateY(-1px);
+}

@@ -1,0 +1,110 @@
+/* ============================================================
+   PATIENT CANCER - STATES & RESPONSIVE
+   ============================================================ */
+
+/* Empty State */
+
+.patient-empty-state {
+    padding: 45px 20px;
+    text-align: center;
+}
+
+.patient-empty-state-icon {
+    width: 65px;
+    height: 65px;
+
+    margin: 0 auto 14px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: #f4f7fa;
+    color: #adb5bd;
+
+    font-size: 25px;
+}
+
+.patient-empty-state h5 {
+    margin-bottom: 6px;
+
+    color: #495057;
+    font-size: 15px;
+}
+
+.patient-empty-state p {
+    margin-bottom: 0;
+
+    color: #8a94a3;
+    font-size: 13px;
+}
+
+/* Loading State */
+
+.patient-info-loading {
+    padding: 45px 20px;
+
+    text-align: center;
+    color: #6c757d;
+}
+
+.patient-info-loading i {
+    margin-bottom: 10px;
+    color: #0d6efd;
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+
+@media (max-width: 991.98px) {
+    .patient-info-item {
+        min-height: 78px;
+    }
+}
+
+@media (max-width: 767.98px) {
+    #patientInfoCard > .card-body {
+        padding: 12px;
+    }
+
+    .patient-info-item {
+        min-height: auto;
+        padding: 12px;
+        margin-bottom: 8px;
+    }
+
+    .patient-info-value {
+        font-size: 13px;
+    }
+
+    .patient-status-row {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 6px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    #patientInfoCard > .card-header {
+        padding: 13px 14px;
+    }
+
+    #patientInfoCard > .card-body {
+        padding: 10px;
+    }
+
+    .patient-info-item {
+        padding: 11px;
+    }
+
+    .patient-info-label {
+        font-size: 10px;
+    }
+
+    .patient-info-value {
+        font-size: 13px;
+    }
+}

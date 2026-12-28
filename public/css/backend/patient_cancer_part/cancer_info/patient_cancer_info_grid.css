@@ -1,0 +1,109 @@
+/* ============================================================
+   PATIENT CANCER - INFORMATION GRID
+   ============================================================ */
+
+.patient-info-grid {
+    margin-left: -6px;
+    margin-right: -6px;
+}
+
+.patient-info-grid > [class*="col-"] {
+    padding-left: 6px;
+    padding-right: 6px;
+}
+
+/* Information Item */
+
+.patient-info-item {
+    height: 100%;
+    min-height: 82px;
+
+    padding: 13px 14px;
+    margin-bottom: 12px;
+
+    border: 1px solid #edf1f5;
+    border-radius: 10px;
+
+    background: #fbfcfe;
+
+    transition:
+        border-color 0.2s ease,
+        background 0.2s ease,
+        transform 0.2s ease;
+}
+
+.patient-info-item:hover {
+    border-color: #d8e5f5;
+    background: #f8fbff;
+
+    transform: translateY(-1px);
+}
+
+/* Label */
+
+.patient-info-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    margin-bottom: 7px;
+
+    color: #6c757d;
+
+    font-size: 11px;
+    font-weight: 700;
+
+    text-transform: uppercase;
+    letter-spacing: 0.35px;
+}
+
+.patient-info-label i {
+    color: #0d6efd;
+    font-size: 11px;
+}
+
+/* Value */
+
+.patient-info-value {
+    color: #212529;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    line-height: 1.4;
+    word-break: break-word;
+}
+
+.patient-info-value.is-empty {
+    color: #adb5bd;
+    font-weight: 500;
+}
+
+/* Featured Patient Name */
+
+.patient-info-item.patient-name {
+    background: linear-gradient(135deg, #f5f9ff, #ffffff);
+    border-color: #dce9f8;
+}
+
+.patient-info-item.patient-name .patient-info-value {
+    font-size: 16px;
+    color: #0d6efd;
+}
+
+/* Patient Code */
+
+.patient-code-badge {
+    display: inline-flex;
+    align-items: center;
+
+    padding: 4px 9px;
+
+    border-radius: 6px;
+
+    background: #eef5ff;
+    color: #0d6efd;
+
+    font-size: 12px;
+    font-weight: 700;
+}
