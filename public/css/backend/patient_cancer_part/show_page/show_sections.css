@@ -1,0 +1,53 @@
+
+/* =========================================================
+   PATIENT CANCER SHOW - CONTENT SECTIONS
+========================================================= */
+
+/* SECTION CARD */
+
+.patient-cancer-show .pcs-section {
+    margin-bottom: 24px;
+    padding: 23px;
+    border: 1px solid var(--pcs-border);
+    border-radius: 13px;
+    background: var(--pcs-surface);
+    box-shadow: 0 4px 16px rgba(31, 54, 72, .045);
+}
+
+/* SECTION HEADING */
+
+.patient-cancer-show .pcs-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.patient-cancer-show .pcs-section-heading h3 {
+    margin: 0;
+    color: #2a4052;
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.patient-cancer-show .pcs-section-heading p {
+    margin: 5px 0 0;
+    color: var(--pcs-muted);
+    font-size: 12px;
+}
+
+/* SECTION ICON */
+
+.patient-cancer-show .pcs-section-icon {
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 44px;
+    color: #315d78;
+    border-radius: 12px;
+    background: #edf4f8;
+    font-size: 18px;
+}

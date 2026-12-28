@@ -12,9 +12,12 @@
     --pcs-border: #e5ebf0;
     --pcs-surface: #ffffff;
     --pcs-soft: #f5f8fb;
+
     color: var(--pcs-text);
     padding-bottom: 28px;
 }
+
+/* PAGE HEADER */
 
 .patient-cancer-show .pcs-page-header {
     display: flex;
@@ -28,6 +31,8 @@
     background: linear-gradient(120deg, #ffffff 0%, #f4f8fc 100%);
     box-shadow: 0 5px 20px rgba(31, 54, 72, .055);
 }
+
+/* HEADER CONTENT */
 
 .patient-cancer-show .pcs-header-content {
     display: flex;
@@ -48,6 +53,8 @@
     background: linear-gradient(135deg, #315d78, #477f9e);
     box-shadow: 0 7px 15px rgba(49, 93, 120, .2);
 }
+
+/* HEADER TEXT */
 
 .patient-cancer-show .pcs-eyebrow,
 .patient-cancer-show .pcs-section-eyebrow {
@@ -71,128 +78,4 @@
     margin: 5px 0 0;
     color: var(--pcs-muted);
     font-size: 13px;
-}
-
-.patient-cancer-show .pcs-header-actions {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 9px;
-}
-
-.patient-cancer-show .pcs-action-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    min-height: 41px;
-    padding: 0 16px;
-    border: 1px solid transparent;
-    border-radius: 8px;
-    font-size: 12px;
-    font-weight: 700;
-    text-decoration: none !important;
-    transition: all .2s ease;
-}
-
-.patient-cancer-show .pcs-edit-btn {
-    color: #fff;
-    background: #315d78;
-    box-shadow: 0 4px 10px rgba(49, 93, 120, .15);
-}
-
-.patient-cancer-show .pcs-edit-btn:hover {
-    color: #fff;
-    background: #24475f;
-    transform: translateY(-2px);
-}
-
-.patient-cancer-show .pcs-back-btn {
-    color: #536777;
-    border-color: #dce5eb;
-    background: #fff;
-}
-
-.patient-cancer-show .pcs-back-btn:hover {
-    color: #315d78;
-    border-color: #9db5c6;
-    background: #f5f9fc;
-}
-
-.patient-cancer-show .pcs-section {
-    margin-bottom: 24px;
-    padding: 23px;
-    border: 1px solid var(--pcs-border);
-    border-radius: 13px;
-    background: var(--pcs-surface);
-    box-shadow: 0 4px 16px rgba(31, 54, 72, .045);
-}
-
-.patient-cancer-show .pcs-section-heading {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 15px;
-    margin-bottom: 22px;
-}
-
-.patient-cancer-show .pcs-section-heading h3 {
-    margin: 0;
-    color: #2a4052;
-    font-size: 19px;
-    font-weight: 800;
-}
-
-.patient-cancer-show .pcs-section-heading p {
-    margin: 5px 0 0;
-    color: var(--pcs-muted);
-    font-size: 12px;
-}
-
-.patient-cancer-show .pcs-section-icon {
-    width: 44px;
-    height: 44px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex: 0 0 44px;
-    color: #315d78;
-    border-radius: 12px;
-    background: #edf4f8;
-    font-size: 18px;
-}
-
-.patient-cancer-show .pcs-footer-note {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    padding: 17px 20px;
-    border: 1px solid #e5ebf0;
-    border-radius: 11px;
-    background: #f7f9fb;
-}
-
-.patient-cancer-show .pcs-footer-icon {
-    width: 40px;
-    height: 40px;
-    display: flex;
-    flex: 0 0 40px;
-    align-items: center;
-    justify-content: center;
-    color: #bd5260;
-    border-radius: 10px;
-    background: #f9e9eb;
-    font-size: 17px;
-}
-
-.patient-cancer-show .pcs-footer-note strong {
-    display: block;
-    color: #344b5c;
-    font-size: 12px;
-}
-
-.patient-cancer-show .pcs-footer-note p {
-    margin-top: 3px;
-    color: #82909b;
-    font-size: 11px;
 }

@@ -1,0 +1,89 @@
+
+/* =========================================================
+   PATIENT CANCER SHOW - X-RAY GALLERY
+========================================================= */
+
+/* XRAY GRID */
+
+.patient-cancer-show .pcs-xray-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+/* XRAY CARD */
+
+.patient-cancer-show .pcs-xray-card {
+    overflow: hidden;
+    border: 1px solid #e5ebf0;
+    border-radius: 10px;
+    background: #fff;
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.patient-cancer-show .pcs-xray-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(35, 55, 72, .09);
+}
+
+/* IMAGE WRAPPER */
+
+.patient-cancer-show .pcs-xray-image-wrapper {
+    position: relative;
+    height: 205px;
+    padding: 10px;
+    background: #f4f6f8;
+}
+
+.patient-cancer-show .pcs-xray-image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* IMAGE NUMBER */
+
+.patient-cancer-show .pcs-xray-number {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    padding: 5px 9px;
+    color: #fff;
+    border-radius: 5px;
+    background: rgba(35, 53, 68, .78);
+    font-size: 9px;
+    font-weight: 700;
+}
+
+/* XRAY FOOTER */
+
+.patient-cancer-show .pcs-xray-card-footer {
+    padding: 12px;
+}
+
+.patient-cancer-show .pcs-xray-card-footer > span {
+    display: block;
+    margin-bottom: 9px;
+    color: #526777;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+/* IMAGE PREVIEW BUTTON */
+
+.patient-cancer-show .pcs-xray-card-footer button {
+    width: 100%;
+    padding: 8px;
+    color: #bd5260;
+    border: 1px solid #f0dfe2;
+    border-radius: 6px;
+    background: #fff8f8;
+    font-size: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .2s ease;
+}
+
+.patient-cancer-show .pcs-xray-card-footer button:hover {
+    background: #faedef;
+}

@@ -1,0 +1,30 @@
+
+/* =========================================================
+   PATIENT CANCER SHOW - EMPTY STATES
+========================================================= */
+
+.patient-cancer-show .pcs-empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 28px 15px;
+    color: #82919d;
+    text-align: center;
+}
+
+.patient-cancer-show .pcs-empty-state > i {
+    margin-bottom: 10px;
+    color: #a6b5bf;
+    font-size: 26px;
+}
+
+.patient-cancer-show .pcs-empty-state strong {
+    margin-bottom: 4px;
+    color: #536a7b;
+    font-size: 12px;
+}
+
+.patient-cancer-show .pcs-empty-state span {
+    font-size: 11px;
+}

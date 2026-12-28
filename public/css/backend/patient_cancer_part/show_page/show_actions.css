@@ -1,0 +1,56 @@
+
+/* =========================================================
+   PATIENT CANCER SHOW - HEADER ACTIONS
+========================================================= */
+
+.patient-cancer-show .pcs-header-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+/* BASE ACTION BUTTON */
+
+.patient-cancer-show .pcs-action-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 41px;
+    padding: 0 16px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none !important;
+    transition: all .2s ease;
+}
+
+/* EDIT BUTTON */
+
+.patient-cancer-show .pcs-edit-btn {
+    color: #fff;
+    background: #315d78;
+    box-shadow: 0 4px 10px rgba(49, 93, 120, .15);
+}
+
+.patient-cancer-show .pcs-edit-btn:hover {
+    color: #fff;
+    background: #24475f;
+    transform: translateY(-2px);
+}
+
+/* BACK BUTTON */
+
+.patient-cancer-show .pcs-back-btn {
+    color: #536777;
+    border-color: #dce5eb;
+    background: #fff;
+}
+
+.patient-cancer-show .pcs-back-btn:hover {
+    color: #315d78;
+    border-color: #9db5c6;
+    background: #f5f9fc;
+}

@@ -1,0 +1,90 @@
+
+/* =========================================================
+   PATIENT CANCER SHOW - CLINICAL CARDS
+========================================================= */
+
+.patient-cancer-show .pcs-icon-clinical {
+    color: #3c7190;
+    background: #eaf2f7;
+}
+
+/* CLINICAL GRID */
+
+.patient-cancer-show .pcs-clinical-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 17px;
+}
+
+/* CLINICAL CARD */
+
+.patient-cancer-show .pcs-clinical-card {
+    overflow: hidden;
+    border: 1px solid #e4eaf0;
+    border-radius: 11px;
+    background: #fff;
+}
+
+/* CARD HEADER */
+
+.patient-cancer-show .pcs-clinical-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 17px;
+    border-bottom: 1px solid #edf1f4;
+    background: #fbfcfd;
+}
+
+/* CLINICAL HEADING */
+
+.patient-cancer-show .pcs-clinical-heading {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+/* CLINICAL ICON */
+
+.patient-cancer-show .pcs-clinical-icon {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    flex: 0 0 40px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    font-size: 16px;
+}
+
+/* ICON VARIATIONS */
+
+.patient-cancer-show .pcs-clinical-blue {
+    color: #3e78a1;
+    background: #eaf3fa;
+}
+
+.patient-cancer-show .pcs-clinical-orange {
+    color: #b47b35;
+    background: #fbf2e5;
+}
+
+.patient-cancer-show .pcs-clinical-green {
+    color: #37836b;
+    background: #eaf6f0;
+}
+
+/* HEADING TEXT */
+
+.patient-cancer-show .pcs-clinical-heading h5 {
+    margin: 0 0 4px;
+    color: #354b5b;
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.patient-cancer-show .pcs-clinical-heading small {
+    color: #8997a2;
+    font-size: 10px;
+}

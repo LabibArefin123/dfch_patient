@@ -1,0 +1,139 @@
+
+/* =========================================================
+   PATIENT CANCER SHOW - CLINICAL DOCUMENTS
+========================================================= */
+
+/* DOCUMENT SECTION */
+
+.patient-cancer-show .pcs-document-section {
+    padding-top: 15px;
+    border-top: 1px solid #edf1f4;
+}
+
+/* DOCUMENT HEADING */
+
+.patient-cancer-show .pcs-document-heading {
+    margin-bottom: 13px;
+    color: #536a7b;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.patient-cancer-show .pcs-document-heading i {
+    margin-right: 6px;
+    color: #60839a;
+}
+
+/* DOCUMENT CARD */
+
+.patient-cancer-show .pcs-document-card {
+    height: 100%;
+    padding: 8px;
+    border: 1px solid #e5ebf0;
+    border-radius: 8px;
+    background: #fbfcfd;
+}
+
+/* DOCUMENT IMAGE */
+
+.patient-cancer-show .pcs-document-image {
+    width: 100%;
+    height: 145px;
+    object-fit: contain;
+    border-radius: 6px;
+    background: #f0f3f6;
+    cursor: pointer;
+}
+
+/* DOCUMENT FILE PREVIEW */
+
+.patient-cancer-show .pcs-document-file {
+    height: 145px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    color: #66849a;
+    border-radius: 6px;
+    background: #eef3f7;
+}
+
+.patient-cancer-show .pcs-document-file i {
+    font-size: 33px;
+}
+
+.patient-cancer-show .pcs-document-file span {
+    font-size: 10px;
+    font-weight: 800;
+}
+
+/* DOCUMENT ACTION */
+
+.patient-cancer-show .pcs-document-action {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    min-height: 33px;
+    margin-top: 8px;
+    padding: 6px;
+    color: #416f8b;
+    border: 1px solid #dce7ee;
+    border-radius: 6px;
+    background: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    text-decoration: none !important;
+    cursor: pointer;
+}
+
+.patient-cancer-show .pcs-document-action:hover {
+    color: #24475f;
+    border-color: #9db9ca;
+    background: #f1f7fa;
+}
+
+/* CLINICAL IMAGE GRID */
+
+.patient-cancer-show .pcs-clinical-image-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 11px;
+}
+
+/* CLINICAL IMAGE */
+
+.patient-cancer-show .pcs-clinical-image {
+    position: relative;
+    overflow: hidden;
+    padding: 0;
+    border: 1px solid #e3eaf0;
+    border-radius: 8px;
+    background: #f5f7f9;
+    cursor: pointer;
+}
+
+.patient-cancer-show .pcs-clinical-image img {
+    width: 100%;
+    height: 135px;
+    display: block;
+    object-fit: cover;
+    transition: transform .25s ease;
+}
+
+.patient-cancer-show .pcs-clinical-image:hover img {
+    transform: scale(1.05);
+}
+
+/* IMAGE CAPTION */
+
+.patient-cancer-show .pcs-clinical-image span {
+    display: block;
+    padding: 7px;
+    color: #4a7189;
+    background: #fff;
+    font-size: 10px;
+    font-weight: 700;
+}

@@ -1,0 +1,86 @@
+
+/* =========================================================
+   PATIENT CANCER SHOW - PATIENT IDENTITY
+========================================================= */
+
+.patient-cancer-show .pcs-patient-identity {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    padding: 20px;
+    margin-bottom: 23px;
+    border: 1px solid #e1eaf0;
+    border-radius: 12px;
+    background: linear-gradient(110deg, #f3f8fb, #ffffff);
+}
+
+/* PATIENT AVATAR */
+
+.patient-cancer-show .pcs-patient-avatar {
+    width: 60px;
+    height: 60px;
+    display: flex;
+    flex: 0 0 60px;
+    align-items: center;
+    justify-content: center;
+    color: #315d78;
+    border-radius: 16px;
+    background: #e2edf4;
+    font-size: 25px;
+}
+
+/* PATIENT INFORMATION */
+
+.patient-cancer-show .pcs-field-label {
+    color: #8a9aa6;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.1px;
+}
+
+.patient-cancer-show .pcs-patient-identity-info h4 {
+    margin: 4px 0 7px;
+    color: #2a4052;
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.patient-cancer-show .pcs-patient-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 13px;
+    color: #788b99;
+    font-size: 11px;
+}
+
+.patient-cancer-show .pcs-patient-meta i {
+    margin-right: 4px;
+    color: #557c95;
+}
+
+/* CANCER COUNTER */
+
+.patient-cancer-show .pcs-cancer-counter {
+    min-width: 125px;
+    margin-left: auto;
+    padding: 12px 17px;
+    border: 1px solid #f1dfe1;
+    border-radius: 10px;
+    background: #fff8f8;
+    text-align: center;
+}
+
+.patient-cancer-show .pcs-cancer-counter span,
+.patient-cancer-show .pcs-cancer-counter small {
+    display: block;
+    color: #9a777a;
+    font-size: 10px;
+}
+
+.patient-cancer-show .pcs-cancer-counter strong {
+    display: block;
+    margin: 2px 0;
+    color: #bd5260;
+    font-size: 27px;
+    font-weight: 800;
+}

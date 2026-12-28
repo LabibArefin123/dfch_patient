@@ -1,0 +1,61 @@
+
+/* =========================================================
+   PATIENT CANCER SHOW - CLINICAL CONTENT
+========================================================= */
+
+/* CLINICAL CONTENT */
+
+.patient-cancer-show .pcs-clinical-content {
+    padding: 18px;
+}
+
+/* INFORMATION BLOCK */
+
+.patient-cancer-show .pcs-information-block {
+    margin-bottom: 17px;
+}
+
+.patient-cancer-show .pcs-information-block > span {
+    display: block;
+    margin-bottom: 7px;
+    color: #82919c;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .4px;
+    text-transform: uppercase;
+}
+
+/* RICH CONTENT */
+
+.patient-cancer-show .pcs-rich-content {
+    padding: 12px 14px;
+    border: 1px solid #e9eef2;
+    border-radius: 8px;
+    background: #fafcfd;
+    color: #526575;
+    font-size: 12px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.patient-cancer-show .pcs-rich-content p:last-child {
+    margin-bottom: 0;
+}
+
+/* TREATMENT TAGS */
+
+.patient-cancer-show .pcs-treatment-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.patient-cancer-show .pcs-treatment-tags span {
+    padding: 6px 10px;
+    color: #966b2c;
+    border: 1px solid #f0e2c9;
+    border-radius: 6px;
+    background: #fcf6eb;
+    font-size: 10px;
+    font-weight: 700;
+}

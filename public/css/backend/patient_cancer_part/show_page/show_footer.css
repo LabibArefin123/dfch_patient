@@ -1,0 +1,43 @@
+
+/* =========================================================
+   PATIENT CANCER SHOW - FOOTER NOTE
+========================================================= */
+
+.patient-cancer-show .pcs-footer-note {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 17px 20px;
+    border: 1px solid #e5ebf0;
+    border-radius: 11px;
+    background: #f7f9fb;
+}
+
+/* FOOTER ICON */
+
+.patient-cancer-show .pcs-footer-icon {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    flex: 0 0 40px;
+    align-items: center;
+    justify-content: center;
+    color: #bd5260;
+    border-radius: 10px;
+    background: #f9e9eb;
+    font-size: 17px;
+}
+
+/* FOOTER CONTENT */
+
+.patient-cancer-show .pcs-footer-note strong {
+    display: block;
+    color: #344b5c;
+    font-size: 12px;
+}
+
+.patient-cancer-show .pcs-footer-note p {
+    margin-top: 3px;
+    color: #82909b;
+    font-size: 11px;
+}

@@ -1,0 +1,51 @@
+
+/* =========================================================
+   PATIENT CANCER SHOW - CLINICAL STATUS
+========================================================= */
+
+/* STATUS BADGE */
+
+.patient-cancer-show .pcs-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+/* SUCCESS STATUS */
+
+.patient-cancer-show .pcs-status-success {
+    color: #277c59;
+    border: 1px solid #d3ecdf;
+    background: #edf8f2;
+}
+
+/* MUTED STATUS */
+
+.patient-cancer-show .pcs-status-muted {
+    color: #778591;
+    border: 1px solid #e3e8ec;
+    background: #f3f5f7;
+}
+
+/* CLINICAL EMPTY STATE */
+
+.patient-cancer-show .pcs-clinical-empty {
+    padding: 17px 18px;
+    color: #84929d;
+    font-size: 12px;
+}
+
+/* INLINE EMPTY STATE */
+
+.patient-cancer-show .pcs-inline-empty {
+    padding: 13px;
+    color: #8997a1;
+    border-radius: 7px;
+    background: #f7f9fb;
+    font-size: 11px;
+}

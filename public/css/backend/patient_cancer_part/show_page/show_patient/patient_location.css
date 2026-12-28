@@ -1,0 +1,93 @@
+
+/* =========================================================
+   PATIENT CANCER SHOW - PATIENT LOCATION
+========================================================= */
+
+/* LOCATION CARD */
+
+.patient-cancer-show .pcs-location-card {
+    padding: 18px;
+    border: 1px solid #e5ebf0;
+    border-radius: 11px;
+    background: #fbfcfd;
+}
+
+/* LOCATION HEADER */
+
+.patient-cancer-show .pcs-location-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+/* LOCATION TITLE */
+
+.patient-cancer-show .pcs-location-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.patient-cancer-show .pcs-location-icon {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #bd5260;
+    border-radius: 10px;
+    background: #faedef;
+}
+
+.patient-cancer-show .pcs-location-title h5 {
+    margin: 0 0 4px;
+    color: #354b5b;
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.patient-cancer-show .pcs-location-title span:not(.pcs-location-icon) {
+    color: #84939e;
+    font-size: 11px;
+}
+
+.patient-cancer-show .pcs-location-label {
+    color: #8796a1;
+    font-size: 10px;
+}
+
+/* LOCATION FIELD */
+
+.patient-cancer-show .pcs-location-field {
+    height: 100%;
+    padding: 12px 14px;
+    border: 1px solid #e7edf1;
+    border-radius: 8px;
+    background: #fff;
+}
+
+.patient-cancer-show .pcs-location-field span,
+.patient-cancer-show .pcs-location-field strong {
+    display: block;
+}
+
+.patient-cancer-show .pcs-location-field span {
+    margin-bottom: 7px;
+    color: #82919d;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.patient-cancer-show .pcs-location-field span i {
+    margin-right: 5px;
+    color: #bd5260;
+}
+
+.patient-cancer-show .pcs-location-field strong {
+    overflow-wrap: anywhere;
+    color: #3c5060;
+    font-size: 12px;
+}

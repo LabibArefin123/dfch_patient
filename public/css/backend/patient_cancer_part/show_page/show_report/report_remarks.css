@@ -1,0 +1,95 @@
+
+/* =========================================================
+   PATIENT CANCER SHOW - REPORT REMARKS
+========================================================= */
+
+.patient-cancer-show .pcs-remarks-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* REMARK ITEM */
+
+.patient-cancer-show .pcs-remark-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    padding: 12px;
+    border: 1px solid #e9eef2;
+    border-radius: 8px;
+    background: #fafcfd;
+}
+
+.patient-cancer-show .pcs-remark-item i {
+    margin-top: 2px;
+    color: #64859b;
+}
+
+.patient-cancer-show .pcs-remark-item p {
+    margin: 0;
+    color: #506474;
+    font-size: 12px;
+    line-height: 1.7;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+/* DESCRIPTION LIST */
+
+.patient-cancer-show .pcs-description-list {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+/* DESCRIPTION CARD */
+
+.patient-cancer-show .pcs-description-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 16px;
+    border: 1px solid #e7edf2;
+    border-radius: 9px;
+    background: #fbfcfd;
+}
+
+/* DESCRIPTION NUMBER */
+
+.patient-cancer-show .pcs-description-number {
+    width: 37px;
+    height: 37px;
+    display: flex;
+    flex: 0 0 37px;
+    align-items: center;
+    justify-content: center;
+    color: #396e8b;
+    border-radius: 9px;
+    background: #eaf2f7;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+/* DESCRIPTION CONTENT */
+
+.patient-cancer-show .pcs-description-content {
+    min-width: 0;
+    flex: 1;
+}
+
+.patient-cancer-show .pcs-description-label {
+    display: block;
+    margin-bottom: 9px;
+    color: #42647b;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.patient-cancer-show .pcs-description-text {
+    color: #506474;
+    font-size: 12px;
+    line-height: 1.8;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}

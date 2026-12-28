@@ -1,0 +1,89 @@
+
+/* =========================================================
+   PATIENT CANCER SHOW - REPORT CARDS
+========================================================= */
+
+.patient-cancer-show .pcs-icon-report {
+    color: #587d94;
+    background: #edf3f7;
+}
+
+.patient-cancer-show .pcs-icon-xray {
+    color: #bd5260;
+    background: #faedef;
+}
+
+/* REPORT CARD */
+
+.patient-cancer-show .pcs-report-card {
+    padding: 19px;
+    border: 1px solid #e5ebf0;
+    border-radius: 11px;
+    background: #fff;
+}
+
+/* REPORT CARD HEADING */
+
+.patient-cancer-show .pcs-report-card-heading {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-bottom: 17px;
+}
+
+.patient-cancer-show .pcs-report-heading-icon {
+    width: 39px;
+    height: 39px;
+    display: flex;
+    flex: 0 0 39px;
+    align-items: center;
+    justify-content: center;
+    color: #397a91;
+    border-radius: 10px;
+    background: #eaf4f6;
+}
+
+/* HEADING COLOR VARIATIONS */
+
+.patient-cancer-show .pcs-report-secondary {
+    color: #667c8d;
+    background: #eef2f5;
+}
+
+.patient-cancer-show .pcs-report-danger {
+    color: #bd5260;
+    background: #faedef;
+}
+
+.patient-cancer-show .pcs-report-primary {
+    color: #3d7293;
+    background: #eaf2f8;
+}
+
+/* HEADING TEXT */
+
+.patient-cancer-show .pcs-report-card-heading h5 {
+    margin: 0 0 4px;
+    color: #344a5b;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.patient-cancer-show .pcs-report-card-heading small {
+    color: #8997a2;
+    font-size: 10px;
+}
+
+/* COUNT BADGE */
+
+.patient-cancer-show .pcs-count-badge {
+    margin-left: auto;
+    padding: 6px 10px;
+    color: #55768c;
+    border: 1px solid #e1eaf0;
+    border-radius: 20px;
+    background: #f5f9fb;
+    font-size: 10px;
+    font-weight: 800;
+    white-space: nowrap;
+}

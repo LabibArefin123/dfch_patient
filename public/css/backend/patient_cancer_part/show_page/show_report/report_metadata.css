@@ -1,0 +1,45 @@
+
+/* =========================================================
+   PATIENT CANCER SHOW - REPORT METADATA
+========================================================= */
+
+.patient-cancer-show .pcs-metadata-list {
+    display: flex;
+    flex-direction: column;
+}
+
+/* METADATA ITEM */
+
+.patient-cancer-show .pcs-metadata-item {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid #edf1f4;
+}
+
+.patient-cancer-show .pcs-metadata-item:first-child {
+    padding-top: 0;
+}
+
+.patient-cancer-show .pcs-metadata-item:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+}
+
+/* METADATA LABEL */
+
+.patient-cancer-show .pcs-metadata-item span {
+    color: #84929e;
+    font-size: 10px;
+}
+
+/* METADATA VALUE */
+
+.patient-cancer-show .pcs-metadata-item strong {
+    color: #3b5263;
+    font-size: 11px;
+    font-weight: 700;
+    text-align: right;
+}
