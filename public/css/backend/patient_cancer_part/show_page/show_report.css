@@ -1,0 +1,268 @@
+
+/* =========================================================
+   PATIENT CANCER SHOW - REPORT AND X-RAY RECORDS
+========================================================= */
+
+.patient-cancer-show .pcs-icon-report {
+    color: #587d94;
+    background: #edf3f7;
+}
+
+.patient-cancer-show .pcs-icon-xray {
+    color: #bd5260;
+    background: #faedef;
+}
+
+.patient-cancer-show .pcs-report-card {
+    padding: 19px;
+    border: 1px solid #e5ebf0;
+    border-radius: 11px;
+    background: #fff;
+}
+
+.patient-cancer-show .pcs-report-card-heading {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-bottom: 17px;
+}
+
+.patient-cancer-show .pcs-report-heading-icon {
+    width: 39px;
+    height: 39px;
+    display: flex;
+    flex: 0 0 39px;
+    align-items: center;
+    justify-content: center;
+    color: #397a91;
+    border-radius: 10px;
+    background: #eaf4f6;
+}
+
+.patient-cancer-show .pcs-report-secondary {
+    color: #667c8d;
+    background: #eef2f5;
+}
+
+.patient-cancer-show .pcs-report-danger {
+    color: #bd5260;
+    background: #faedef;
+}
+
+.patient-cancer-show .pcs-report-primary {
+    color: #3d7293;
+    background: #eaf2f8;
+}
+
+.patient-cancer-show .pcs-report-card-heading h5 {
+    margin: 0 0 4px;
+    color: #344a5b;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.patient-cancer-show .pcs-report-card-heading small {
+    color: #8997a2;
+    font-size: 10px;
+}
+
+.patient-cancer-show .pcs-count-badge {
+    margin-left: auto;
+    padding: 6px 10px;
+    color: #55768c;
+    border: 1px solid #e1eaf0;
+    border-radius: 20px;
+    background: #f5f9fb;
+    font-size: 10px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.patient-cancer-show .pcs-remarks-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.patient-cancer-show .pcs-remark-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    padding: 12px;
+    border: 1px solid #e9eef2;
+    border-radius: 8px;
+    background: #fafcfd;
+}
+
+.patient-cancer-show .pcs-remark-item i {
+    margin-top: 2px;
+    color: #64859b;
+}
+
+.patient-cancer-show .pcs-remark-item p {
+    margin: 0;
+    color: #506474;
+    font-size: 12px;
+    line-height: 1.7;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+.patient-cancer-show .pcs-metadata-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.patient-cancer-show .pcs-metadata-item {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid #edf1f4;
+}
+
+.patient-cancer-show .pcs-metadata-item:first-child {
+    padding-top: 0;
+}
+
+.patient-cancer-show .pcs-metadata-item:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+}
+
+.patient-cancer-show .pcs-metadata-item span {
+    color: #84929e;
+    font-size: 10px;
+}
+
+.patient-cancer-show .pcs-metadata-item strong {
+    color: #3b5263;
+    font-size: 11px;
+    font-weight: 700;
+    text-align: right;
+}
+
+.patient-cancer-show .pcs-xray-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.patient-cancer-show .pcs-xray-card {
+    overflow: hidden;
+    border: 1px solid #e5ebf0;
+    border-radius: 10px;
+    background: #fff;
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.patient-cancer-show .pcs-xray-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(35, 55, 72, .09);
+}
+
+.patient-cancer-show .pcs-xray-image-wrapper {
+    position: relative;
+    height: 205px;
+    padding: 10px;
+    background: #f4f6f8;
+}
+
+.patient-cancer-show .pcs-xray-image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.patient-cancer-show .pcs-xray-number {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    padding: 5px 9px;
+    color: #fff;
+    border-radius: 5px;
+    background: rgba(35, 53, 68, .78);
+    font-size: 9px;
+    font-weight: 700;
+}
+
+.patient-cancer-show .pcs-xray-card-footer {
+    padding: 12px;
+}
+
+.patient-cancer-show .pcs-xray-card-footer > span {
+    display: block;
+    margin-bottom: 9px;
+    color: #526777;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.patient-cancer-show .pcs-xray-card-footer button {
+    width: 100%;
+    padding: 8px;
+    color: #bd5260;
+    border: 1px solid #f0dfe2;
+    border-radius: 6px;
+    background: #fff8f8;
+    font-size: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .2s ease;
+}
+
+.patient-cancer-show .pcs-xray-card-footer button:hover {
+    background: #faedef;
+}
+
+.patient-cancer-show .pcs-description-list {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.patient-cancer-show .pcs-description-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 16px;
+    border: 1px solid #e7edf2;
+    border-radius: 9px;
+    background: #fbfcfd;
+}
+
+.patient-cancer-show .pcs-description-number {
+    width: 37px;
+    height: 37px;
+    display: flex;
+    flex: 0 0 37px;
+    align-items: center;
+    justify-content: center;
+    color: #396e8b;
+    border-radius: 9px;
+    background: #eaf2f7;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.patient-cancer-show .pcs-description-content {
+    min-width: 0;
+    flex: 1;
+}
+
+.patient-cancer-show .pcs-description-label {
+    display: block;
+    margin-bottom: 9px;
+    color: #42647b;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.patient-cancer-show .pcs-description-text {
+    color: #506474;
+    font-size: 12px;
+    line-height: 1.8;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}

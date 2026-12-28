@@ -1,0 +1,279 @@
+
+/* =========================================================
+   PATIENT CANCER SHOW - CLINICAL STATUS
+========================================================= */
+
+.patient-cancer-show .pcs-icon-clinical {
+    color: #3c7190;
+    background: #eaf2f7;
+}
+
+.patient-cancer-show .pcs-clinical-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 17px;
+}
+
+.patient-cancer-show .pcs-clinical-card {
+    overflow: hidden;
+    border: 1px solid #e4eaf0;
+    border-radius: 11px;
+    background: #fff;
+}
+
+.patient-cancer-show .pcs-clinical-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 17px;
+    border-bottom: 1px solid #edf1f4;
+    background: #fbfcfd;
+}
+
+.patient-cancer-show .pcs-clinical-heading {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.patient-cancer-show .pcs-clinical-icon {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    flex: 0 0 40px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    font-size: 16px;
+}
+
+.patient-cancer-show .pcs-clinical-blue {
+    color: #3e78a1;
+    background: #eaf3fa;
+}
+
+.patient-cancer-show .pcs-clinical-orange {
+    color: #b47b35;
+    background: #fbf2e5;
+}
+
+.patient-cancer-show .pcs-clinical-green {
+    color: #37836b;
+    background: #eaf6f0;
+}
+
+.patient-cancer-show .pcs-clinical-heading h5 {
+    margin: 0 0 4px;
+    color: #354b5b;
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.patient-cancer-show .pcs-clinical-heading small {
+    color: #8997a2;
+    font-size: 10px;
+}
+
+.patient-cancer-show .pcs-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.patient-cancer-show .pcs-status-success {
+    color: #277c59;
+    border: 1px solid #d3ecdf;
+    background: #edf8f2;
+}
+
+.patient-cancer-show .pcs-status-muted {
+    color: #778591;
+    border: 1px solid #e3e8ec;
+    background: #f3f5f7;
+}
+
+.patient-cancer-show .pcs-clinical-content {
+    padding: 18px;
+}
+
+.patient-cancer-show .pcs-clinical-empty {
+    padding: 17px 18px;
+    color: #84929d;
+    font-size: 12px;
+}
+
+.patient-cancer-show .pcs-information-block {
+    margin-bottom: 17px;
+}
+
+.patient-cancer-show .pcs-information-block > span {
+    display: block;
+    margin-bottom: 7px;
+    color: #82919c;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .4px;
+    text-transform: uppercase;
+}
+
+.patient-cancer-show .pcs-rich-content {
+    padding: 12px 14px;
+    border: 1px solid #e9eef2;
+    border-radius: 8px;
+    background: #fafcfd;
+    color: #526575;
+    font-size: 12px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.patient-cancer-show .pcs-rich-content p:last-child {
+    margin-bottom: 0;
+}
+
+.patient-cancer-show .pcs-treatment-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.patient-cancer-show .pcs-treatment-tags span {
+    padding: 6px 10px;
+    color: #966b2c;
+    border: 1px solid #f0e2c9;
+    border-radius: 6px;
+    background: #fcf6eb;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.patient-cancer-show .pcs-document-section {
+    padding-top: 15px;
+    border-top: 1px solid #edf1f4;
+}
+
+.patient-cancer-show .pcs-document-heading {
+    margin-bottom: 13px;
+    color: #536a7b;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.patient-cancer-show .pcs-document-heading i {
+    margin-right: 6px;
+    color: #60839a;
+}
+
+.patient-cancer-show .pcs-document-card {
+    height: 100%;
+    padding: 8px;
+    border: 1px solid #e5ebf0;
+    border-radius: 8px;
+    background: #fbfcfd;
+}
+
+.patient-cancer-show .pcs-document-image {
+    width: 100%;
+    height: 145px;
+    object-fit: contain;
+    border-radius: 6px;
+    background: #f0f3f6;
+    cursor: pointer;
+}
+
+.patient-cancer-show .pcs-document-file {
+    height: 145px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    color: #66849a;
+    border-radius: 6px;
+    background: #eef3f7;
+}
+
+.patient-cancer-show .pcs-document-file i {
+    font-size: 33px;
+}
+
+.patient-cancer-show .pcs-document-file span {
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.patient-cancer-show .pcs-document-action {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    min-height: 33px;
+    margin-top: 8px;
+    padding: 6px;
+    color: #416f8b;
+    border: 1px solid #dce7ee;
+    border-radius: 6px;
+    background: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    text-decoration: none !important;
+    cursor: pointer;
+}
+
+.patient-cancer-show .pcs-document-action:hover {
+    color: #24475f;
+    border-color: #9db9ca;
+    background: #f1f7fa;
+}
+
+.patient-cancer-show .pcs-clinical-image-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 11px;
+}
+
+.patient-cancer-show .pcs-clinical-image {
+    position: relative;
+    overflow: hidden;
+    padding: 0;
+    border: 1px solid #e3eaf0;
+    border-radius: 8px;
+    background: #f5f7f9;
+    cursor: pointer;
+}
+
+.patient-cancer-show .pcs-clinical-image img {
+    width: 100%;
+    height: 135px;
+    display: block;
+    object-fit: cover;
+    transition: transform .25s ease;
+}
+
+.patient-cancer-show .pcs-clinical-image:hover img {
+    transform: scale(1.05);
+}
+
+.patient-cancer-show .pcs-clinical-image span {
+    display: block;
+    padding: 7px;
+    color: #4a7189;
+    background: #fff;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.patient-cancer-show .pcs-inline-empty {
+    padding: 13px;
+    color: #8997a1;
+    border-radius: 7px;
+    background: #f7f9fb;
+    font-size: 11px;
+}

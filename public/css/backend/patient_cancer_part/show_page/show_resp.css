@@ -1,0 +1,151 @@
+
+/* =========================================================
+   PATIENT CANCER SHOW - RESPONSIVE
+========================================================= */
+
+@media (max-width: 991.98px) {
+    .patient-cancer-show .pcs-page-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .patient-cancer-show .pcs-header-actions {
+        width: 100%;
+    }
+
+    .patient-cancer-show .pcs-header-actions .pcs-action-btn {
+        flex: 1;
+    }
+
+    .patient-cancer-show .pcs-xray-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .patient-cancer-show .pcs-clinical-image-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 767.98px) {
+    .patient-cancer-show .pcs-section {
+        padding: 16px;
+        margin-bottom: 17px;
+    }
+
+    .patient-cancer-show .pcs-section-heading h3 {
+        font-size: 16px;
+    }
+
+    .patient-cancer-show .pcs-patient-identity {
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .patient-cancer-show .pcs-cancer-counter {
+        width: 100%;
+        margin-left: 0;
+        text-align: left;
+    }
+
+    .patient-cancer-show .pcs-location-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .patient-cancer-show .pcs-clinical-card-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .patient-cancer-show .pcs-report-card {
+        padding: 14px;
+    }
+
+    .patient-cancer-show .pcs-xray-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .patient-cancer-show .pcs-xray-image-wrapper {
+        height: 155px;
+    }
+
+    .patient-cancer-show .pcs-clinical-image-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 479.98px) {
+    .patient-cancer-show .pcs-page-header {
+        padding: 16px;
+    }
+
+    .patient-cancer-show .pcs-header-icon {
+        width: 46px;
+        height: 46px;
+        flex-basis: 46px;
+        font-size: 18px;
+    }
+
+    .patient-cancer-show .pcs-header-text h1 {
+        font-size: 18px;
+    }
+
+    .patient-cancer-show .pcs-header-actions {
+        flex-direction: column;
+    }
+
+    .patient-cancer-show .pcs-header-actions .pcs-action-btn {
+        width: 100%;
+        flex: auto;
+    }
+
+    .patient-cancer-show .pcs-patient-meta {
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .patient-cancer-show .pcs-section-heading {
+        align-items: flex-start;
+    }
+
+    .patient-cancer-show .pcs-section-icon {
+        width: 37px;
+        height: 37px;
+        flex-basis: 37px;
+        font-size: 15px;
+    }
+
+    .patient-cancer-show .pcs-xray-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .patient-cancer-show .pcs-xray-image-wrapper {
+        height: 210px;
+    }
+
+    .patient-cancer-show .pcs-clinical-image-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .patient-cancer-show .pcs-description-card {
+        gap: 9px;
+        padding: 12px;
+    }
+
+    .patient-cancer-show .pcs-description-number {
+        width: 30px;
+        height: 30px;
+        flex-basis: 30px;
+        font-size: 10px;
+    }
+
+    .patient-cancer-show .pcs-count-badge {
+        font-size: 9px;
+    }
+
+    .patient-cancer-show .pcs-footer-note {
+        align-items: flex-start;
+        padding: 13px;
+    }
+}
