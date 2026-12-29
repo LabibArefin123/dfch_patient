@@ -1,0 +1,75 @@
+
+/* =========================================================
+   PATIENT CANCER REPORT - FORM SECTIONS
+========================================================= */
+
+.cancer-section-card {
+    height: 100%;
+    padding: 20px;
+    background: #ffffff;
+    border: 1px solid #e8edf2;
+    border-radius: 11px;
+    box-shadow: 0 3px 12px rgba(35, 52, 71, 0.035);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cancer-section-card:hover {
+    border-color: #e4c6cb;
+    box-shadow: 0 5px 17px rgba(35, 52, 71, 0.055);
+}
+
+.cancer-section-heading {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-bottom: 20px;
+}
+
+.cancer-section-heading h4 {
+    margin: 0;
+    color: #2d4052;
+    font-size: 13.5px;
+    font-weight: 750;
+}
+
+.cancer-section-heading p {
+    margin: 4px 0 0;
+    color: #929da8;
+    font-size: 11px;
+}
+
+.cancer-section-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 37px;
+    width: 37px;
+    height: 37px;
+    font-size: 15px;
+    border-radius: 9px;
+}
+
+.patient-icon {
+    color: #3275b8;
+    background: #edf5ff;
+}
+
+.total-icon {
+    color: #c43e50;
+    background: #fff0f2;
+}
+
+.remarks-icon {
+    color: #168a9a;
+    background: #eaf9fb;
+}
+
+.upload-icon {
+    color: #258c6a;
+    background: #eaf8f1;
+}
+
+.description-icon {
+    color: #6b64b5;
+    background: #f1efff;
+}

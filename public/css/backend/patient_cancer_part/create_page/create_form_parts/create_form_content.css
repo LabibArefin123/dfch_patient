@@ -1,0 +1,18 @@
+
+/* =========================================================
+   PATIENT CANCER REPORT - CONTENT SECTIONS
+========================================================= */
+
+.cancer-content-section {
+    padding: 21px;
+    margin-top: 20px;
+    background: #ffffff;
+    border: 1px solid #e8edf2;
+    border-radius: 11px;
+}
+
+.cancer-content-section > .cancer-section-heading {
+    padding-bottom: 15px;
+    margin-bottom: 17px;
+    border-bottom: 1px solid #edf0f3;
+}

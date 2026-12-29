@@ -1,0 +1,110 @@
+
+/* =========================================================
+   PATIENT CANCER REPORT - PATIENT INFORMATION
+========================================================= */
+
+/* Patient Information Card */
+
+.cancer-patient-info-card {
+    overflow: hidden;
+    background: #ffffff;
+    border: 1px solid #e5ebf0;
+    border-radius: 11px;
+    box-shadow: 0 3px 12px rgba(35, 52, 71, 0.035);
+}
+
+.cancer-patient-info-header {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 15px 18px;
+    background: #f9fbfd;
+    border-bottom: 1px solid #edf1f4;
+}
+
+.cancer-patient-info-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 35px;
+    height: 35px;
+    color: #3275b8;
+    background: #eaf3ff;
+    border-radius: 9px;
+}
+
+.cancer-patient-info-header h4 {
+    margin: 0;
+    color: #304457;
+    font-size: 13px;
+    font-weight: 750;
+}
+
+.cancer-patient-info-header p {
+    margin: 3px 0 0;
+    color: #929da8;
+    font-size: 10.5px;
+}
+
+.cancer-patient-info-body {
+    min-height: 135px;
+    padding: 17px;
+}
+
+/* Empty Patient State */
+
+.patient-empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 120px;
+    text-align: center;
+}
+
+.patient-empty-state-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 43px;
+    height: 43px;
+    margin-bottom: 9px;
+    color: #8c9bab;
+    font-size: 17px;
+    background: #f0f3f6;
+    border-radius: 50%;
+}
+
+.patient-empty-state h5 {
+    margin: 0;
+    color: #43566a;
+    font-size: 12.5px;
+    font-weight: 750;
+}
+
+.patient-empty-state p {
+    margin: 5px 0 0;
+    color: #99a3ad;
+    font-size: 11px;
+}
+
+/* Cancer Count */
+
+.cancer-count-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    padding: 12px;
+    margin-top: 23px;
+    color: #8c5360;
+    font-size: 11px;
+    line-height: 1.6;
+    background: #fff5f6;
+    border: 1px solid #f6e1e4;
+    border-radius: 8px;
+}
+
+.cancer-count-note i {
+    margin-top: 2px;
+    color: #c43e50;
+}

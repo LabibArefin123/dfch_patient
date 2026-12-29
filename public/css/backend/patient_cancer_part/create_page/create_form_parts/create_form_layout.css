@@ -1,0 +1,71 @@
+
+/* =========================================================
+   PATIENT CANCER REPORT - FORM LAYOUT
+========================================================= */
+
+.cancer-form-card {
+    overflow: hidden;
+    width: 100%;
+    background: #ffffff;
+    border: 1px solid #e6ebf0;
+    border-radius: 13px;
+    box-shadow: 0 6px 24px rgba(35, 52, 71, 0.055);
+}
+
+.cancer-form-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    min-height: 82px;
+    padding: 17px 23px;
+    background: #ffffff;
+    border-bottom: 1px solid #edf0f3;
+}
+
+.cancer-form-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.cancer-form-heading-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    color: #c43e50;
+    font-size: 17px;
+    background: #fff0f2;
+    border-radius: 10px;
+}
+
+.cancer-form-heading h3 {
+    margin: 0;
+    color: #273b4e;
+    font-size: 16px;
+    font-weight: 750;
+}
+
+.cancer-form-heading p {
+    margin: 4px 0 0;
+    color: #8995a1;
+    font-size: 11.5px;
+}
+
+.cancer-required-note {
+    color: #87929e;
+    font-size: 11.5px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.cancer-required-note span,
+.cancer-field-group label .required-star {
+    color: #dc3545;
+}
+
+.cancer-form-body {
+    padding: 24px;
+}

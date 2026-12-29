@@ -1,0 +1,80 @@
+
+/* =========================================================
+   PATIENT CANCER REPORT - FORM FOOTER
+========================================================= */
+
+.cancer-form-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 17px 24px;
+    background: #fafbfd;
+    border-top: 1px solid #e9eef2;
+}
+
+.cancer-footer-note {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #87939f;
+    font-size: 11px;
+}
+
+.cancer-footer-note i {
+    color: #6e9b82;
+}
+
+.cancer-footer-actions {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.cancer-reset-btn,
+.cancer-submit-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 39px;
+    padding: 0 17px;
+    font-size: 12px;
+    font-weight: 700;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.cancer-reset-btn {
+    color: #667586;
+    background: #ffffff;
+    border-color: #dce3e9;
+}
+
+.cancer-reset-btn:hover {
+    color: #34485b;
+    background: #f0f3f6;
+    border-color: #cbd5de;
+}
+
+.cancer-submit-btn {
+    color: #ffffff;
+    background: linear-gradient(135deg, #26976f, #187d5c);
+    box-shadow: 0 4px 10px rgba(31, 139, 101, 0.16);
+}
+
+.cancer-submit-btn:hover {
+    color: #ffffff;
+    background: linear-gradient(135deg, #218764, #146b4e);
+    box-shadow: 0 6px 14px rgba(31, 139, 101, 0.23);
+    transform: translateY(-1px);
+}
+
+.cancer-reset-btn:focus,
+.cancer-submit-btn:focus,
+.cancer-back-btn:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(196, 62, 80, 0.12);
+}
