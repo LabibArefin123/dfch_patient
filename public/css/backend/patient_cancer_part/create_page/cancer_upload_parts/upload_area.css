@@ -1,0 +1,52 @@
+
+/* =========================================================
+   CANCER REPORT - UPLOAD AREA
+========================================================= */
+
+.cancer-upload-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 27px 20px;
+    text-align: center;
+    background: #f8fbf9;
+    border: 1.5px dashed #b8d8c9;
+    border-radius: 10px;
+    transition: all 0.2s ease;
+}
+
+.cancer-upload-area:hover {
+    background: #f2faf5;
+    border-color: #60a987;
+}
+
+.cancer-upload-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 53px;
+    height: 53px;
+    margin-bottom: 12px;
+    color: #278b66;
+    font-size: 22px;
+    background: #e5f5ec;
+    border-radius: 14px;
+}
+
+.cancer-upload-text h5 {
+    margin: 0;
+    color: #304b3e;
+    font-size: 13px;
+    font-weight: 750;
+}
+
+.cancer-upload-text p {
+    margin: 5px 0 13px;
+    color: #91a098;
+    font-size: 11px;
+}
+
+.cancer-upload-area .cancer-field-hint {
+    margin-top: 10px;
+}
