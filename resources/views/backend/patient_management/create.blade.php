@@ -6,12 +6,8 @@
     @include('backend.asset_management.css_part.patient_page.create_page.create')
 @stop
 
-@section('content_header')
-    @include('backend.patient_management.partial_pages.create_page.header_part')
-@stop
-
-
 @section('content')
+    @include('backend.patient_management.partial_pages.create_page.header_part')
     <div class="patient-create-wrapper">
         {{-- Validation --}}
         @if ($errors->any())

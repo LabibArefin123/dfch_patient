@@ -18,8 +18,6 @@
      // Required by patient summary search
      window.patientSummarySearchUrl = window.patientRoutes.summarySearch;
  </script>
-
- <script src="{{ asset('js/custom_backend/patient_management/zoom.js') }}"></script>
  <script src="{{ asset('js/custom_backend/patient_management/patient_filter_age.js') }}"></script>
  <script src="{{ asset('js/custom_backend/patient_management/patient_ajax_file.js') }}"></script>
  <script src="{{ asset('js/custom_backend/patient_management/patient_ajax_filter.js') }}"></script>
