@@ -1,0 +1,154 @@
+/* =========================================================
+   REFER PATIENTS - PAGE HEADER
+========================================================= */
+
+.refer-patients-page {
+    --refer-primary: #198754;
+    --refer-primary-dark: #146c43;
+    --refer-primary-light: #eaf7ef;
+    --refer-border: #e3ebe6;
+    --refer-text: #263b31;
+    --refer-muted: #84938b;
+
+    padding: 5px 0 25px;
+    color: var(--refer-text);
+}
+
+/* Header */
+.refer-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+
+    padding: 22px 25px;
+    margin-bottom: 22px;
+
+    background: linear-gradient(120deg, #ffffff 0%, #f4fbf6 100%);
+    border: 1px solid #e0eee5;
+    border-radius: 13px;
+
+    box-shadow: 0 4px 18px rgba(25, 135, 84, 0.055);
+}
+
+/* Heading */
+.refer-heading-content {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.refer-heading-icon {
+    width: 53px;
+    height: 53px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    background: linear-gradient(145deg, #198754, #27a96b);
+    color: #ffffff;
+
+    border-radius: 13px;
+    font-size: 21px;
+
+    box-shadow: 0 5px 12px rgba(25, 135, 84, 0.2);
+}
+
+.refer-heading-content h1 {
+    margin: 0 0 5px;
+
+    color: #176b43;
+    font-size: 23px;
+    font-weight: 750;
+    letter-spacing: -0.5px;
+}
+
+.refer-heading-content p {
+    margin: 0;
+
+    color: #84938b;
+    font-size: 12.5px;
+    font-weight: 500;
+}
+
+/* Header Actions */
+.refer-header-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+/* Common Buttons */
+.refer-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    min-height: 36px;
+    padding: 8px 14px;
+
+    border: 1px solid transparent;
+    border-radius: 7px;
+
+    font-size: 12px;
+    font-weight: 650;
+    text-decoration: none !important;
+
+    cursor: pointer;
+    transition: all 0.22s ease;
+}
+
+.refer-btn i {
+    font-size: 12px;
+}
+
+.refer-btn:hover {
+    transform: translateY(-2px);
+}
+
+/* Primary */
+.refer-btn-primary {
+    color: #fff !important;
+    background: var(--refer-primary);
+    border-color: var(--refer-primary);
+    box-shadow: 0 3px 8px rgba(25, 135, 84, 0.13);
+}
+
+.refer-btn-primary:hover {
+    color: #fff !important;
+    background: var(--refer-primary-dark);
+    border-color: var(--refer-primary-dark);
+    box-shadow: 0 5px 12px rgba(25, 135, 84, 0.2);
+}
+
+/* Outline */
+.refer-btn-outline {
+    color: #64746b !important;
+    background: #fff;
+    border-color: #dce6df;
+}
+
+.refer-btn-outline:hover {
+    color: var(--refer-primary) !important;
+    background: var(--refer-primary-light);
+    border-color: #a8d7ba;
+}
+
+/* Danger */
+.refer-btn-danger {
+    color: #fff;
+    background: #dc3545;
+    border-color: #dc3545;
+}
+
+.refer-btn-danger:hover {
+    color: #fff;
+    background: #bb2d3b;
+    border-color: #bb2d3b;
+}

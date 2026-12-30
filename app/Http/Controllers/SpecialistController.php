@@ -13,17 +13,48 @@ class SpecialistController extends Controller
      */
     public function index()
     {
-        $specialists = Specialist::orderBy('position')->paginate(10);
+        $specialists = Specialist::orderBy('position')
+            ->paginate(10);
+
+        $specialists->getCollection()->transform(function ($specialist) {
+            $photoPath = null;
+
+            if ($specialist->photo) {
+                $uploadPath = 'uploads/images/welcome_page/doctors/';
+
+                foreach (['jpg', 'jpeg', 'png', 'webp'] as $ext) {
+                    $filePath = $uploadPath . $specialist->photo . '.' . $ext;
+
+                    if (file_exists(public_path($filePath))) {
+                        $photoPath = asset($filePath);
+                        break;
+                    }
+                }
+
+                // Check direct filename if no extension-based match is found.
+                if (!$photoPath) {
+                    $directPath = $uploadPath . $specialist->photo;
+
+                    if (file_exists(public_path($directPath))) {
+                        $photoPath = asset($directPath);
+                    }
+                }
+            }
+
+            $specialist->image = $photoPath
+                ?: asset('uploads/images/default.jpg');
+
+            return $specialist;
+        });
 
         return view('backend.specialist_management.index', compact('specialists'));
     }
-
     /**
      * Show the form for creating a new resource.
      */
     public function create()
     {
-        
+
         return view('backend.specialist_management.create');
     }
 

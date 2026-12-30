@@ -11,74 +11,14 @@
 @stop
 
 @section('content')
-
     {{-- Page Header --}}
-    <div class="specialist-page-header">
-        <div class="specialist-header-content">
-            <div class="specialist-header-icon">
-                <i class="fas fa-user-md"></i>
-            </div>
-
-            <div>
-                <h1>Specialist Management</h1>
-                <p>Manage hospital specialists, professional profiles and information.</p>
-            </div>
-        </div>
-
-        <div class="specialist-header-actions">
-            <a href="{{ route('specialists.create') }}" class="specialist-add-btn">
-                <i class="fas fa-plus"></i>
-                <span>Add Specialist</span>
-            </a>
-        </div>
-    </div>
-
+    @include('backend.specialist_management.partials.index_page.header_part')
     {{-- Summary Section --}}
-    <div class="specialist-summary-grid">
-
-        <div class="specialist-summary-card total-card">
-            <div class="summary-card-content">
-                <span class="summary-label">Total Specialists</span>
-                <h3>{{ $specialists->total() }}</h3>
-                <span class="summary-description">Registered specialists</span>
-            </div>
-
-            <div class="summary-icon">
-                <i class="fas fa-user-md"></i>
-            </div>
-        </div>
-
-        <div class="specialist-summary-card active-card">
-            <div class="summary-card-content">
-                <span class="summary-label">Active Specialists</span>
-                <h3>{{ $specialists->where('is_active', true)->count() }}</h3>
-                <span class="summary-description">Currently active</span>
-            </div>
-
-            <div class="summary-icon">
-                <i class="fas fa-user-check"></i>
-            </div>
-        </div>
-
-        <div class="specialist-summary-card inactive-card">
-            <div class="summary-card-content">
-                <span class="summary-label">Inactive Specialists</span>
-                <h3>{{ $specialists->where('is_active', false)->count() }}</h3>
-                <span class="summary-description">Currently inactive</span>
-            </div>
-
-            <div class="summary-icon">
-                <i class="fas fa-user-clock"></i>
-            </div>
-        </div>
-
-    </div>
-
+    @include('backend.specialist_management.partials.index_page.part_1')
+  
     {{-- Specialist Table Card --}}
     <div class="card specialist-table-card">
-
         <div class="card-header specialist-table-header">
-
             <div class="specialist-table-heading">
                 <div class="table-heading-icon">
                     <i class="fas fa-stethoscope"></i>
@@ -94,15 +34,11 @@
                 <i class="fas fa-users"></i>
                 <span>{{ $specialists->total() }} Specialists</span>
             </div>
-
         </div>
 
         <div class="card-body specialist-table-body">
-
             <div class="table-responsive">
-
                 <table class="table specialist-table text-nowrap" id="dataTables">
-
                     <thead>
                         <tr>
                             <th class="text-center">SL</th>
@@ -117,45 +53,7 @@
                     </thead>
 
                     <tbody>
-
                         @forelse($specialists as $specialist)
-                            @php
-                                $photoPath = null;
-
-                                if ($specialist->photo) {
-                                    foreach (['jpg', 'jpeg', 'png', 'webp'] as $ext) {
-                                        $path = public_path(
-                                            'uploads/images/welcome_page/doctors/' . $specialist->photo . '.' . $ext,
-                                        );
-
-                                        if (file_exists($path)) {
-                                            $photoPath = asset(
-                                                'uploads/images/welcome_page/doctors/' .
-                                                    $specialist->photo .
-                                                    '.' .
-                                                    $ext,
-                                            );
-
-                                            break;
-                                        }
-                                    }
-
-                                    if (!$photoPath) {
-                                        $directPath = public_path(
-                                            'uploads/images/welcome_page/doctors/' . $specialist->photo,
-                                        );
-
-                                        if (file_exists($directPath)) {
-                                            $photoPath = asset(
-                                                'uploads/images/welcome_page/doctors/' . $specialist->photo,
-                                            );
-                                        }
-                                    }
-                                }
-
-                                $image = $photoPath ?: asset('uploads/images/default.jpg');
-                            @endphp
-
                             <tr>
 
                                 {{-- Serial --}}
@@ -167,9 +65,9 @@
                                 <td class="text-center">
                                     <div class="specialist-photo-wrapper">
 
-                                        <img src="{{ $image }}" alt="{{ $specialist->name }}"
+                                        <img src="{{ $specialist->image }}" alt="{{ $specialist->name }}"
                                             class="specialist-photo zoomable" loading="lazy" data-bs-toggle="modal"
-                                            data-bs-target="#imageZoomModal" data-bs-img-src="{{ $image }}">
+                                            data-bs-target="#imageZoomModal" data-bs-img-src="{{ $specialist->image }}">
 
                                     </div>
                                 </td>

@@ -241,14 +241,14 @@ class PatientReferralIndexService
 
                     return '
                     <a href="' . $showUrl . '" class="btn btn-secondary btn-sm mr-1">
-                        <i class="fas fa-eye"></i>
+                       View Patient
                     </a>
                     <a href="' . $editUrl . '" class="btn btn-warning btn-sm mr-1">
-                        <i class="fas fa-edit"></i>
+                        Edit Patient
                     </a>
 
                     <a href="' . $printUrl . '" target="_blank" class="btn btn-info btn-sm mr-1">
-                        <i class="fas fa-print"></i>
+                       View Card
                     </a>
 
                     <form action="' . $deleteUrl . '" method="POST" style="display:inline-block;" 
@@ -256,7 +256,7 @@ class PatientReferralIndexService
                         ' . csrf_field() . '
                         ' . method_field('DELETE') . '
                         <button type="submit" class="btn btn-danger btn-sm">
-                            <i class="fas fa-trash"></i>
+                           Delete Patient
                         </button>
                     </form>
                 ';

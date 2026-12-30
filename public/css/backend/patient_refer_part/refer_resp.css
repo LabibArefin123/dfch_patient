@@ -1,0 +1,140 @@
+/* =========================================================
+   REFER PATIENTS - RESPONSIVE DESIGN
+========================================================= */
+
+/* Tablet */
+@media (max-width: 991.98px) {
+    .refer-header {
+        padding: 18px;
+    }
+
+    .refer-heading-content h1 {
+        font-size: 21px;
+    }
+
+    .refer-header-actions {
+        width: 100%;
+    }
+
+    .refer-table-body {
+        padding: 13px;
+    }
+
+    .refer-table-header {
+        padding: 15px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 767.98px) {
+    .refer-patients-page {
+        padding-top: 0;
+    }
+
+    .refer-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 15px;
+
+        padding: 16px;
+        margin-bottom: 16px;
+
+        border-radius: 10px;
+    }
+
+    .refer-heading-content {
+        gap: 11px;
+    }
+
+    .refer-heading-icon {
+        width: 45px;
+        height: 45px;
+        font-size: 18px;
+    }
+
+    .refer-heading-content h1 {
+        font-size: 19px;
+    }
+
+    .refer-heading-content p {
+        font-size: 11px;
+    }
+
+    .refer-header-actions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        width: 100%;
+        gap: 8px;
+    }
+
+    .refer-btn {
+        min-height: 36px;
+        padding: 8px;
+        font-size: 11px;
+    }
+
+    .refer-header-actions #delete-selected {
+        grid-column: 1 / -1;
+    }
+
+    .refer-table-header {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 13px;
+    }
+
+    .refer-table-indicator {
+        margin-left: 51px;
+    }
+
+    .refer-table-body {
+        padding: 10px;
+    }
+
+    .refer-patients-page .dataTables_wrapper .dataTables_length,
+    .refer-patients-page .dataTables_wrapper .dataTables_filter {
+        float: none !important;
+        width: 100%;
+        text-align: left !important;
+    }
+
+    .refer-patients-page .dataTables_wrapper .dataTables_filter input {
+        width: 65%;
+        max-width: 220px;
+    }
+
+    .refer-patients-page .dataTables_wrapper .dataTables_info,
+    .refer-patients-page .dataTables_wrapper .dataTables_paginate {
+        float: none !important;
+        text-align: center !important;
+    }
+
+    .refer-patients-page .dataTables_wrapper .dataTables_paginate {
+        margin-top: 12px;
+    }
+}
+
+/* Small Mobile */
+@media (max-width: 400px) {
+    .refer-heading-content h1 {
+        font-size: 17px;
+    }
+
+    .refer-heading-icon {
+        width: 40px;
+        height: 40px;
+    }
+
+    .refer-btn {
+        font-size: 10px;
+        gap: 5px;
+    }
+
+    .refer-table-title h5 {
+        font-size: 13px;
+    }
+
+    .refer-table-title small {
+        font-size: 10px;
+    }
+}

@@ -14,8 +14,8 @@
 @stop
 
 @section('content')
-@include('backend.dashboard_page.partials.content_header')
-    <div class="container-fluid df-dashboard" id="dfDashboard">
+    @include('backend.dashboard_page.partials.content_header')
+    <div class="df-dashboard" id="dfDashboard">
         @include('backend.dashboard_page.partials.dashboard_header')
 
         <section class="df-dashboard-summary" aria-label="Patient overview">
