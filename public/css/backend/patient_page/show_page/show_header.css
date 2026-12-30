@@ -1,0 +1,232 @@
+/* =========================================================
+   PATIENT DETAILS - PREMIUM SHOW HEADER
+========================================================= */
+
+.patient-page-header {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 22px 26px;
+    margin-bottom: 22px;
+    overflow: hidden;
+    background: linear-gradient(135deg, #ffffff 0%, #f8fbfa 100%);
+    border: 1px solid #e4ece8;
+    border-radius: 16px;
+    box-shadow:
+        0 4px 16px rgba(24, 60, 43, 0.045),
+        0 1px 3px rgba(24, 60, 43, 0.035);
+}
+
+/* Subtle decorative accent */
+.patient-page-header::before {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    content: "";
+    background: linear-gradient(
+        180deg,
+        #198754 0%,
+        #65b88b 100%
+    );
+}
+
+.patient-page-header::after {
+    position: absolute;
+    top: -55px;
+    right: 180px;
+    width: 150px;
+    height: 150px;
+    content: "";
+    pointer-events: none;
+    background: rgba(25, 135, 84, 0.035);
+    border-radius: 50%;
+}
+
+/* =========================================================
+   HEADER TITLE
+========================================================= */
+
+.patient-page-header h1 {
+    margin: 0;
+    color: #243b31;
+    font-size: 1.45rem;
+    font-weight: 750;
+    letter-spacing: -0.55px;
+    line-height: 1.3;
+}
+
+.patient-page-header small {
+    display: block;
+    margin-top: 5px;
+    color: #84928a !important;
+    font-size: 0.84rem;
+    font-weight: 450;
+    letter-spacing: 0.1px;
+}
+
+/* =========================================================
+   HEADER ICON
+========================================================= */
+
+.patient-header-icon {
+    display: flex;
+    flex: 0 0 52px;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    margin-right: 15px;
+    color: #198754;
+    font-size: 1.35rem;
+    background: linear-gradient(
+        145deg,
+        #e9f7ef 0%,
+        #d9f0e3 100%
+    );
+    border: 1px solid #d2ebdc;
+    border-radius: 14px;
+    box-shadow: 0 3px 8px rgba(25, 135, 84, 0.07);
+}
+
+/* =========================================================
+   HEADER ACTIONS
+========================================================= */
+
+.patient-header-actions {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.patient-action-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 9px 16px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    letter-spacing: 0.1px;
+    border-radius: 9px;
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease,
+        box-shadow 0.2s ease,
+        transform 0.2s ease;
+}
+
+.patient-action-btn i {
+    font-size: 0.82rem;
+}
+
+/* Edit button */
+.patient-header-actions .btn-primary {
+    color: #fff;
+    background: linear-gradient(135deg, #198754, #157347);
+    border-color: #198754;
+    box-shadow: 0 3px 8px rgba(25, 135, 84, 0.16);
+}
+
+.patient-header-actions .btn-primary:hover {
+    color: #fff;
+    background: linear-gradient(135deg, #157347, #11643c);
+    border-color: #11643c;
+    box-shadow: 0 5px 12px rgba(25, 135, 84, 0.22);
+    transform: translateY(-1px);
+}
+
+/* Back button */
+.patient-header-actions .btn-light {
+    color: #53645a;
+    background: #fff;
+    border-color: #e0e8e3 !important;
+}
+
+.patient-header-actions .btn-light:hover {
+    color: #198754;
+    background: #f1f8f4;
+    border-color: #c9e3d3 !important;
+    box-shadow: 0 3px 8px rgba(25, 135, 84, 0.07);
+    transform: translateY(-1px);
+}
+
+.patient-action-btn:focus-visible {
+    outline: 3px solid rgba(25, 135, 84, 0.22);
+    outline-offset: 3px;
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 767.98px) {
+    .patient-page-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 18px;
+        padding: 19px 18px;
+    }
+
+    .patient-page-header::after {
+        right: -35px;
+    }
+
+    .patient-header-icon {
+        flex-basis: 46px;
+        width: 46px;
+        height: 46px;
+        margin-right: 12px;
+        font-size: 1.2rem;
+        border-radius: 12px;
+    }
+
+    .patient-page-header h1 {
+        font-size: 1.25rem;
+    }
+
+    .patient-page-header small {
+        font-size: 0.78rem;
+    }
+
+    .patient-header-actions {
+        width: 100%;
+        justify-content: flex-start;
+    }
+}
+
+@media (max-width: 420px) {
+    .patient-header-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+    }
+
+    .patient-action-btn {
+        width: 100%;
+        padding: 9px 10px;
+        font-size: 0.78rem;
+    }
+}
+
+/* =========================================================
+   REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .patient-action-btn {
+        transition: none;
+    }
+
+    .patient-action-btn:hover {
+        transform: none;
+    }
+}

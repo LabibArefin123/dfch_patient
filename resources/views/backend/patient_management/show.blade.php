@@ -7,6 +7,7 @@
 @stop
 
 @section('content')
+    @include('backend.patient_management.modals.show_page.call_confirm_modal')
     @include('backend.patient_management.partial_pages.show_page.header_part')
     <div class="patient-show-page">
         {{-- PATIENT PROFILE HEADER --}}
@@ -17,7 +18,6 @@
         {{-- CONTACT INFORMATION --}}
         @include('backend.patient_management.partial_pages.show_page.part_2')
         {{-- CALL MODAL --}}
-        @include('backend.patient_management.modals.show_page.call_confirm_modal')
         {{-- LOCATION --}}
         @include('backend.patient_management.partial_pages.show_page.part_3')
         {{-- REFERRED PART --}}
@@ -34,6 +34,9 @@
 
 
 @section('js')
-    {{-- Existing JS kept unchanged --}}
-    <script src="{{ asset('js/custom_backend/patient_management/patient_phone_whatsapp.js') }}"></script>
+    <script>
+        window.patientCallSearchUrl = "{{ route('ajax.patients.search') }}";
+    </script>
+    <script src="{{ asset('js/custom_backend/global_js/patient_call_modal/patient_call_whatsapp.js') }}"></script>
+    <script src="{{ asset('js/custom_backend/global_js/patient_call_modal/patient_call_modal.js') }}"></script>
 @endsection

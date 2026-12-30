@@ -25,23 +25,33 @@
             ];
         @endphp
 
-
         @foreach ($contacts as $contact)
             <div class="col-md-6 col-xl-3 mb-3">
                 <div class="contact-card">
+
                     <div class="contact-card-icon">
                         <i class="fas {{ $contact['icon'] }}"></i>
                     </div>
 
                     <div class="contact-card-content">
-                        <small>
-                            {{ $contact['label'] }}
-                        </small>
+                        <small>{{ $contact['label'] }}</small>
 
-                        <span class="header-link contact-phone" data-phone="{{ $contact['phone'] }}">
-                            {{ $contact['phone'] ?? 'N/A' }}
-                        </span>
+
+                        @if (!empty($contact['phone']))
+                            <a href="#" class="js-patient-call contact-phone" data-phone="{{ $contact['phone'] }}"
+                                data-patient-name="{{ $patient->patient_name }}"
+                                data-patient-code="{{ $patient->patient_code }}" data-patient-age="{{ $patient->age }}"
+                                aria-label="Contact {{ $contact['label'] }}: {{ $contact['phone'] }}">
+
+                                {{ $contact['phone'] }}
+
+                            </a>
+                        @else
+                            <span class="contact-phone contact-phone-empty">N/A</span>
+                        @endif
+
                     </div>
+
                 </div>
             </div>
         @endforeach

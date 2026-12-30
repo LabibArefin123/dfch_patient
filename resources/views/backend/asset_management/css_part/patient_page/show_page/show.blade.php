@@ -1,4 +1,5 @@
 <link rel="stylesheet" href="{{ asset('css/backend/patient_page/show_page/show_page.css') }}">
+<link rel="stylesheet" href="{{ asset('css/backend/patient_page/show_page/show_header.css') }}">
 <link rel="stylesheet" href="{{ asset('css/backend/patient_page/show_page/patient_profile.css') }}">
 <link rel="stylesheet" href="{{ asset('css/backend/patient_page/show_page/patient_info.css') }}">
 <link rel="stylesheet" href="{{ asset('css/backend/patient_page/show_page/patient_contact.css') }}">

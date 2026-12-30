@@ -34,6 +34,11 @@
 <link rel="stylesheet" href="{{ asset('css/backend/global_css/patient_info/patient_info_sections_media.css') }}">
 <link rel="stylesheet" href="{{ asset('css/backend/global_css/patient_info/patient_info_sections_records.css') }}">
 <link rel="stylesheet" href="{{ asset('css/backend/global_css/patient_info/patient_info_resp.css') }}">
+{{-- PATIENT CALL MODAL CSS --}}
+<link rel="stylesheet" href="{{ asset('css/backend/global_css/patient_call_modal/premium_call_layout.css') }}">
+<link rel="stylesheet" href="{{ asset('css/backend/global_css/patient_call_modal/premium_call_patient.css') }}">
+<link rel="stylesheet" href="{{ asset('css/backend/global_css/patient_call_modal/premium_call_actions.css') }}">
+<link rel="stylesheet" href="{{ asset('css/backend/global_css/patient_call_modal/premium_call_responsive.css') }}">
 <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet"
     integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">

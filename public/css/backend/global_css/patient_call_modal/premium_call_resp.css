@@ -1,0 +1,101 @@
+
+/* =========================================================
+   PREMIUM PATIENT CALL - RESPONSIVE
+========================================================= */
+
+@media (max-width: 575.98px) {
+
+    .premium-call-modal .premium-call-dialog {
+        width: auto;
+        max-width: none;
+
+        margin: 12px;
+    }
+
+    .premium-call-modal .premium-call-content {
+        border-radius: 13px;
+    }
+
+    .premium-call-header {
+        padding: 16px;
+        gap: 10px;
+    }
+
+    .premium-call-header-icon {
+        width: 40px;
+        height: 40px;
+        font-size: 15px;
+    }
+
+    .premium-call-header-text h5 {
+        font-size: 14px;
+    }
+
+    .premium-call-header-text p {
+        font-size: 10px;
+    }
+
+    .premium-call-body {
+        padding: 16px;
+    }
+
+    .premium-patient-card {
+        padding: 12px;
+        gap: 10px;
+    }
+
+    .premium-patient-avatar {
+        width: 42px;
+        height: 42px;
+        font-size: 17px;
+    }
+
+    .premium-patient-details h5 {
+        font-size: 13px;
+    }
+
+    .premium-patient-meta {
+        gap: 8px;
+    }
+
+    .premium-phone-display {
+        padding: 11px;
+    }
+
+    .premium-phone-display h4 {
+        font-size: 13px;
+    }
+
+    .premium-call-footer {
+        padding: 13px 16px;
+        gap: 7px;
+    }
+
+    .premium-call-cancel,
+    .premium-call-confirm {
+        min-height: 37px;
+        padding: 8px 10px;
+        font-size: 10px;
+    }
+}
+
+@media (max-width: 380px) {
+
+    .premium-call-footer {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .premium-call-cancel,
+    .premium-call-confirm {
+        width: 100%;
+    }
+
+    .premium-patient-status {
+        font-size: 14px;
+    }
+
+    .premium-phone-status {
+        font-size: 8px;
+    }
+}

@@ -1,0 +1,101 @@
+
+/* =========================================================
+   PREMIUM PATIENT CALL - ACTION BUTTONS
+========================================================= */
+
+/* Cancel */
+.premium-call-cancel {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+
+    min-height: 39px;
+    padding: 9px 15px;
+
+    color: #65746b;
+    background: #fff;
+
+    border: 1px solid #dfe8e2;
+    border-radius: 8px;
+
+    font-size: 11px;
+    font-weight: 650;
+
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.premium-call-cancel:hover {
+    color: #dc3545;
+    background: #fff5f5;
+    border-color: #f0c9cd;
+}
+
+/* WhatsApp */
+.premium-call-confirm {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    min-height: 39px;
+    padding: 9px 15px;
+
+    color: #fff !important;
+    background: linear-gradient(120deg, #198754, #20a568);
+
+    border: 1px solid #198754;
+    border-radius: 8px;
+
+    font-size: 11px;
+    font-weight: 700;
+
+    text-decoration: none !important;
+
+    box-shadow: 0 4px 10px rgba(25, 135, 84, 0.15);
+    transition: all 0.22s ease;
+}
+
+.premium-call-confirm:hover {
+    color: #fff !important;
+    background: #146c43;
+
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(25, 135, 84, 0.22);
+}
+
+.premium-call-confirm > .fa-whatsapp {
+    font-size: 16px;
+}
+
+.premium-call-confirm > .fa-arrow-right {
+    font-size: 10px;
+    margin-left: 2px;
+}
+
+/* Disabled State */
+.premium-call-confirm.disabled,
+.premium-call-confirm[aria-disabled="true"] {
+    opacity: 0.5;
+    pointer-events: none;
+    cursor: not-allowed;
+}
+
+/* Button Focus */
+.premium-call-cancel:focus,
+.premium-call-confirm:focus,
+.premium-call-close:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(25, 135, 84, 0.13);
+}
+
+/* Loading State */
+.premium-call-loading {
+    opacity: 0.7;
+    pointer-events: none;
+}
+
+.premium-call-loading .premium-patient-details h5::after {
+    content: " ...";
+}

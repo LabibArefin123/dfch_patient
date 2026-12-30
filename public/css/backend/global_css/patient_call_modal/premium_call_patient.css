@@ -1,0 +1,189 @@
+
+/* =========================================================
+   PREMIUM PATIENT CALL - PATIENT INFORMATION
+========================================================= */
+
+/* Patient Card */
+.premium-patient-card {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    padding: 16px;
+
+    background: linear-gradient(120deg, #f3faf5, #ffffff);
+    border: 1px solid #e1eee5;
+    border-radius: 12px;
+
+    margin-bottom: 22px;
+}
+
+/* Avatar */
+.premium-patient-avatar {
+    width: 49px;
+    height: 49px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    color: #198754;
+    background: #e2f3e9;
+
+    border: 1px solid #d1e9d9;
+    border-radius: 12px;
+
+    font-size: 20px;
+}
+
+/* Details */
+.premium-patient-details {
+    flex: 1;
+    min-width: 0;
+}
+
+.premium-patient-label {
+    display: block;
+    margin-bottom: 5px;
+
+    color: #8a9b90;
+    font-size: 9px;
+    font-weight: 750;
+    letter-spacing: 0.8px;
+}
+
+.premium-patient-details h5 {
+    margin: 0 0 8px;
+
+    color: #254a34;
+    font-size: 15px;
+    font-weight: 750;
+
+    overflow-wrap: anywhere;
+}
+
+.premium-patient-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.premium-patient-meta span {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+
+    color: #778a7d;
+    font-size: 10.5px;
+    font-weight: 600;
+}
+
+.premium-patient-meta i {
+    color: #198754;
+}
+
+/* Patient Status */
+.premium-patient-status {
+    align-self: flex-start;
+
+    color: #198754;
+    font-size: 17px;
+}
+
+/* Phone Section */
+.premium-phone-section {
+    margin-bottom: 18px;
+}
+
+.premium-phone-section > label {
+    display: block;
+    margin-bottom: 9px;
+
+    color: #617468;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.premium-phone-section > label i {
+    margin-right: 5px;
+    color: #198754;
+}
+
+/* Phone Display */
+.premium-phone-display {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+
+    padding: 13px;
+
+    background: #f8faf9;
+    border: 1px solid #e4ece7;
+    border-radius: 10px;
+}
+
+.premium-phone-icon {
+    width: 37px;
+    height: 37px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    color: #198754;
+    background: #e4f5eb;
+
+    border-radius: 9px;
+}
+
+.premium-phone-display h4 {
+    flex: 1;
+    min-width: 0;
+
+    margin: 0;
+
+    color: #294c36;
+    font-size: 15px;
+    font-weight: 750;
+
+    overflow-wrap: anywhere;
+}
+
+.premium-phone-status {
+    color: #198754;
+    font-size: 9px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.premium-phone-status i {
+    margin-right: 3px;
+}
+
+/* Notice */
+.premium-call-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+
+    padding: 11px 12px;
+
+    background: #f0f7ff;
+    border: 1px solid #dceafb;
+    border-radius: 8px;
+
+    color: #63809e;
+    font-size: 10.5px;
+    line-height: 1.6;
+}
+
+.premium-call-notice i {
+    margin-top: 2px;
+    color: #4285c5;
+    font-size: 13px;
+    flex-shrink: 0;
+}
