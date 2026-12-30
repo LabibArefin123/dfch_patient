@@ -3,81 +3,7 @@
 @section('title', 'Register Patient Information')
 
 @section('adminlte_css')
-    {{-- ========================= Date ========================= --}}
-    <link rel="stylesheet" href="{{ asset('css/backend/patient_page/create_page/patient_added_date.css') }}">
-    {{-- ========================= Variables ========================= --}}
-    <link rel="stylesheet" href="{{ asset('css/backend/patient_page/create_page/patient_variables.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/backend/patient_page/create_page/patient_form_variables.css') }}">
-
-    {{-- ========================= Header ========================= --}}
-    <link rel="stylesheet" href="{{ asset('css/backend/patient_page/create_page/patient_header.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/backend/patient_page/create_page/patient_form_section_header.css') }}">
-
-    {{-- ========================= Layout ========================= --}}
-    <link rel="stylesheet" href="{{ asset('css/backend/patient_page/create_page/patient_form_layout.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/backend/patient_page/create_page/patient_form_responsive.css') }}">
-
-    {{-- ========================= Form ========================= --}}
-    <link rel="stylesheet" href="{{ asset('css/backend/patient_page/create_page/patient_form_group.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/backend/patient_page/create_page/patient_form_inputs.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/backend/patient_page/create_page/patient_form_controls.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/backend/patient_page/create_page/patient_form_validation.css') }}">
-
-    {{-- ========================= Input Components ========================= --}}
-    <link rel="stylesheet" href="{{ asset('css/backend/patient_page/create_page/patient_input_group.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/backend/patient_page/create_page/patient_input_helpers.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/backend/patient_page/create_page/patient_input_states.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/backend/patient_page/create_page/patient_inputs_focus.css') }}">
-
-    {{-- ========================= Location ========================= --}}
-    <link rel="stylesheet" href="{{ asset('css/backend/patient_page/create_page/patient_form_location.css') }}">
-
-    {{-- ========================= Patient Cards ========================= --}}
-    <link rel="stylesheet" href="{{ asset('css/backend/patient_page/create_page/patient_card.css') }}">
-
-    {{-- ========================= Treatment ========================= --}}
-    <link rel="stylesheet" href="{{ asset('css/backend/patient_page/create_page/patient_treatment_preview_grid.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/backend/patient_page/create_page/patient_treatment_responsive.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/backend/patient_page/patient_treatment/treatment_layout.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/backend/patient_page/patient_treatment/treatment_card.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/backend/patient_page/patient_treatment/treatment_preview.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/backend/patient_page/patient_treatment/treatment_progress.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/backend/patient_page/patient_treatment/treatment_status.css') }}">
-
-    {{-- ========================= Investigation ========================= --}}
-    <link rel="stylesheet" href="{{ asset('css/backend/patient_page/patient_investigation/investigation_layout.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/backend/patient_page/patient_investigation/investigation_card.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/backend/patient_page/patient_investigation/investigation_progress.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/backend/patient_page/patient_investigation/investigation_preview.css') }}">
-    <link rel="stylesheet"
-        href="{{ asset('css/backend/patient_page/patient_investigation/investigation_animation.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/backend/patient_page/patient_investigation/investigation_status.css') }}">
-
-    {{-- ========================= Cancer ========================= --}}
-    <link rel="stylesheet" href="{{ asset('css/backend/patient_page/patient_cancer/cancer_layout.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/backend/patient_page/patient_cancer/cancer_card.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/backend/patient_page/patient_cancer/cancer_animation.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/backend/patient_page/patient_cancer/cancer_responsive.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/backend/patient_page/patient_cancer/cancer_progress.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/backend/patient_page/patient_cancer/cancer_status.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/backend/patient_page/patient_cancer/patient_cancer_form.css') }}">
-
-    {{-- ========================= Refer Documents ========================= --}}
-    <link rel="stylesheet" href="{{ asset('css/backend/patient_page/patient_refer/refer_layout.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/backend/patient_page/patient_refer/refer_card.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/backend/patient_page/patient_refer/refer_preview.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/backend/patient_page/patient_refer/refer_animation.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/backend/patient_page/patient_refer/refer_progress.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/backend/patient_page/patient_refer/refer_status.css') }}">
-
-    {{-- ========================= Progress ========================= --}}
-    <link rel="stylesheet" href="{{ asset('css/backend/patient_page/create_page/patient_progress_stepper.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/backend/patient_page/create_page/patient_progress_animate.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/backend/patient_page/create_page/patient_progress_responsive.css') }}">
-
-    {{-- ========================= Footer ========================= --}}
-    <link rel="stylesheet" href="{{ asset('css/backend/patient_page/create_page/patient_global_upload.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/backend/patient_page/create_page/patient_form_footer.css') }}">
+    @include('backend.asset_management.css_part.patient_page.create_page.create')
 @stop
 
 @section('content_header')
@@ -106,36 +32,16 @@
         {{-- Progress --}}
         @include('backend.patient_management.partial_pages.create_page.progress_part')
 
-        <form action="{{ route('patients.store') }}" method="POST" enctype="multipart/form-data"
-            id="patientCreateForm">
+        <form action="{{ route('patients.store') }}" method="POST" enctype="multipart/form-data" id="patientCreateForm">
             @csrf
             {{-- BASIC INFORMATION --}}
             @include('backend.patient_management.partial_pages.create_page.part_1')
             {{-- ADDRESS --}}
             @include('backend.patient_management.partial_pages.create_page.part_2')
             {{-- REGISTRATION --}}
-            <div class="patient-section-card">
-                <div class="section-header primary">
-                    <div class="section-icon">
-                        <i class="fas fa-calendar-check"></i>
-                    </div>
-
-                    <div class="section-content">
-                        <h3>Registration Summary</h3>
-                        <p class="mb-0">
-                            Live overview of patient registration, symptoms and clinical information.
-                        </p>
-                    </div>
-                </div>
-
-                <div class="section-body">
-                    @include('backend.patient_management.partial_pages.create_page.part_3_a')
-                    @include('backend.patient_management.partial_pages.create_page.part_3_b')
-                </div>
-            </div>
+            @include('backend.patient_management.partial_pages.create_page.part_3')
             {{-- MEDICAL --}}
             @include('backend.patient_management.partial_pages.create_page.part_4')
-
             {{-- Treatment Part --}}
             @include('backend.patient_management.partial_pages.create_page.part_5')
             {{-- Investigation Part --}}
@@ -144,108 +50,12 @@
             @include('backend.patient_management.partial_pages.create_page.part_8')
             @include('backend.patient_management.modals.index_page.patient_future_date_modal')
             {{-- Footer Actions --}}
-            <div class="patient-form-footer d-flex justify-content-end align-items-center">
-                <a href="{{ route('patients.index') }}" class="btn btn-light btn-lg mr-2">
-                    <i class="fas fa-times mr-2"></i>
-                    Cancel
-                </a>
-
-                <button type="submit" class="btn btn-primary btn-lg">
-                    <i class="fas fa-save mr-2"></i>
-                    Save Patient
-                </button>
-            </div>
+            @include('backend.patient_management.partial_pages.create_page.footer_part')
         </form>
     </div>
 @stop
 
 @section('js')
     <script src="https://cdn.ckeditor.com/ckeditor5/39.0.1/classic/ckeditor.js"></script>
-    {{-- TOGGLE ACTION PART START --}}
-    <script src="{{ asset('js/custom_backend/patient_management/create_page/toggle_action/patient_location_toggle.js') }}">
-    </script>
-    <script src="{{ asset('js/custom_backend/patient_management/create_page/toggle_action/patient_refer_toggle.js') }}">
-    </script>
-    <script
-        src="{{ asset('js/custom_backend/patient_management/create_page/toggle_action/patient_treatment_toggle.js') }}">
-    </script>
-    <script
-        src="{{ asset('js/custom_backend/patient_management/create_page/toggle_action/patient_investigation_toggle.js') }}">
-    </script>
-    <script
-        src="{{ asset('js/custom_backend/patient_management/create_page/toggle_action/patient_emergency_toggle.js') }}">
-    </script>
-    <script src="{{ asset('js/custom_backend/patient_management/create_page/toggle_action/patient_cancer_toggle.js') }}">
-    </script>
-    {{-- TOGGLE ACTION PART END --}}
-
-    {{-- ICON ACTION PART --}}
-    <script src="{{ asset('js/custom_backend/patient_management/create_page/icon_action/patient_icon_jump.js') }}">
-    </script>
-    <script src="{{ asset('js/custom_backend/patient_management/create_page/icon_action/progress_1_basic.js') }}"></script>
-    <script src="{{ asset('js/custom_backend/patient_management/create_page/icon_action/progress_2_address.js') }}">
-    </script>
-    <script src="{{ asset('js/custom_backend/patient_management/create_page/icon_action/progress_3_medical.js') }}">
-    </script>
-    <script src="{{ asset('js/custom_backend/patient_management/create_page/icon_action/progress_4_referral.js') }}">
-    </script>
-    <script src="{{ asset('js/custom_backend/patient_management/create_page/icon_action/progress_5_treatment.js') }}">
-    </script>
-    <script src="{{ asset('js/custom_backend/patient_management/create_page/icon_action/progress_6_investigate.js') }}">
-    </script>
-    <script src="{{ asset('js/custom_backend/patient_management/create_page/icon_action/progress_7_emergency.js') }}">
-    </script>
-    <script src="{{ asset('js/custom_backend/patient_management/create_page/icon_action/progress_8_cancer.js') }}">
-    </script>
-    <script src="{{ asset('js/custom_backend/patient_management/create_page/patient_added_date_format.js') }}"></script>
-    <script src="{{ asset('js/custom_backend/patient_management/create_page/patient_added_date_validate.js') }}"></script>
-
-    <script src="{{ asset('js/custom_backend/patient_management/create_page/patient_create_form.js') }}"></script>
-    <script src="{{ asset('js/custom_backend/patient_management/create_page/create_editor.js') }}"></script>
-
-    {{-- Patient Refer Image Preview JS Start --}}
-    <script src="{{ asset('js/custom_backend/patient_management/patient_referred/patient_refer_card.js') }}"></script>
-    <script src="{{ asset('js/custom_backend/patient_management/patient_referred/patient_refer_validation.js') }}">
-    </script>
-    <script src="{{ asset('js/custom_backend/patient_management/patient_referred/patient_refer_progress.js') }}"></script>
-    <script src="{{ asset('js/custom_backend/patient_management/patient_referred/patient_refer_preview.js') }}"></script>
-    <script src="{{ asset('js/custom_backend/patient_management/patient_referred/patient_refer_manager.js') }}"></script>
-    {{-- Patient Refer Image Preview JS End --}}
-
-    {{-- Patient Treament Preview JS Start --}}
-    <script src="{{ asset('js/custom_backend/patient_management/patient_treatment/patient_treatment_card.js') }}"></script>
-    <script src="{{ asset('js/custom_backend/patient_management/patient_treatment/patient_treatment_validation.js') }}">
-    </script>
-    <script src="{{ asset('js/custom_backend/patient_management/patient_treatment/patient_treatment_progress.js') }}">
-    </script>
-    <script src="{{ asset('js/custom_backend/patient_management/patient_treatment/patient_treatment_preview.js') }}">
-    </script>
-    <script src="{{ asset('js/custom_backend/patient_management/patient_treatment/patient_treatment_manager.js') }}">
-    </script>
-    {{-- Patient Treament Preview JS End --}}
-
-    {{-- Patient Investigation Preview JS Start --}}
-    <script src="{{ asset('js/custom_backend/patient_management/patient_investigation/patient_investigation_card.js') }}">
-    </script>
-    <script
-        src="{{ asset('js/custom_backend/patient_management/patient_investigation/patient_investigation_validation.js') }}">
-    </script>
-    <script
-        src="{{ asset('js/custom_backend/patient_management/patient_investigation/patient_investigation_progress.js') }}">
-    </script>
-    <script
-        src="{{ asset('js/custom_backend/patient_management/patient_investigation/patient_investigation_preview.js') }}">
-    </script>
-    <script
-        src="{{ asset('js/custom_backend/patient_management/patient_investigation/patient_investigation_manager.js') }}">
-    </script>
-    {{-- Patient Investigation Preview JS End --}}
-
-    {{-- Patient Cancer Preview JS Start --}}
-    <script src="{{ asset('js/custom_backend/patient_management/patient_cancer/patient_cancer_card.js') }}"></script>
-    <script src="{{ asset('js/custom_backend/patient_management/patient_cancer/patient_cancer_validation.js') }}"></script>
-    <script src="{{ asset('js/custom_backend/patient_management/patient_cancer/patient_cancer_progress.js') }}"></script>
-    <script src="{{ asset('js/custom_backend/patient_management/patient_cancer/patient_cancer_preview.js') }}"></script>
-    <script src="{{ asset('js/custom_backend/patient_management/patient_cancer/patient_cancer_manager.js') }}"></script>
-    {{-- Patient Cancer Preview JS End --}}
+    @include('backend.asset_management.js_part.patient_page.create_page.create')
 @stop
