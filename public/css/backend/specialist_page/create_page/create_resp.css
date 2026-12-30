@@ -1,0 +1,82 @@
+/* =========================================================
+   SPECIALIST CREATE - RESPONSIVE
+========================================================= */
+
+@media (max-width: 991.98px) {
+    .specialist-create-photo-card {
+        margin-top: 5px;
+    }
+    .specialist-photo-preview-area {
+        min-height: 250px;
+    }
+    .specialist-photo-preview-area img {
+        height: 220px;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .specialist-create-header {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 18px;
+    }
+    .specialist-create-heading h1 {
+        font-size: 19px;
+    }
+    .specialist-create-heading p {
+        font-size: 10px;
+        line-height: 1.6;
+    }
+    .create-heading-icon {
+        width: 47px;
+        height: 47px;
+        font-size: 20px;
+    }
+    .create-back-btn {
+        width: 100%;
+    }
+    .specialist-form-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+    .specialist-create-form-body {
+        padding: 17px;
+    }
+    .specialist-create-footer {
+        align-items: stretch;
+        flex-direction: column;
+    }
+    .form-footer-actions {
+        width: 100%;
+    }
+    .form-footer-actions > * {
+        flex: 1;
+    }
+}
+
+@media (max-width: 480px) {
+    .specialist-create-heading {
+        gap: 10px;
+    }
+    .specialist-create-heading h1 {
+        font-size: 17px;
+    }
+    .form-heading-content h3 {
+        font-size: 13px;
+    }
+    .specialist-photo-body {
+        padding: 14px;
+    }
+    .specialist-photo-preview-area img {
+        height: 210px;
+    }
+    .specialist-form-group {
+        margin-bottom: 16px;
+    }
+    .form-footer-actions {
+        flex-direction: column;
+    }
+    .form-footer-actions > * {
+        width: 100%;
+    }
+}

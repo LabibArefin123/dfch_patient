@@ -1,0 +1,82 @@
+/* =========================================================
+   SPECIALIST CREATE - FOOTER
+========================================================= */
+
+.specialist-create-footer-card {
+    margin-top: 4px;
+    overflow: hidden;
+    border: 1px solid #e5ebf2 !important;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(25, 45, 70, 0.04) !important;
+}
+
+.specialist-create-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 16px 21px;
+    background: #fff;
+}
+
+.form-footer-info {
+    color: #8995a5;
+    font-size: 10px;
+}
+
+.form-footer-info i {
+    margin-right: 5px;
+    color: #3978c7;
+}
+
+.form-footer-actions {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.specialist-cancel-btn,
+.specialist-submit-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 38px;
+    padding: 9px 17px;
+    font-size: 11px;
+    font-weight: 700;
+    text-decoration: none !important;
+    border: 0;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.specialist-cancel-btn {
+    color: #64748b !important;
+    background: #eef1f5;
+}
+
+.specialist-cancel-btn:hover {
+    color: #35455a !important;
+    background: #e1e6ed;
+}
+
+.specialist-submit-btn {
+    color: #fff;
+    background: linear-gradient(135deg, #239b69, #16794f);
+    box-shadow: 0 3px 9px rgba(27, 132, 85, 0.15);
+}
+
+.specialist-submit-btn:hover {
+    color: #fff;
+    background: linear-gradient(135deg, #168456, #116541);
+    box-shadow: 0 5px 13px rgba(27, 132, 85, 0.2);
+    transform: translateY(-1px);
+}
+
+.specialist-submit-btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+    transform: none;
+}

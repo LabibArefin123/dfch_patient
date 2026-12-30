@@ -1,0 +1,253 @@
+/* =========================================================
+   SPECIALIST EDIT - PROFILE SIDEBAR
+========================================================= */
+
+.specialist-edit-profile-card {
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid #e5ebf2 !important;
+    border-radius: 12px;
+    box-shadow: 0 4px 18px rgba(25, 45, 70, 0.05) !important;
+}
+
+.edit-profile-banner {
+    position: relative;
+    height: 100px;
+    padding: 17px;
+    background: linear-gradient(120deg, #254b70, #3978a5);
+}
+
+.edit-profile-banner span {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.edit-profile-banner i {
+    margin-right: 5px;
+}
+
+.specialist-edit-profile-body {
+    min-width: 0;
+    padding: 0 20px 22px !important;
+}
+
+.edit-profile-photo-wrapper {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    margin-top: -58px;
+}
+
+.edit-profile-photo {
+    display: block;
+    width: 168px;
+    max-width: 100%;
+    height: 210px;
+    box-sizing: border-box;
+    padding: 6px;
+    object-fit: contain;
+    object-position: center;
+    background: #fff;
+    border: 1px solid #e5ebf2;
+    border-radius: 11px;
+    box-shadow: 0 5px 17px rgba(25, 45, 70, 0.12);
+}
+
+.edit-profile-identity {
+    position: relative;
+    z-index: 1;
+    margin-top: 17px;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.edit-profile-identity h2 {
+    margin: 0 0 6px;
+    color: #29394e;
+    font-size: 18px;
+    font-weight: 750;
+    line-height: 1.4;
+}
+
+.edit-profile-identity p {
+    margin: 0 0 11px;
+    color: #8290a1;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.edit-degree-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    max-width: 100%;
+    padding: 7px 11px;
+    color: #3978c7;
+    font-size: 10px;
+    font-weight: 650;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+    background: #edf4ff;
+    border-radius: 6px;
+}
+
+.edit-profile-divider {
+    width: 100%;
+    height: 1px;
+    margin: 21px 0;
+    background: #edf0f4;
+}
+
+.edit-profile-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+}
+
+.edit-profile-meta > div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-width: 0;
+}
+
+.edit-profile-meta span {
+    color: #8995a5;
+    font-size: 10px;
+}
+
+.edit-profile-meta span i {
+    margin-right: 5px;
+    color: #7291b9;
+}
+
+.edit-profile-meta strong {
+    color: #35455a;
+    font-size: 11px;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.edit-profile-meta .edit-active-status {
+    color: #188655;
+}
+
+.edit-profile-meta .edit-inactive-status {
+    color: #d34c59;
+}
+
+.edit-photo-upload-section {
+    min-width: 0;
+    padding-top: 20px;
+    margin-top: 20px;
+    border-top: 1px solid #edf0f4;
+}
+
+.edit-photo-upload-section label {
+    display: block;
+    margin-bottom: 9px;
+    color: #526176;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.edit-photo-upload-section label i {
+    margin-right: 5px;
+    color: #3978c7;
+}
+
+.edit-photo-upload-section input[type="file"] {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 42px;
+    padding: 6px;
+    color: #64748b;
+    font-size: 11px;
+    line-height: 1.5;
+    background: #fbfcfe;
+    border: 1px solid #e2e8f0;
+    border-radius: 7px;
+    box-shadow: none;
+}
+
+.edit-photo-upload-section input[type="file"]::file-selector-button {
+    padding: 7px 10px;
+    margin: 0 10px 0 0;
+    color: #3978c7;
+    font-size: 10px;
+    font-weight: 700;
+    background: #edf4ff;
+    border: 0;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.edit-photo-upload-section input[type="file"]::file-selector-button:hover {
+    background: #dceaff;
+}
+
+.edit-photo-upload-section input[type="file"]:focus {
+    border-color: #75a4df;
+    outline: 0;
+    box-shadow: 0 0 0 3px rgba(57, 120, 199, 0.09);
+}
+
+.edit-photo-upload-section .invalid-feedback {
+    font-size: 10px;
+}
+
+.edit-photo-upload-section small {
+    display: block;
+    margin-top: 8px;
+    color: #929dad;
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+.edit-photo-upload-section small i {
+    color: #3978c7;
+}
+
+.edit-profile-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    width: 100%;
+    padding: 15px;
+    margin-top: 15px;
+    background: #fffaf0;
+    border: 1px solid #f5e9ca;
+    border-radius: 9px;
+}
+
+.edit-profile-note > i {
+    flex-shrink: 0;
+    margin-top: 2px;
+    color: #d69b36;
+    font-size: 16px;
+}
+
+.edit-profile-note strong {
+    color: #80632c;
+    font-size: 11px;
+}
+
+.edit-profile-note p {
+    margin: 5px 0 0;
+    color: #927d55;
+    font-size: 10px;
+    line-height: 1.6;
+}

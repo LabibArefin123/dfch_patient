@@ -1,0 +1,181 @@
+
+/* =========================================================
+   SPECIALIST CREATE - FORM
+========================================================= */
+
+.specialist-create-form-card {
+    overflow: hidden;
+    border: 1px solid #e5ebf2 !important;
+    border-radius: 12px;
+    box-shadow: 0 4px 18px rgba(25,45,70,.05) !important;
+}
+
+.specialist-form-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 18px 21px;
+    background: #fff;
+    border-bottom: 1px solid #edf0f4;
+}
+
+.form-heading-content {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.form-heading-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+    color: #3978c7;
+    font-size: 18px;
+    background: #edf4ff;
+    border-radius: 9px;
+}
+
+.form-heading-content h3 {
+    margin: 0 0 4px;
+    color: #2d3d52;
+    font-size: 15px;
+    font-weight: 750;
+}
+
+.form-heading-content p {
+    margin: 0;
+    color: #929dad;
+    font-size: 10px;
+}
+
+.required-field-note {
+    color: #8995a5;
+    font-size: 10px;
+}
+
+.required-field-note span {
+    color: #dc3545;
+    font-weight: 700;
+}
+
+.specialist-create-form-body {
+    padding: 23px;
+}
+
+.specialist-form-section-title {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 20px;
+    color: #35455a;
+    font-size: 12px;
+    font-weight: 750;
+}
+
+.specialist-form-section-title i {
+    color: #3978c7;
+    font-size: 14px;
+}
+
+.specialist-form-group {
+    margin-bottom: 20px;
+}
+
+.specialist-form-group label {
+    display: block;
+    margin-bottom: 9px;
+    color: #526176;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.specialist-input-wrapper {
+    position: relative;
+}
+
+.specialist-input-wrapper > i {
+    position: absolute;
+    top: 50%;
+    left: 13px;
+    z-index: 2;
+    color: #92a0b2;
+    font-size: 12px;
+    pointer-events: none;
+    transform: translateY(-50%);
+}
+
+.specialist-input-wrapper .form-control {
+    height: 43px;
+    padding: 9px 13px 9px 37px;
+    color: #35455a;
+    font-size: 12px;
+    background-color: #fbfcfe;
+    border: 1px solid #e2e8f0;
+    border-radius: 7px;
+    box-shadow: none;
+    transition: all .2s ease;
+}
+
+.specialist-input-wrapper .form-control:focus {
+    background: #fff;
+    border-color: #75a4df;
+    box-shadow: 0 0 0 3px rgba(57,120,199,.09);
+}
+
+.specialist-input-wrapper .form-control::placeholder,
+.specialist-biography-input::placeholder {
+    color: #a8b1be;
+    font-size: 11px;
+}
+
+.specialist-input-wrapper select.form-control {
+    cursor: pointer;
+}
+
+.specialist-form-group .is-invalid {
+    border-color: #dc3545;
+}
+
+.specialist-form-group .invalid-feedback {
+    font-size: 10px;
+}
+
+.specialist-form-divider {
+    height: 1px;
+    margin: 8px 0 23px;
+    background: #edf0f4;
+}
+
+.specialist-biography-input {
+    min-height: 190px;
+    padding: 13px 15px;
+    color: #35455a;
+    font-size: 12px;
+    line-height: 1.7;
+    background: #fbfcfe;
+    border: 1px solid #e2e8f0;
+    border-radius: 7px;
+    resize: vertical;
+    box-shadow: none !important;
+}
+
+.specialist-biography-input:focus {
+    background: #fff;
+    border-color: #75a4df;
+}
+
+.specialist-input-help {
+    display: block;
+    margin-top: 8px;
+    color: #98a3b2;
+    font-size: 10px;
+}
+
+.specialist-input-help i {
+    margin-right: 4px;
+    color: #3978c7;
+}

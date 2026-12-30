@@ -1,0 +1,134 @@
+
+/* =========================================================
+   SPECIALIST CREATE - PHOTO UPLOAD
+========================================================= */
+
+.specialist-create-photo-card {
+    overflow: hidden;
+    border: 1px solid #e5ebf2 !important;
+    border-radius: 12px;
+    box-shadow: 0 4px 18px rgba(25,45,70,.05) !important;
+}
+
+.specialist-photo-header {
+    padding: 18px;
+    background: #fff;
+    border-bottom: 1px solid #edf0f4;
+}
+
+.specialist-photo-header h3 {
+    margin: 0 0 5px;
+    color: #2d3d52;
+    font-size: 14px;
+    font-weight: 750;
+}
+
+.specialist-photo-header h3 i {
+    margin-right: 7px;
+    color: #3978c7;
+}
+
+.specialist-photo-header p {
+    margin: 0;
+    color: #929dad;
+    font-size: 10px;
+}
+
+.specialist-photo-body {
+    padding: 19px;
+}
+
+.specialist-photo-preview-area {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 280px;
+    padding: 15px;
+    overflow: hidden;
+    background: #f7f9fc;
+    border: 1px dashed #cbd6e3;
+    border-radius: 10px;
+}
+
+.specialist-photo-preview-area img {
+    width: 100%;
+    height: 245px;
+    object-fit: contain;
+    background: #fff;
+    border: 1px solid #e5ebf2;
+    border-radius: 7px;
+}
+
+.photo-preview-label {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    padding: 6px 9px;
+    color: #3978c7;
+    font-size: 9px;
+    font-weight: 700;
+    background: #edf4ff;
+    border-radius: 5px;
+}
+
+.specialist-photo-upload {
+    margin-top: 20px;
+}
+
+.specialist-photo-upload label {
+    display: block;
+    margin-bottom: 9px;
+    color: #526176;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.specialist-photo-upload label i {
+    margin-right: 5px;
+    color: #3978c7;
+}
+
+.specialist-photo-upload input[type="file"] {
+    width: 100%;
+    min-width: 0;
+    padding: 8px;
+    color: #64748b;
+    font-size: 10px;
+    background: #fbfcfe;
+    border: 1px solid #e2e8f0;
+    border-radius: 7px;
+}
+
+.specialist-photo-upload small {
+    display: block;
+    margin-top: 8px;
+    color: #929dad;
+    font-size: 9px;
+    line-height: 1.6;
+}
+
+.specialist-photo-upload small i {
+    color: #3978c7;
+}
+
+.specialist-photo-tips {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    margin-top: 22px;
+    padding: 15px;
+    background: #f8fafc;
+    border: 1px solid #edf0f4;
+    border-radius: 8px;
+}
+
+.specialist-photo-tips div {
+    color: #718096;
+    font-size: 10px;
+}
+
+.specialist-photo-tips i {
+    margin-right: 7px;
+    color: #229b69;
+}

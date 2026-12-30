@@ -1,0 +1,71 @@
+/* =========================================================
+   SPECIALIST EDIT - HEADER
+========================================================= */
+
+.specialist-edit-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 22px 25px;
+    margin-bottom: 22px;
+    background: linear-gradient(120deg, #fff, #f7faff);
+    border: 1px solid #e5ebf2;
+    border-radius: 13px;
+    box-shadow: 0 4px 16px rgba(25, 45, 70, 0.045);
+}
+
+.specialist-edit-heading {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.edit-heading-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 55px;
+    height: 55px;
+    flex-shrink: 0;
+    color: #fff;
+    font-size: 23px;
+    background: linear-gradient(135deg, #3978c7, #24558e);
+    border-radius: 12px;
+    box-shadow: 0 5px 12px rgba(57, 120, 199, 0.18);
+}
+
+.specialist-edit-heading h1 {
+    margin: 0 0 5px;
+    color: #26374c;
+    font-size: 22px;
+    font-weight: 750;
+}
+
+.specialist-edit-heading p {
+    margin: 0;
+    color: #8793a3;
+    font-size: 12px;
+}
+
+.edit-back-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 16px;
+    color: #526176 !important;
+    font-size: 12px;
+    font-weight: 650;
+    text-decoration: none !important;
+    background: #eef1f5;
+    border: 1px solid #e1e6ed;
+    border-radius: 7px;
+    transition: all 0.25s ease;
+}
+
+.edit-back-btn:hover {
+    color: #29394e !important;
+    background: #e2e7ee;
+    transform: translateY(-2px);
+}

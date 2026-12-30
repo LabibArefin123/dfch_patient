@@ -2,165 +2,330 @@
 
 @section('title', 'Specialists Information')
 
-@section('content_header')
-    <div class="d-flex justify-content-between align-items-center">
-        <h1>
-            <i class="fas fa-user-md text-danger"></i>
-            Specialist List
-        </h1>
-        <div class="d-flex gap-2">
-            <a href="{{ route('specialists.create') }}" class="btn btn-success">
-                <i class="fas fa-plus-circle"></i>
-                Add Specialist
-            </a>
-           
-        </div>
-    </div>
+@section('adminlte_css')
+    <link rel="stylesheet" href="{{ asset('css/backend/specialist_page/index_page/index_header.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/backend/specialist_page/index_page/index_summary.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/backend/specialist_page/index_page/index_table.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/backend/specialist_page/index_page/index_actions.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/backend/specialist_page/index_page/index_resp.css') }}">
 @stop
 
 @section('content')
-    <link rel="stylesheet" href="{{ asset('css/backend/specialist_card/index_page/index_action.css') }}">
-    <div class="card card-outline card-primary shadow">
-        <div class="card-header">
-            <h3 class="card-title">
-                <i class="fas fa-stethoscope"></i>
-                Hospital Specialists
-            </h3>
 
-            <div class="card-tools">
-                <span class="badge badge-primary">
-                    Total : {{ $specialists->total() }}
-                </span>
+    {{-- Page Header --}}
+    <div class="specialist-page-header">
+        <div class="specialist-header-content">
+            <div class="specialist-header-icon">
+                <i class="fas fa-user-md"></i>
+            </div>
+
+            <div>
+                <h1>Specialist Management</h1>
+                <p>Manage hospital specialists, professional profiles and information.</p>
             </div>
         </div>
 
-        <div class="card-body table-responsive">
-            <table class="table table-hover table-bordered text-nowrap" id="dataTables">
-                <thead class="bg-primary text-center">
-                    <tr>
-                        <th width="60">SL</th>
-                        <th width="110">Photo</th>
-                        <th>Name</th>
-                        <th>Designation</th>
-                        <th>Degree</th>
-                        <th width="80">Position</th>
-                        <th width="90">Status</th>
-                        <th width="200">Action</th>
-                    </tr>
-                </thead>
-
-                <tbody>
-                    @forelse($specialists as $specialist)
-                        @php
-                            $filePath = null;
-                            foreach (['jpg', 'jpeg', 'png', 'webp'] as $ext) {
-                                $path = public_path(
-                                    'uploads/images/welcome_page/doctors/' . $specialist->photo . '.' . $ext,
-                                );
-                                if (file_exists($path)) {
-                                    $filePath = asset(
-                                        'uploads/images/welcome_page/doctors/' . $specialist->photo . '.' . $ext,
-                                    );
-                                    break;
-                                }
-                            }
-                        @endphp
-
-                        <tr>
-                            <td class="text-center align-middle">
-                                {{ $loop->iteration }}
-                            </td>
-                            <td class="text-center align-middle">
-                                @php
-                                    $image = asset('uploads/images/welcome_page/doctors/' . $specialist->photo);
-                                @endphp
-                                <img src="{{ $image }}" alt="{{ $specialist->name }}" class="img-thumbnail zoomable"
-                                    style="width:80px;height:80px;object-fit:contain;cursor:pointer;" data-bs-toggle="modal"
-                                    data-bs-target="#imageZoomModal" data-bs-img-src="{{ $image }}">
-                            </td>
-
-                            <td class="align-middle">
-                                <strong>{{ $specialist->name }}</strong>
-                            </td>
-
-                            <td class="align-middle">
-                                {{ $specialist->designation }}
-                            </td>
-
-                            <td class="align-middle">
-                                {{ $specialist->degree }}
-                            </td>
-
-                            <td class="text-center align-middle">
-                                <span class="badge badge-info">
-                                    {{ $specialist->position }}
-                                </span>
-                            </td>
-
-                            <td class="text-center align-middle">
-                                @if ($specialist->is_active)
-                                    <span class="badge badge-success">
-                                        Active
-                                    </span>
-                                @else
-                                    <span class="badge badge-secondary">
-                                        Inactive
-                                    </span>
-                                @endif
-                            </td>
-
-                            <td class="text-center align-middle">
-                                <div class="specialist-action-grid">
-
-                                    {{-- View Profile --}}
-                                    <a href="{{ route('specialists.show', $specialist->id) }}"
-                                        class="specialist-action-btn btn-profile" title="View Specialist Profile">
-                                        <i class="fas fa-user-md"></i>
-                                        <span>Profile</span>
-                                    </a>
-
-                                    {{-- View Card --}}
-                                    <a href="{{ route('specialist-cards.show', $specialist->id) }}"
-                                        class="specialist-action-btn btn-card" title="View Specialist Card">
-                                        <i class="fas fa-id-card"></i>
-                                        <span>Card</span>
-                                    </a>
-
-                                    {{-- Edit --}}
-                                    <a href="{{ route('specialists.edit', $specialist->id) }}"
-                                        class="specialist-action-btn btn-edit" title="Edit Specialist Information">
-                                        <i class="fas fa-edit"></i>
-                                        <span>Edit</span>
-                                    </a>
-
-                                    {{-- Delete --}}
-                                    <form action="{{ route('specialists.destroy', $specialist->id) }}" method="POST"
-                                        class="specialist-action-form">
-                                        @csrf
-                                        @method('DELETE')
-
-                                        <button type="button" class="specialist-action-btn btn-delete"
-                                            title="Delete Specialist"
-                                            onclick="triggerDeleteModal('{{ route('specialists.destroy', $specialist->id) }}')">
-                                            <i class="fas fa-trash-alt"></i>
-                                            <span>Delete</span>
-                                        </button>
-                                    </form>
-
-                                </div>
-                            </td>
-                        </tr>
-                    @empty
-                        <tr>
-                            <td colspan="8" class="text-center text-muted py-5">
-                                <i class="fas fa-user-md fa-3x mb-3"></i>
-                                <br>
-                                No Specialists Found.
-                            </td>
-                        </tr>
-                    @endforelse
-                </tbody>
-            </table>
+        <div class="specialist-header-actions">
+            <a href="{{ route('specialists.create') }}" class="specialist-add-btn">
+                <i class="fas fa-plus"></i>
+                <span>Add Specialist</span>
+            </a>
         </div>
     </div>
+
+    {{-- Summary Section --}}
+    <div class="specialist-summary-grid">
+
+        <div class="specialist-summary-card total-card">
+            <div class="summary-card-content">
+                <span class="summary-label">Total Specialists</span>
+                <h3>{{ $specialists->total() }}</h3>
+                <span class="summary-description">Registered specialists</span>
+            </div>
+
+            <div class="summary-icon">
+                <i class="fas fa-user-md"></i>
+            </div>
+        </div>
+
+        <div class="specialist-summary-card active-card">
+            <div class="summary-card-content">
+                <span class="summary-label">Active Specialists</span>
+                <h3>{{ $specialists->where('is_active', true)->count() }}</h3>
+                <span class="summary-description">Currently active</span>
+            </div>
+
+            <div class="summary-icon">
+                <i class="fas fa-user-check"></i>
+            </div>
+        </div>
+
+        <div class="specialist-summary-card inactive-card">
+            <div class="summary-card-content">
+                <span class="summary-label">Inactive Specialists</span>
+                <h3>{{ $specialists->where('is_active', false)->count() }}</h3>
+                <span class="summary-description">Currently inactive</span>
+            </div>
+
+            <div class="summary-icon">
+                <i class="fas fa-user-clock"></i>
+            </div>
+        </div>
+
+    </div>
+
+    {{-- Specialist Table Card --}}
+    <div class="card specialist-table-card">
+
+        <div class="card-header specialist-table-header">
+
+            <div class="specialist-table-heading">
+                <div class="table-heading-icon">
+                    <i class="fas fa-stethoscope"></i>
+                </div>
+
+                <div>
+                    <h3>Hospital Specialists</h3>
+                    <p>View and manage registered medical professionals.</p>
+                </div>
+            </div>
+
+            <div class="specialist-table-count">
+                <i class="fas fa-users"></i>
+                <span>{{ $specialists->total() }} Specialists</span>
+            </div>
+
+        </div>
+
+        <div class="card-body specialist-table-body">
+
+            <div class="table-responsive">
+
+                <table class="table specialist-table text-nowrap" id="dataTables">
+
+                    <thead>
+                        <tr>
+                            <th class="text-center">SL</th>
+                            <th class="text-center">Photo</th>
+                            <th>Specialist Information</th>
+                            <th>Designation</th>
+                            <th>Academic Degree</th>
+                            <th class="text-center">Position</th>
+                            <th class="text-center">Status</th>
+                            <th class="text-center">Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        @forelse($specialists as $specialist)
+                            @php
+                                $photoPath = null;
+
+                                if ($specialist->photo) {
+                                    foreach (['jpg', 'jpeg', 'png', 'webp'] as $ext) {
+                                        $path = public_path(
+                                            'uploads/images/welcome_page/doctors/' . $specialist->photo . '.' . $ext,
+                                        );
+
+                                        if (file_exists($path)) {
+                                            $photoPath = asset(
+                                                'uploads/images/welcome_page/doctors/' .
+                                                    $specialist->photo .
+                                                    '.' .
+                                                    $ext,
+                                            );
+
+                                            break;
+                                        }
+                                    }
+
+                                    if (!$photoPath) {
+                                        $directPath = public_path(
+                                            'uploads/images/welcome_page/doctors/' . $specialist->photo,
+                                        );
+
+                                        if (file_exists($directPath)) {
+                                            $photoPath = asset(
+                                                'uploads/images/welcome_page/doctors/' . $specialist->photo,
+                                            );
+                                        }
+                                    }
+                                }
+
+                                $image = $photoPath ?: asset('uploads/images/default.jpg');
+                            @endphp
+
+                            <tr>
+
+                                {{-- Serial --}}
+                                <td class="text-center specialist-serial">
+                                    {{ $loop->iteration}}
+                                </td>
+
+                                {{-- Photo --}}
+                                <td class="text-center">
+                                    <div class="specialist-photo-wrapper">
+
+                                        <img src="{{ $image }}" alt="{{ $specialist->name }}"
+                                            class="specialist-photo zoomable" loading="lazy" data-bs-toggle="modal"
+                                            data-bs-target="#imageZoomModal" data-bs-img-src="{{ $image }}">
+
+                                    </div>
+                                </td>
+
+                                {{-- Name --}}
+                                <td>
+                                    <div class="specialist-info">
+
+                                        <span class="specialist-name">
+                                            {{ $specialist->name }}
+                                        </span>
+
+                                        <span class="specialist-subtitle">
+                                            <i class="fas fa-user-md"></i>
+                                            Medical Specialist
+                                        </span>
+
+                                    </div>
+                                </td>
+
+                                {{-- Designation --}}
+                                <td>
+                                    <span class="specialist-designation">
+                                        {{ $specialist->designation ?: 'Not specified' }}
+                                    </span>
+                                </td>
+
+                                {{-- Degree --}}
+                                <td>
+                                    <span class="specialist-degree">
+                                        <i class="fas fa-graduation-cap"></i>
+                                        {{ $specialist->degree ?: 'Not specified' }}
+                                    </span>
+                                </td>
+
+                                {{-- Position --}}
+                                <td class="text-center">
+                                    <span class="specialist-position">
+                                        {{ $specialist->position ?? 'N/A' }}
+                                    </span>
+                                </td>
+
+                                {{-- Status --}}
+                                <td class="text-center">
+
+                                    @if ($specialist->is_active)
+                                        <span class="specialist-status active">
+                                            <span class="status-indicator"></span>
+                                            Active
+                                        </span>
+                                    @else
+                                        <span class="specialist-status inactive">
+                                            <span class="status-indicator"></span>
+                                            Inactive
+                                        </span>
+                                    @endif
+
+                                </td>
+
+                                {{-- Actions --}}
+                                <td class="text-center">
+
+                                    <div class="specialist-action-grid">
+
+                                        <a href="{{ route('specialists.show', $specialist->id) }}"
+                                            class="specialist-action-btn btn-profile" title="View Specialist Profile">
+
+                                            <i class="fas fa-user-md"></i>
+                                            <span>Profile</span>
+
+                                        </a>
+
+                                        <a href="{{ route('specialist-cards.show', $specialist->id) }}"
+                                            class="specialist-action-btn btn-card" title="View Specialist Card">
+
+                                            <i class="fas fa-id-card"></i>
+                                            <span>Card</span>
+
+                                        </a>
+
+                                        <a href="{{ route('specialists.edit', $specialist->id) }}"
+                                            class="specialist-action-btn btn-edit" title="Edit Specialist">
+
+                                            <i class="fas fa-edit"></i>
+                                            <span>Edit</span>
+
+                                        </a>
+
+                                        <form action="{{ route('specialists.destroy', $specialist->id) }}" method="POST"
+                                            class="specialist-action-form">
+
+                                            @csrf
+                                            @method('DELETE')
+
+                                            <button type="button" class="specialist-action-btn btn-delete"
+                                                title="Delete Specialist"
+                                                onclick="triggerDeleteModal('{{ route('specialists.destroy', $specialist->id) }}')">
+
+                                                <i class="fas fa-trash-alt"></i>
+                                                <span>Delete</span>
+
+                                            </button>
+
+                                        </form>
+
+                                    </div>
+
+                                </td>
+
+                            </tr>
+
+                        @empty
+
+                            <tr>
+                                <td colspan="8">
+
+                                    <div class="specialist-empty-state">
+
+                                        <div class="empty-state-icon">
+                                            <i class="fas fa-user-md"></i>
+                                        </div>
+
+                                        <h4>No Specialists Found</h4>
+
+                                        <p>
+                                            There are currently no registered specialists.
+                                            Add a specialist to get started.
+                                        </p>
+
+                                        <a href="{{ route('specialists.create') }}" class="specialist-add-btn">
+
+                                            <i class="fas fa-plus"></i>
+                                            Add Specialist
+
+                                        </a>
+
+                                    </div>
+
+                                </td>
+                            </tr>
+                        @endforelse
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+        @if ($specialists->hasPages())
+            <div class="card-footer specialist-table-footer">
+                {{ $specialists->links() }}
+            </div>
+        @endif
+
+    </div>
+
 @stop

@@ -1,0 +1,226 @@
+
+/* =========================================================
+   SPECIALIST SHOW - PROFILE SIDEBAR
+========================================================= */
+
+.specialist-profile-card {
+    overflow: hidden;
+    border: 1px solid #e5ebf2 !important;
+    border-radius: 13px;
+    box-shadow: 0 4px 18px rgba(25, 45, 70, .05) !important;
+}
+
+.specialist-profile-banner {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    height: 105px;
+    padding: 18px;
+    overflow: hidden;
+    background: linear-gradient(120deg, #254b70, #3978a5);
+}
+
+.profile-banner-decoration {
+    position: absolute;
+    top: -65px;
+    right: -30px;
+    width: 190px;
+    height: 190px;
+    border: 1px solid rgba(255,255,255,.13);
+    border-radius: 50%;
+}
+
+.profile-banner-decoration::after {
+    position: absolute;
+    top: 28px;
+    left: 28px;
+    width: 130px;
+    height: 130px;
+    content: "";
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 50%;
+}
+
+.profile-banner-label {
+    position: relative;
+    z-index: 1;
+    color: rgba(255,255,255,.85);
+    font-size: 10px;
+    font-weight: 650;
+    letter-spacing: .5px;
+    text-transform: uppercase;
+}
+
+.profile-banner-label i {
+    margin-right: 5px;
+}
+
+.specialist-profile-body {
+    padding: 0 22px 23px;
+}
+
+.specialist-profile-photo-wrapper {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    margin-top: -75px;
+}
+
+.specialist-profile-photo {
+    width: 190px;
+    height: 235px;
+    padding: 7px;
+    object-fit: contain;
+    cursor: pointer;
+    background: #fff;
+    border: 1px solid #e5ebf2;
+    border-radius: 12px;
+    box-shadow: 0 5px 17px rgba(25, 45, 70, .12);
+    transition: all .25s ease;
+}
+
+.specialist-profile-photo:hover {
+    border-color: #3978c7;
+    box-shadow: 0 7px 20px rgba(57, 120, 199, .17);
+}
+
+.specialist-profile-identity {
+    margin-top: 17px;
+    text-align: center;
+}
+
+.specialist-profile-identity h2 {
+    margin-bottom: 7px;
+    color: #29394e;
+    font-size: 19px;
+    font-weight: 750;
+    line-height: 1.4;
+}
+
+.specialist-profile-identity p {
+    margin-bottom: 12px;
+    color: #7c899a;
+    font-size: 12px;
+}
+
+.specialist-degree-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 12px;
+    color: #3978c7;
+    font-size: 11px;
+    font-weight: 650;
+    background: #edf4ff;
+    border-radius: 6px;
+}
+
+.specialist-profile-divider {
+    height: 1px;
+    margin: 23px 0;
+    background: #edf0f4;
+}
+
+.specialist-profile-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 19px;
+}
+
+.profile-meta-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.profile-meta-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 37px;
+    height: 37px;
+    flex-shrink: 0;
+    font-size: 14px;
+    border-radius: 9px;
+}
+
+.position-icon {
+    color: #3978c7;
+    background: #edf4ff;
+}
+
+.status-icon {
+    color: #219b69;
+    background: #eaf8f1;
+}
+
+.id-icon {
+    color: #8562b3;
+    background: #f3eef9;
+}
+
+.profile-meta-item > div:last-child {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.profile-meta-item span {
+    color: #929dad;
+    font-size: 10px;
+}
+
+.profile-meta-item strong {
+    color: #34445a;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.profile-meta-item strong.profile-active-status,
+.profile-meta-item strong.profile-inactive-status {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.profile-active-status {
+    color: #188655 !important;
+}
+
+.profile-inactive-status {
+    color: #d34c59 !important;
+}
+
+.profile-active-status span,
+.profile-inactive-status span {
+    width: 7px;
+    height: 7px;
+    background: currentColor;
+    border-radius: 50%;
+}
+
+.specialist-card-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    margin-top: 24px;
+    padding: 11px;
+    color: #3978c7 !important;
+    font-size: 11px;
+    font-weight: 700;
+    text-decoration: none !important;
+    background: #edf4ff;
+    border: 1px solid #dce9fc;
+    border-radius: 7px;
+    transition: all .2s ease;
+}
+
+.specialist-card-link i:last-child {
+    margin-left: auto;
+}
+
+.specialist-card-link:hover {
+    color: #fff !important;
+    background: #3978c7;
+}

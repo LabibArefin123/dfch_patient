@@ -1,0 +1,101 @@
+/* =========================================================
+   SPECIALIST INDEX - RESPONSIVE DESIGN
+========================================================= */
+
+@media (max-width: 991.98px) {
+    .specialist-summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .specialist-table-header {
+        align-items: flex-start;
+    }
+
+    .specialist-table-body {
+        padding: 12px;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .specialist-page-header {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 19px;
+    }
+
+    .specialist-header-actions {
+        width: 100%;
+    }
+
+    .specialist-add-btn {
+        width: 100%;
+    }
+
+    .specialist-header-content h1 {
+        font-size: 19px;
+    }
+
+    .specialist-header-content p {
+        font-size: 11px;
+        line-height: 1.6;
+    }
+
+    .specialist-summary-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .specialist-summary-card {
+        min-height: 105px;
+        padding: 17px 19px;
+    }
+
+    .specialist-table-header {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 15px;
+    }
+
+    .specialist-table-count {
+        align-self: flex-start;
+    }
+
+    .specialist-table-body {
+        padding: 10px;
+    }
+
+    .specialist-table thead th,
+    .specialist-table tbody td {
+        padding: 11px 9px;
+    }
+}
+
+@media (max-width: 480px) {
+    .specialist-header-icon {
+        width: 47px;
+        height: 47px;
+        font-size: 20px;
+    }
+
+    .specialist-header-content {
+        gap: 11px;
+    }
+
+    .specialist-header-content h1 {
+        font-size: 17px;
+    }
+
+    .summary-card-content h3 {
+        font-size: 25px;
+    }
+
+    .specialist-action-grid {
+        width: 155px;
+        grid-template-columns: repeat(2, minmax(65px, 1fr));
+    }
+
+    .specialist-action-btn {
+        font-size: 9px;
+        padding: 6px;
+    }
+}

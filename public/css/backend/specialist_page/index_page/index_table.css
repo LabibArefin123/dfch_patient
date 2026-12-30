@@ -1,0 +1,224 @@
+
+/* =========================================================
+   SPECIALIST INDEX - TABLE
+========================================================= */
+
+.specialist-table-card {
+    overflow: hidden;
+    background: #ffffff;
+    border: 1px solid #e5ebf2 !important;
+    border-top: 3px solid #3978c7 !important;
+    border-radius: 12px;
+    box-shadow: 0 4px 18px rgba(25, 45, 70, 0.05) !important;
+}
+
+.specialist-table-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 18px 22px;
+    background: #ffffff;
+    border-bottom: 1px solid #edf0f4;
+}
+
+.specialist-table-heading {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.table-heading-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 43px;
+    height: 43px;
+    color: #3978c7;
+    font-size: 18px;
+    background: #edf4ff;
+    border-radius: 10px;
+}
+
+.specialist-table-heading h3 {
+    margin: 0 0 4px;
+    color: #29394e;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.specialist-table-heading p {
+    margin: 0;
+    color: #929dad;
+    font-size: 11px;
+}
+
+.specialist-table-count {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 13px;
+    color: #3978c7;
+    font-size: 12px;
+    font-weight: 650;
+    background: #edf4ff;
+    border-radius: 7px;
+}
+
+.specialist-table-body {
+    padding: 18px;
+}
+
+.specialist-table {
+    width: 100%;
+    margin-bottom: 0;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.specialist-table thead th {
+    padding: 14px 12px;
+    color: #5d6d82;
+    font-size: 11px;
+    font-weight: 750;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    vertical-align: middle;
+    background: #f4f7fb;
+    border-top: 1px solid #e9edf3;
+    border-bottom: 1px solid #e3e9f0;
+}
+
+.specialist-table tbody td {
+    padding: 13px 12px;
+    color: #536176;
+    font-size: 12px;
+    vertical-align: middle;
+    border-bottom: 1px solid #edf0f4;
+}
+
+.specialist-table tbody tr {
+    transition: background 0.2s ease;
+}
+
+.specialist-table tbody tr:hover {
+    background: #f8faff;
+}
+
+.specialist-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.specialist-serial {
+    color: #8793a4 !important;
+    font-weight: 650;
+}
+
+.specialist-photo-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.specialist-photo {
+    width: 65px;
+    height: 65px;
+    padding: 3px;
+    object-fit: contain;
+    cursor: pointer;
+    background: #ffffff;
+    border: 1px solid #e3e9f0;
+    border-radius: 10px;
+    transition: all 0.25s ease;
+}
+
+.specialist-photo:hover {
+    border-color: #3978c7;
+    box-shadow: 0 4px 12px rgba(57, 120, 199, 0.18);
+    transform: scale(1.06);
+}
+
+.specialist-info {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.specialist-name {
+    color: #29394e;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.specialist-subtitle {
+    color: #9aa5b3;
+    font-size: 10px;
+}
+
+.specialist-subtitle i {
+    margin-right: 4px;
+}
+
+.specialist-designation {
+    color: #52647b;
+    font-weight: 550;
+}
+
+.specialist-degree {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: #64748b;
+}
+
+.specialist-degree i {
+    color: #7291b9;
+}
+
+.specialist-position {
+    display: inline-block;
+    min-width: 30px;
+    padding: 5px 10px;
+    color: #3978c7;
+    font-size: 11px;
+    font-weight: 700;
+    background: #edf4ff;
+    border-radius: 6px;
+}
+
+.specialist-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 10px;
+    font-size: 10px;
+    font-weight: 700;
+    border-radius: 20px;
+}
+
+.specialist-status.active {
+    color: #168353;
+    background: #e9f8f0;
+}
+
+.specialist-status.inactive {
+    color: #778397;
+    background: #eef1f5;
+}
+
+.status-indicator {
+    width: 6px;
+    height: 6px;
+    background: currentColor;
+    border-radius: 50%;
+}
+
+.specialist-table-footer {
+    padding: 13px 20px;
+    background: #ffffff;
+    border-top: 1px solid #edf0f4;
+}
+
+.specialist-table-footer .pagination {
+    margin: 0;
+}

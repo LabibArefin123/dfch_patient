@@ -1,0 +1,205 @@
+
+/* =========================================================
+   SPECIALIST SHOW - INFORMATION
+========================================================= */
+
+.specialist-information-card,
+.specialist-record-card {
+    margin-bottom: 20px;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid #e5ebf2 !important;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(25, 45, 70, .045) !important;
+}
+
+.specialist-section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 17px 20px;
+    background: #fff;
+    border-bottom: 1px solid #edf0f4;
+}
+
+.specialist-section-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.section-heading-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    font-size: 17px;
+    border-radius: 9px;
+}
+
+.information-icon {
+    color: #3978c7;
+    background: #edf4ff;
+}
+
+.biography-icon {
+    color: #219b69;
+    background: #eaf8f1;
+}
+
+.record-icon {
+    color: #8562b3;
+    background: #f3eef9;
+}
+
+.specialist-section-heading h3 {
+    margin: 0 0 4px;
+    color: #2d3d52;
+    font-size: 14px;
+    font-weight: 750;
+}
+
+.specialist-section-heading p {
+    margin: 0;
+    color: #929dad;
+    font-size: 10px;
+}
+
+.specialist-section-label {
+    padding: 6px 10px;
+    color: #3978c7;
+    font-size: 10px;
+    font-weight: 650;
+    background: #edf4ff;
+    border-radius: 5px;
+}
+
+.specialist-information-body {
+    padding: 20px;
+}
+
+.specialist-information-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px;
+}
+
+.specialist-information-item {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    min-width: 0;
+    padding: 15px;
+    background: #f8fafc;
+    border: 1px solid #edf0f4;
+    border-radius: 8px;
+    transition: all .2s ease;
+}
+
+.specialist-information-item:hover {
+    background: #f4f8fd;
+    border-color: #dce7f4;
+}
+
+.specialist-information-item > span {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #8995a5;
+    font-size: 10px;
+    font-weight: 650;
+    text-transform: uppercase;
+}
+
+.specialist-information-item > span i {
+    color: #7291b9;
+}
+
+.specialist-information-item > strong {
+    overflow-wrap: anywhere;
+    color: #35455a;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.specialist-information-item .specialist-slug {
+    color: #3978c7;
+    font-size: 11px;
+}
+
+.information-status {
+    display: inline-flex;
+    align-self: flex-start;
+    padding: 5px 11px;
+    font-size: 10px !important;
+    border-radius: 5px;
+}
+
+.information-status.active {
+    color: #188655 !important;
+    background: #eaf8f1;
+}
+
+.information-status.inactive {
+    color: #d34c59 !important;
+    background: #fff0f1;
+}
+
+.specialist-record-body {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+    padding: 19px 20px;
+}
+
+.specialist-record-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    padding: 13px;
+    background: #f8fafc;
+    border: 1px solid #edf0f4;
+    border-radius: 8px;
+}
+
+.record-icon-circle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 37px;
+    height: 37px;
+    flex-shrink: 0;
+    border-radius: 9px;
+}
+
+.created-record {
+    color: #219b69;
+    background: #eaf8f1;
+}
+
+.updated-record {
+    color: #3978c7;
+    background: #edf4ff;
+}
+
+.specialist-record-item > div:last-child {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.specialist-record-item span {
+    color: #929dad;
+    font-size: 10px;
+}
+
+.specialist-record-item strong {
+    overflow-wrap: anywhere;
+    color: #35455a;
+    font-size: 11px;
+}

@@ -23,6 +23,7 @@ class SpecialistController extends Controller
      */
     public function create()
     {
+        
         return view('backend.specialist_management.create');
     }
 
@@ -78,9 +79,40 @@ class SpecialistController extends Controller
     /**
      * Display the specified resource.
      */
+
     public function show(Specialist $specialist)
     {
-        return view('backend.specialist_management.show', compact('specialist'));
+        $photoDirectory = 'uploads/images/welcome_page/doctors/';
+        $photoUrl = asset('uploads/images/default.jpg');
+
+        if ($specialist->photo) {
+            $photoName = $specialist->photo;
+            $extensions = ['jpg', 'jpeg', 'png', 'webp'];
+
+            $directPath = public_path($photoDirectory . $photoName);
+
+            if (is_file($directPath)) {
+                $photoUrl = asset($photoDirectory . $photoName);
+            } else {
+                foreach ($extensions as $extension) {
+                    $path = public_path(
+                        $photoDirectory . $photoName . '.' . $extension
+                    );
+
+                    if (is_file($path)) {
+                        $photoUrl = asset(
+                            $photoDirectory . $photoName . '.' . $extension
+                        );
+                        break;
+                    }
+                }
+            }
+        }
+
+        return view('backend.specialist_management.show', compact(
+            'specialist',
+            'photoUrl'
+        ));
     }
 
     /**
@@ -88,7 +120,9 @@ class SpecialistController extends Controller
      */
     public function edit(Specialist $specialist)
     {
-        return view('backend.specialist_management.edit', compact('specialist'));
+        $photoUrl = $this->resolveSpecialistPhoto($specialist);
+
+        return view('backend.specialist_management.edit', compact('specialist', 'photoUrl'));
     }
 
     /**
@@ -182,5 +216,35 @@ class SpecialistController extends Controller
         return redirect()
             ->route('specialists.index')
             ->with('success', 'Specialist deleted successfully.');
+    }
+
+
+    private function resolveSpecialistPhoto(Specialist $specialist): string
+    {
+        $directory = 'uploads/images/welcome_page/doctors/';
+        $defaultImage = asset('uploads/images/default.jpg');
+
+        if (!$specialist->photo) {
+            return $defaultImage;
+        }
+
+        $photo = $specialist->photo;
+
+        $directPath = public_path($directory . $photo);
+
+        if (is_file($directPath)) {
+            return asset($directory . $photo);
+        }
+
+        foreach (['jpg', 'jpeg', 'png', 'webp'] as $extension) {
+            $filename = $photo . '.' . $extension;
+            $path = public_path($directory . $filename);
+
+            if (is_file($path)) {
+                return asset($directory . $filename);
+            }
+        }
+
+        return $defaultImage;
     }
 }

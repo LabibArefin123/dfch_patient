@@ -1,0 +1,85 @@
+
+/* =========================================================
+   SPECIALIST INDEX - PAGE HEADER
+========================================================= */
+
+.specialist-page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 23px 26px;
+    margin-bottom: 22px;
+    background: linear-gradient(120deg, #ffffff, #f7faff);
+    border: 1px solid #e5ebf2;
+    border-radius: 14px;
+    box-shadow: 0 4px 18px rgba(25, 45, 70, 0.045);
+}
+
+.specialist-header-content {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+}
+
+.specialist-header-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 58px;
+    height: 58px;
+    flex-shrink: 0;
+    color: #ffffff;
+    font-size: 25px;
+    background: linear-gradient(135deg, #d94b57, #a92339);
+    border-radius: 13px;
+    box-shadow: 0 5px 12px rgba(185, 40, 60, 0.19);
+}
+
+.specialist-header-content h1 {
+    margin: 0 0 5px;
+    color: #253449;
+    font-size: 23px;
+    font-weight: 750;
+    letter-spacing: -0.5px;
+}
+
+.specialist-header-content p {
+    margin: 0;
+    color: #7b8798;
+    font-size: 13px;
+}
+
+.specialist-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.specialist-add-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 11px 19px;
+    color: #ffffff !important;
+    font-size: 13px;
+    font-weight: 650;
+    text-decoration: none !important;
+    background: linear-gradient(135deg, #239b69, #16794f);
+    border: 0;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(27, 132, 85, 0.17);
+    transition: all 0.25s ease;
+}
+
+.specialist-add-btn:hover {
+    color: #ffffff;
+    background: linear-gradient(135deg, #168456, #116541);
+    box-shadow: 0 6px 15px rgba(27, 132, 85, 0.24);
+    transform: translateY(-2px);
+}
+
+.specialist-add-btn i {
+    font-size: 12px;
+}

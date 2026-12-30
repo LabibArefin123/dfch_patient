@@ -1,0 +1,115 @@
+/* =========================================================
+   SPECIALIST SHOW - RESPONSIVE DESIGN
+========================================================= */
+
+@media (max-width: 991.98px) {
+    .specialist-show-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .specialist-show-actions {
+        width: 100%;
+    }
+
+    .specialist-show-btn {
+        flex: 1;
+    }
+
+    .specialist-profile-card {
+        margin-bottom: 20px;
+    }
+
+    .specialist-profile-body {
+        padding-right: 25px;
+        padding-left: 25px;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .specialist-show-header {
+        padding: 18px;
+    }
+
+    .specialist-show-heading-icon {
+        width: 46px;
+        height: 46px;
+        font-size: 20px;
+    }
+
+    .specialist-show-heading h1 {
+        font-size: 18px;
+    }
+
+    .specialist-show-heading p {
+        font-size: 10px;
+        line-height: 1.6;
+    }
+
+    .specialist-show-actions {
+        flex-direction: column;
+    }
+
+    .specialist-show-btn {
+        width: 100%;
+        flex: auto;
+    }
+
+    .specialist-information-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .specialist-record-body {
+        grid-template-columns: 1fr;
+    }
+
+    .specialist-section-header {
+        align-items: flex-start;
+    }
+
+    .specialist-section-label {
+        display: none;
+    }
+
+    .specialist-section-heading h3 {
+        font-size: 13px;
+    }
+
+    .specialist-section-heading p {
+        line-height: 1.5;
+    }
+
+    .specialist-biography-body,
+    .specialist-information-body {
+        padding: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .specialist-profile-photo {
+        width: 165px;
+        height: 215px;
+    }
+
+    .specialist-profile-identity h2 {
+        font-size: 17px;
+    }
+
+    .specialist-section-heading {
+        gap: 9px;
+    }
+
+    .section-heading-icon {
+        width: 36px;
+        height: 36px;
+        font-size: 14px;
+    }
+
+    .specialist-record-item {
+        padding: 11px;
+    }
+
+    .specialist-record-item strong {
+        font-size: 10px;
+    }
+}

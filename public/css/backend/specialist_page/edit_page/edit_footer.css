@@ -1,0 +1,83 @@
+
+/* =========================================================
+   SPECIALIST EDIT - FOOTER
+========================================================= */
+
+.specialist-edit-footer-card {
+    margin-top: 4px;
+    overflow: hidden;
+    border: 1px solid #e5ebf2 !important;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(25,45,70,.04) !important;
+}
+
+.specialist-edit-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 16px 21px;
+    background: #fff;
+}
+
+.edit-footer-info {
+    color: #8995a5;
+    font-size: 10px;
+}
+
+.edit-footer-info i {
+    margin-right: 5px;
+    color: #3978c7;
+}
+
+.edit-footer-actions {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.edit-cancel-btn,
+.specialist-update-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 38px;
+    padding: 9px 17px;
+    font-size: 11px;
+    font-weight: 700;
+    text-decoration: none !important;
+    border: 0;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: all .2s ease;
+}
+
+.edit-cancel-btn {
+    color: #64748b !important;
+    background: #eef1f5;
+}
+
+.edit-cancel-btn:hover {
+    color: #35455a !important;
+    background: #e1e6ed;
+}
+
+.specialist-update-btn {
+    color: #fff;
+    background: linear-gradient(135deg,#3978c7,#24558e);
+    box-shadow: 0 3px 9px rgba(57,120,199,.16);
+}
+
+.specialist-update-btn:hover {
+    color: #fff;
+    background: linear-gradient(135deg,#2865b0,#194776);
+    box-shadow: 0 5px 13px rgba(57,120,199,.2);
+    transform: translateY(-1px);
+}
+
+.specialist-update-btn:disabled {
+    opacity: .7;
+    cursor: not-allowed;
+    transform: none;
+}

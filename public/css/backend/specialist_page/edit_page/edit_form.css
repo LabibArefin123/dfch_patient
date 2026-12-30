@@ -1,0 +1,176 @@
+
+/* =========================================================
+   SPECIALIST EDIT - INFORMATION FORM
+========================================================= */
+
+.specialist-edit-form-card {
+    overflow: hidden;
+    border: 1px solid #e5ebf2 !important;
+    border-radius: 12px;
+    box-shadow: 0 4px 18px rgba(25,45,70,.05) !important;
+}
+
+.specialist-edit-form-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 18px 21px;
+    background: #fff;
+    border-bottom: 1px solid #edf0f4;
+}
+
+.edit-form-heading-content {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.edit-form-heading-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+    color: #3978c7;
+    font-size: 18px;
+    background: #edf4ff;
+    border-radius: 9px;
+}
+
+.edit-form-heading-content h3 {
+    margin: 0 0 4px;
+    color: #2d3d52;
+    font-size: 15px;
+    font-weight: 750;
+}
+
+.edit-form-heading-content p {
+    margin: 0;
+    color: #929dad;
+    font-size: 10px;
+}
+
+.edit-record-label {
+    padding: 7px 10px;
+    color: #3978c7;
+    font-size: 10px;
+    font-weight: 700;
+    background: #edf4ff;
+    border-radius: 5px;
+}
+
+.specialist-edit-form-body {
+    padding: 23px;
+}
+
+.edit-form-section-title {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 20px;
+    color: #35455a;
+    font-size: 12px;
+    font-weight: 750;
+}
+
+.edit-form-section-title i {
+    color: #3978c7;
+    font-size: 14px;
+}
+
+.specialist-edit-form-group {
+    margin-bottom: 20px;
+}
+
+.specialist-edit-form-group label {
+    display: block;
+    margin-bottom: 9px;
+    color: #526176;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.edit-input-wrapper {
+    position: relative;
+}
+
+.edit-input-wrapper > i {
+    position: absolute;
+    top: 50%;
+    left: 13px;
+    z-index: 2;
+    color: #92a0b2;
+    font-size: 12px;
+    pointer-events: none;
+    transform: translateY(-50%);
+}
+
+.edit-input-wrapper .form-control {
+    height: 43px;
+    padding: 9px 13px 9px 37px;
+    color: #35455a;
+    font-size: 12px;
+    background: #fbfcfe;
+    border: 1px solid #e2e8f0;
+    border-radius: 7px;
+    box-shadow: none;
+    transition: all .2s ease;
+}
+
+.edit-input-wrapper .form-control:focus {
+    background: #fff;
+    border-color: #75a4df;
+    box-shadow: 0 0 0 3px rgba(57,120,199,.09);
+}
+
+.edit-input-wrapper .form-control::placeholder,
+.specialist-edit-biography::placeholder {
+    color: #a8b1be;
+    font-size: 11px;
+}
+
+.edit-input-wrapper .is-invalid {
+    border-color: #dc3545;
+}
+
+.specialist-edit-form-group .invalid-feedback {
+    font-size: 10px;
+}
+
+.edit-form-divider {
+    height: 1px;
+    margin: 8px 0 23px;
+    background: #edf0f4;
+}
+
+.specialist-edit-biography {
+    min-height: 210px;
+    padding: 13px 15px;
+    color: #35455a;
+    font-size: 12px;
+    line-height: 1.7;
+    background: #fbfcfe;
+    border: 1px solid #e2e8f0;
+    border-radius: 7px;
+    resize: vertical;
+    box-shadow: none !important;
+}
+
+.specialist-edit-biography:focus {
+    background: #fff;
+    border-color: #75a4df;
+}
+
+.edit-input-help {
+    display: block;
+    margin-top: 8px;
+    color: #98a3b2;
+    font-size: 10px;
+}
+
+.edit-input-help i {
+    margin-right: 4px;
+    color: #3978c7;
+}

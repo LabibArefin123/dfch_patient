@@ -1,0 +1,108 @@
+
+/* =========================================================
+   SPECIALIST EDIT - RESPONSIVE
+========================================================= */
+
+@media (max-width: 991.98px) {
+    .specialist-edit-profile-card {
+        margin-bottom: 18px;
+    }
+
+    .specialist-edit-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .edit-back-btn {
+        width: 100%;
+    }
+
+    .specialist-edit-footer {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .edit-footer-actions {
+        width: 100%;
+        justify-content: flex-end;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .specialist-edit-header {
+        padding: 18px;
+    }
+
+    .specialist-edit-heading h1 {
+        font-size: 19px;
+    }
+
+    .specialist-edit-heading p {
+        font-size: 10px;
+        line-height: 1.6;
+    }
+
+    .edit-heading-icon {
+        width: 47px;
+        height: 47px;
+        font-size: 20px;
+    }
+
+    .specialist-edit-form-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .specialist-edit-form-body {
+        padding: 17px;
+    }
+
+    .specialist-edit-footer {
+        padding: 16px;
+    }
+
+    .edit-footer-info {
+        width: 100%;
+    }
+
+    .edit-footer-actions {
+        justify-content: stretch;
+    }
+
+    .edit-footer-actions .edit-cancel-btn,
+    .edit-footer-actions .specialist-update-btn {
+        flex: 1 1 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .specialist-edit-heading {
+        gap: 10px;
+    }
+
+    .specialist-edit-heading h1 {
+        font-size: 17px;
+    }
+
+    .edit-profile-photo {
+        width: 155px;
+        height: 195px;
+    }
+
+    .specialist-edit-form-body {
+        padding: 14px;
+    }
+
+    .edit-footer-actions {
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+    }
+
+    .edit-footer-actions .edit-cancel-btn,
+    .edit-footer-actions .specialist-update-btn {
+        width: 100%;
+        min-width: 0;
+        flex: none;
+    }
+}
