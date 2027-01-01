@@ -29,51 +29,18 @@
 <link rel="stylesheet" href="{{ asset('css/backend/specialist_card/card_format/card_2/card_design_2_footer.css') }}">
 
 {{-- CARD 2 CSS (Front Card) --}}
-<link rel="stylesheet"  href="{{ asset('css/backend/specialist_card/card_format/card_2/card_design_2_front_layout.css') }}">
-<link rel="stylesheet"  href="{{ asset('css/backend/specialist_card/card_format/card_2/card_design_2_front_header.css') }}">
-<link rel="stylesheet" href="{{ asset('css/backend/specialist_card/card_format/card_2/card_design_2_front_content.css') }}">
-
+@include('backend.asset_management.css_part.specialist_card.card_format.front_part.layout_2')
 {{-- CARD 2 CSS (Back Card) --}}
-<link rel="stylesheet"  href="{{ asset('css/backend/specialist_card/card_format/card_2/card_design_2_back_layout.css') }}">
-<link rel="stylesheet" href="{{ asset('css/backend/specialist_card/card_format/card_2/card_design_2_back_header.css') }}">
-<link rel="stylesheet" href="{{ asset('css/backend/specialist_card/card_format/card_2/card_design_2_back_content.css') }}">
-<link rel="stylesheet" href="{{ asset('css/backend/specialist_card/card_format/card_2/card_design_2_back_footer.css') }}">
-
+@include('backend.asset_management.css_part.specialist_card.card_format.back_part.layout_2')
 {{-- CARD 3 CSS (Front Card) --}}
-<link rel="stylesheet" href="{{ asset('css/backend/specialist_card/card_format/card_3/card_design_3_layout.css') }}">
-<link rel="stylesheet" href="{{ asset('css/backend/specialist_card/card_format/card_3/card_design_3_front.css') }}">
-<link rel="stylesheet"  href="{{ asset('css/backend/specialist_card/card_format/card_3/card_design_3_front_layout.css') }}">
-<link rel="stylesheet"  href="{{ asset('css/backend/specialist_card/card_format/card_3/card_design_3_front_base.css') }}">
-<link rel="stylesheet"  href="{{ asset('css/backend/specialist_card/card_format/card_3/card_design_3_front_logo.css') }}">
-<link rel="stylesheet" href="{{ asset('css/backend/specialist_card/card_format/card_3/card_design_3_front_profile.css') }}">
-<link rel="stylesheet" href="{{ asset('css/backend/specialist_card/card_format/card_3/card_design_3_front_decoration.css') }}">
-
+@include('backend.asset_management.css_part.specialist_card.card_format.front_part.layout_3')
 {{-- CARD 3 CSS (BACK Card) --}}
-<link rel="stylesheet"
-    href="{{ asset('css/backend/specialist_card/card_format/card_3/card_design_3_back_base.css') }}">
-<link rel="stylesheet"
-    href="{{ asset('css/backend/specialist_card/card_format/card_3/card_design_3_back_logo.css') }}">
-<link rel="stylesheet"
-    href="{{ asset('css/backend/specialist_card/card_format/card_3/card_design_3_back_decoration.css') }}">
-<link rel="stylesheet"
-    href="{{ asset('css/backend/specialist_card/card_format/card_3/card_design_3_back_profile.css') }}">
-<link rel="stylesheet"
-    href="{{ asset('css/backend/specialist_card/card_format/card_3/card_design_3_back_information.css') }}">
-<link rel="stylesheet"
-    href="{{ asset('css/backend/specialist_card/card_format/card_3/card_design_3_back_footer.css') }}">
+@include('backend.asset_management.css_part.specialist_card.card_format.back_part.layout_3')
 
 <link rel="stylesheet" href="{{ asset('css/backend/specialist_card/show_page/layout.css') }}">
 <link rel="stylesheet" href="{{ asset('css/backend/specialist_card/show_page/lanyard_print_format.css') }}">
 <link rel="stylesheet" href="{{ asset('css/backend/specialist_card/show_page/whatsapp_whole.css') }}">
 {{-- Print Preview Front Part --}}
-<link rel="stylesheet" href="{{ asset('css/backend/specialist_card/show_page/print_preview_buttons.css') }}">
-<link rel="stylesheet" href="{{ asset('css/backend/specialist_card/show_page/print_preview_modal.css') }}">
-<link rel="stylesheet" href="{{ asset('css/backend/specialist_card/show_page/print_preview_media.css') }}">
-<link rel="stylesheet" href="{{ asset('css/backend/specialist_card/show_page/print_preview_controls.css') }}">
-<link rel="stylesheet" href="{{ asset('css/backend/specialist_card/show_page/print_preview_a4_paper.css') }}">
-<link rel="stylesheet" href="{{ asset('css/backend/specialist_card/show_page/print_preview_card_grid.css') }}">
-<link rel="stylesheet" href="{{ asset('css/backend/specialist_card/show_page/print_preview_responsive.css') }}">
+@include('backend.asset_management.css_part.specialist_card.card_format.print_preview.front_part.front')
 {{-- Print Preview Back Part --}}
-<link rel="stylesheet" href="{{ asset('css/backend/specialist_card/show_page/print_preview_back_layout.css') }}">
-<link rel="stylesheet" href="{{ asset('css/backend/specialist_card/show_page/print_preview_back_card.css') }}">
-<link rel="stylesheet" href="{{ asset('css/backend/specialist_card/show_page/print_preview_back_print.css') }}">
+@include('backend.asset_management.css_part.specialist_card.card_format.print_preview.back_part.back')
