@@ -9,17 +9,10 @@
 <link rel="stylesheet" href="{{ asset('css/backend/specialist_card/card_format/card_1/card_design_1_base_front.css') }}">
 
 {{-- CARD 1 CSS (front part) --}}
-<link rel="stylesheet" href="{{ asset('css/backend/specialist_card/card_format/card_1/card_design_1_front_layout.css') }}">
-<link rel="stylesheet"  href="{{ asset('css/backend/specialist_card/card_format/card_1/card_design_1_front_header.css') }}">
-<link rel="stylesheet"  href="{{ asset('css/backend/specialist_card/card_format/card_1/card_design_1_front_profile.css') }}">
-<link rel="stylesheet"  href="{{ asset('css/backend/specialist_card/card_format/card_1/card_design_1_front_footer.css') }}">
-<link rel="stylesheet" href="{{ asset('css/backend/specialist_card/card_format/card_1/card_design_1_elements.css') }}">
+@include('backend.asset_management.css_part.specialist_card.card_format.front_part.layout_1')
 
 {{-- CARD 1 CSS (back part) --}}
-<link rel="stylesheet" href="{{ asset('css/backend/specialist_card/card_format/card_1/card_design_1_back_layout.css') }}">
-<link rel="stylesheet" href="{{ asset('css/backend/specialist_card/card_format/card_1/card_design_1_back_header.css') }}">
-<link rel="stylesheet" href="{{ asset('css/backend/specialist_card/card_format/card_1/card_design_1_back_content.css') }}">
-<link rel="stylesheet" href="{{ asset('css/backend/specialist_card/card_format/card_1/card_design_1_back_footer.css') }}">
+@include('backend.asset_management.css_part.specialist_card.card_format.back_part.layout_1')
 
 {{-- CARD 2 CSS Files --}}
 {{-- CARD 2 CSS (Layout Card) --}}
